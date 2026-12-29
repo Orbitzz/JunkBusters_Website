@@ -1666,10 +1666,10 @@ ADDITIONAL_SERVICES = [
 ]
 
 ALL_SERVICES = [
-    {'name': 'Junk Removal', 'desc': 'We haul away furniture, appliances, yard debris, mattresses, and more. Upfront pricing with no hidden fees.', 'slug': 'junk-removal', 'image': 'img/1000003360.jpg'},
+    {'name': 'Junk Removal', 'desc': 'We haul away furniture, appliances, yard debris, mattresses, and more. Upfront pricing with no hidden fees.', 'slug': 'junk-removal', 'image': 'img/jobs/evict-backyard.jpg'},
     {'name': 'Move In/Move Out Cleaning', 'desc': 'Thorough move-in or move-out cleaning so your property is ready for its next chapter.', 'slug': 'move-in-move-out-cleaning', 'image': 'img/image_2.jpg'},
     {'name': 'Fence Removal', 'desc': 'Old wood, chain-link, or metal fencing — we dismantle and haul it all away.', 'slug': 'fence-removal', 'image': 'img/Fence Removal.jpg'},
-    {'name': 'Estate Clean-Out', 'desc': "Complete estate clearing done with care and efficiency during life's big transitions.", 'slug': 'estate-clean-out', 'image': 'img/1000003685.jpg'},
+    {'name': 'Estate Clean-Out', 'desc': "Complete estate clearing done with care and efficiency during life's big transitions.", 'slug': 'estate-clean-out', 'image': 'img/jobs/home-large-bedroom-before.jpg'},
     {'name': 'Eviction Clean-Out', 'desc': 'Rapid clean-outs for landlords needing units turned over quickly and professionally.', 'slug': 'eviction-clean-out', 'image': 'img/Eviction cleanout.jpg'},
     {'name': 'Foreclosure Clean-Out', 'desc': 'Get foreclosed properties market-ready with our efficient, thorough clean-out service.', 'slug': 'foreclosure-clean-out', 'image': 'img/Foreclosure.jpg'},
     {'name': 'Bulk Cardboard Removal', 'desc': 'We pick up and recycle bulk cardboard for businesses and homes — eco-friendly disposal.', 'slug': 'bulk-cardboard-removal', 'image': 'img/5124041345.jpg'},
@@ -1678,9 +1678,9 @@ ALL_SERVICES = [
     {'name': 'Hot Tub Removal', 'desc': 'Safe disassembly and full removal of old hot tubs and spas from any location.', 'slug': 'hot-tub-removal', 'image': 'img/Hottub Removal.jpg'},
     {'name': 'Estate & Hoarder Cleanouts', 'desc': 'Private, no-judgment help for homes that have become too full to handle alone.', 'slug': 'estate-hoarder-cleanout', 'image': 'img/jobs/hoarder-garage-before.jpg'},
     {'name': 'Property Manager Services', 'desc': 'Evictions, trash-outs, tear-outs, and move-out cleaning for landlords, REO agents, and property managers.', 'slug': 'property-manager-hub', 'image': 'img/jobs/commercial-cleanup-after.jpg'},
-    {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/1000005980.jpg'},
+    {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/jobs/scrap-metal.jpg'},
     {'name': 'Short-Term Rental Turnover', 'desc': 'Rentals cleaned, reset, and restocked between guests.', 'slug': 'short-term-rental-turnover', 'image': 'img/short-term-rental-turnover.jpg'},
-    {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/demolition.jpg'},
+    {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/jobs/kitchen-demolition-after.jpg'},
 ]
 
 SERVICE_AREAS = [
