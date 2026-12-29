@@ -613,7 +613,7 @@ SERVICES = {
             {'q': 'How do you handle sentimental or high-value items?', 'a': 'We move only what you designate for removal. Items you want kept, donated, or appraised are flagged before we start — we never make those decisions for you. We can coordinate pickup with local estate sale companies or appraisers.'},
             {'q': 'Can you work alongside a realtor or probate attorney?', 'a': 'Absolutely. We\'re experienced in time-sensitive estate situations and work around realtor showings, attorney walkthroughs, and court-ordered deadlines. We provide before/after documentation on request.'},
             {'q': 'Do you donate usable furniture and household goods?', 'a': 'Yes, we coordinate with local charities and donation centers. We\'ll sort and load donated items separately and provide a general receipt on request.'},
-            {'q': 'What does an estate cleanout cost?', 'a': 'Most estate cleanouts run $400–$1,800 depending on volume, access, and the presence of heavy items. Landfill tipping fees — which have risen significantly across Middle TN — factor into larger loads. We quote upfront with no hidden fees.'},
+            {'q': 'What does an estate cleanout cost?', 'a': 'Estate cleanouts are priced by a free in-person walk-through, because every property is different. A full estate can easily be 40–60+ cubic yards and can run $2,000 or more depending on volume, access, and heavy items. Landfill tipping fees — which have risen significantly across Middle TN — factor into larger loads. We quote upfront with no hidden fees.'},
         ],
     },
 
@@ -875,7 +875,7 @@ SERVICES = {
         'trust_body': 'When life brings you to a moment that requires clearing out a loved one\'s home or restoring a property from years of accumulation, Junk Busters LLC is the team you can trust to handle it with professionalism and genuine care. Call 615-881-2505 for a free on-site estimate — we\'ll come to you, assess the property, and provide a transparent quote with no obligation.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
         'faqs': [
-            {'q': 'How much does a hoarder home cleanout cost?', 'a': 'Most hoarder home cleanouts range from $500 to $2,500+ depending on the size of the home and the severity of accumulation. We price by volume — you only pay for the truck space we use. We provide a free on-site estimate before any work begins so there are no surprises.'},
+            {'q': 'How much does a hoarder home cleanout cost?', 'a': 'Hoarder home cleanouts are priced by a free in-person walk-through. They can easily be 40–60+ cubic yards and can run $2,000 or more, depending on the size of the home and the severity of accumulation. You get your price before any work begins, so there are no surprises.'},
             {'q': 'Do you work with probate attorneys and real estate agents?', 'a': 'Yes. We regularly coordinate with executors, probate attorneys, and listing agents to meet court-ordered or market-deadline timelines. We can provide written confirmation of removal and before/after photos for legal documentation upon request.'},
             {'q': 'Do I need to be present during the cleanout?', 'a': 'Not necessarily. Many of our clients — especially those managing an estate from out of state — authorize a trusted family member or attorney to be present in their place. We communicate clearly before, during, and after the job so you always know what was removed.'},
             {'q': 'What happens to the items you remove?', 'a': 'We sort everything into donate, recycle, and dispose categories. Usable furniture and household goods go to local donation centers. Metals and electronics are recycled. Only items that cannot be reused or recycled go to the landfill. We aim to keep as much out of the landfill as possible.'},
@@ -997,7 +997,7 @@ SERVICES = {
         'trust_body': 'Junk Busters LLC combines light demolition expertise with our full-service hauling operation — meaning the same crew that tears it down loads it up and drives it away. No subcontractors, no coordination headaches. Call 615-881-2505 for a free on-site estimate anywhere in Nashville, Clarksville, Bowling Green, or the surrounding Middle TN & Southern KY area.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
         'faqs': [
-            {'q': 'How much does light demolition cost?', 'a': 'Demolition is priced by estimate. As a guide, a half day (4 hours) runs about $1,300 and a full day (8 hours) about $2,600, before taxes and fuel. That covers a crew of 3–4 and debris haul-away. We confirm your price with a free estimate before any work starts.'},
+            {'q': 'How much does light demolition cost?', 'a': 'Demolition is priced by estimate. As a guide, a half day (4 hours) runs about $1,300 and a full day (8 hours) about $2,600, including taxes and fuel. That covers a crew of 3–4 and debris haul-away. We confirm your price with a free estimate before any work starts.'},
             {'q': 'Do I need a permit to demolish a shed?', 'a': 'In most Tennessee and Kentucky municipalities, sheds under 200 sq ft don\'t require a demolition permit — but rules vary by county. We recommend confirming with your local codes office. We\'re not responsible for permit compliance.'},
             {'q': 'How long does shed demolition take?', 'a': 'Most residential sheds: 2–4 hours including cleanup and haul-away. Larger structures or those with concrete slabs take longer.'},
             {'q': 'Is there a size limit on what you demo?', 'a': 'No hard limit — we\'ve demo\'d large outbuildings and small barns. For anything over ~400 sq ft, call us to discuss access, haul volume, and pricing.'},
@@ -2029,7 +2029,11 @@ Full-service junk removal is priced by volume, with no hidden fees and free esti
 - Full trailer (20 cubic yards): $875
 - Sumner and Robertson County, TN customers get 10% off.
 
-Light demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), before taxes and fuel.
+Light demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), including taxes and fuel.
+
+Estate and hoarder home cleanouts are priced by a free in-person walk-through. They can easily reach 40–60+ cubic yards and can run $2,000 or more.
+
+Heavy construction debris (shingles, tile, concrete): a full trailer is 10 cubic yards at $875, plus $150 for each additional yard.
 
 [See full pricing](/pricing/).
 
