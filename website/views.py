@@ -875,10 +875,76 @@ JOB_PHOTOS = {
             ('img/jobs/home-second-bathroom-after.jpg', 'Bathroom', 'Second bathroom cleared after a full home cleanout'),
         ],
     },
+    'estate-kitchen': {
+        'title': 'Estate Cleanout: Kitchen', 'height': 1200,
+        'caption': 'Counters, cabinets, and pantry emptied, then the kitchen cleaned.',
+        'shots': [
+            ('img/jobs/estate-kitchen-before.jpg', 'Before', 'Kitchen counters covered in dishes and cleaning supplies before an estate cleanout'),
+            ('img/jobs/estate-kitchen-after.jpg', 'After', 'The same kitchen emptied and cleaned after an estate cleanout'),
+        ],
+    },
+    'estate-appliances': {
+        'title': 'Estate Cleanout: Behind the Appliances', 'height': 1200,
+        'caption': 'This home had roaches, so we pulled the appliances out and cleaned behind them too.',
+        'shots': [
+            ('img/jobs/estate-stove-during.jpg', 'Behind the Stove, During', 'Junk Busters crew member vacuuming roach debris from the wall and floor behind a stove'),
+            ('img/jobs/estate-fridge-after.jpg', 'Fridge Space, After', 'Clean floor and wall in the refrigerator space after an estate cleaning'),
+        ],
+    },
+    'estate-living': {
+        'title': 'Estate Cleanout: Living Room', 'height': 1200,
+        'caption': 'Sofas, boxes, and furniture hauled out of a home with heavy urine damage.',
+        'shots': [
+            ('img/jobs/estate-living-before.jpg', 'Before', 'Living room with red sofas and boxes on stained carpet before an estate cleanout'),
+            ('img/jobs/estate-living-after.jpg', 'After', 'The same living room emptied after an estate cleanout'),
+        ],
+    },
+    'estate-bedroom': {
+        'title': 'Estate Cleanout: Bedroom', 'height': 1200,
+        'caption': 'Bed, dresser, and everything on the floor cleared out.',
+        'shots': [
+            ('img/jobs/estate-bedroom-before.jpg', 'Before', 'Bedroom with a bed, lamps, and dresser before an estate cleanout'),
+            ('img/jobs/estate-bedroom-after.jpg', 'After', 'The same bedroom empty after an estate cleanout'),
+        ],
+    },
+    'estate-laundry': {
+        'title': 'Estate Cleanout: Laundry Room', 'height': 1200,
+        'caption': 'Washer and dryer moved out and the room cleaned.',
+        'shots': [
+            ('img/jobs/estate-laundry-before.jpg', 'Before', 'Laundry room with washer, dryer, and trash before an estate cleanout'),
+            ('img/jobs/estate-laundry-after.jpg', 'After', 'The same laundry room empty after an estate cleanout'),
+        ],
+    },
+    'estate-tub': {
+        'title': 'Estate Cleanout: Bathroom', 'height': 1200,
+        'caption': 'Pet supplies and belongings removed, then the tub, tile, and floor cleaned.',
+        'shots': [
+            ('img/jobs/estate-tub-before.jpg', 'Before', 'Bathroom tub with pet food, a litter box, and a rug before an estate cleaning'),
+            ('img/jobs/estate-tub-after.jpg', 'After', 'The same tub and tile after an estate cleaning'),
+        ],
+    },
+    'estate-baths': {
+        'title': 'Estate Cleanout: Finished Bathrooms', 'height': 1200,
+        'caption': 'Shower glass, tile, sink, and counter after cleaning.',
+        'shots': [
+            ('img/jobs/estate-shower-after.jpg', 'Shower', 'Tiled shower with glass door after an estate cleaning'),
+            ('img/jobs/estate-vanity-after.jpg', 'Vanity', 'Bathroom vanity and mirror after an estate cleaning'),
+        ],
+    },
+    'estate-garage': {
+        'title': 'Estate Cleanout: Garage', 'height': 675,
+        'caption': 'A garage full of boxes, bins, and furniture, cleared down to the floor.',
+        'shots': [
+            ('img/jobs/estate-garage-before.jpg', 'Before', 'Garage floor covered in boxes, bins, and household items before an estate cleanout'),
+            ('img/jobs/estate-garage-crew.jpg', 'On the Job', 'Junk Busters crew member in a yellow company shirt in front of a full garage'),
+            ('img/jobs/estate-garage-after.jpg', 'After', 'The same garage cleared to its checkered floor after an estate cleanout'),
+        ],
+    },
 }
 
 HOUSE_DEMOLITION = ['flooring'] + [k for k in JOB_PHOTOS if k.startswith('house-')]
 HOME_CLEANOUT = [k for k in JOB_PHOTOS if k.startswith('home-')]
+ESTATE = [k for k in JOB_PHOTOS if k.startswith('estate-')]
 
 EVICTION = ['evict-yard', 'evict-back', 'kitchen', 'evict-dining', 'evict-bedrooms', 'evict-more']
 
@@ -887,17 +953,17 @@ CONDO_DEMOLITION = [k for k in JOB_PHOTOS if k.startswith('condo-')]
 MOVE_OUT = [k for k in JOB_PHOTOS if k.startswith('moveout-')]
 
 SERVICE_JOBS = {
-    'move-in-move-out-cleaning': MOVE_OUT,
+    'move-in-move-out-cleaning': [*MOVE_OUT, 'estate-kitchen', 'estate-appliances', 'estate-laundry', 'estate-tub', 'estate-baths'],
     'scrap-metal-pickup': ['scrap-metal'],
     'eviction-clean-out': EVICTION,
-    'estate-clean-out': HOME_CLEANOUT,
-    'estate-hoarder-cleanout': ['hoarder-garage', *HOME_CLEANOUT],
-    'garage-clean-out': ['hoarder-garage'],
+    'estate-clean-out': [*ESTATE, *HOME_CLEANOUT],
+    'estate-hoarder-cleanout': ['hoarder-garage', *ESTATE, *HOME_CLEANOUT],
+    'garage-clean-out': ['hoarder-garage', 'estate-garage'],
     'light-demolition': [*FULL_GUT, *CONDO_DEMOLITION, 'kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
     'property-manager-hub': ['property-1', 'property-2', 'evict-yard', 'commercial', 'commercial-lot', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
-    'junk-removal': ['property-1', 'property-2', 'construction', 'evict-yard', 'flooring', 'tires', 'commercial', 'commercial-lot'],
+    'junk-removal': ['estate-garage', 'property-1', 'property-2', 'construction', 'evict-yard', 'flooring', 'tires', 'commercial', 'commercial-lot'],
 }
 
 SERVICES = {
