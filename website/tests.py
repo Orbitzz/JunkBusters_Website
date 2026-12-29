@@ -230,7 +230,7 @@ class PageCopyTests(TestCase):
     FILLER = [
         'seo', 'google keywords', 'keywords', 'hardcoded', 'update as needed', 'lorem ipsum',
         'service hubs', 'hub page', 'linked city page', 'green triangle', 'symphony',
-        'airbnb', 'law enforcement',
+        'airbnb', 'short-term rental', 'law enforcement',
     ]
 
     @mock.patch('urllib.request.urlopen', side_effect=OSError('offline in tests'))
@@ -255,3 +255,8 @@ class PageCopyTests(TestCase):
                     self.assertIsNone(re.search(rf'\b{re.escape(phrase)}\b', text))
             for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
                 json.loads(block)
+
+    def test_removed_short_term_rental_page_redirects(self):
+        for slug in ('short-term-rental-turnover', 'air-bnb-cleaning', 'airbnb-cleaning'):
+            resp = self.client.get(f'/{slug}/')
+            self.assertRedirects(resp, '/services/', status_code=301, fetch_redirect_response=False)

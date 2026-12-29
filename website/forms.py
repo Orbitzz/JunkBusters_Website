@@ -4,7 +4,6 @@ SERVICE_CHOICES = [
     ('', '— Select a service —'),
     ('Junk Removal', 'Junk Removal'),
     ('Move In/Move Out Cleaning', 'Move In/Move Out Cleaning'),
-    ('Short-Term Rental Turnover', 'Short-Term Rental Turnover'),
     ('Demolition', 'Demolition'),
     ('Fence Removal', 'Fence Removal'),
     ('Estate Clean-Out', 'Estate Clean-Out'),

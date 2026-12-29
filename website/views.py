@@ -440,9 +440,9 @@ LEGACY_REDIRECTS = {
 
     # Service page renames (from the S12 rewire out of urls.py _R() lists)
     'shed-demolition':                  '/light-demolition/',
-    'airbnb-cleaning':                  '/short-term-rental-turnover/',
-    'air-bnb':                          '/short-term-rental-turnover/',
-    'short-term-rental':                '/short-term-rental-turnover/',
+    'airbnb-cleaning':                  '/services/',
+    'air-bnb':                          '/services/',
+    'short-term-rental':                '/services/',
     'move-in-out-cleaning':             '/move-in-move-out-cleaning/',
     'move-in-move-out':                 '/move-in-move-out-cleaning/',
     'moving-cleaning':                  '/move-in-move-out-cleaning/',
@@ -472,7 +472,8 @@ LEGACY_REDIRECTS = {
     # still offered.
     'residential-cleaning':             '/services/',
     'recurring-maid-services':          '/services/',
-    'air-bnb-cleaning':                 '/short-term-rental-turnover/',
+    'short-term-rental-turnover':       '/services/',
+    'air-bnb-cleaning':                 '/services/',
     'move-out-deep-cleaning':           '/move-in-move-out-cleaning/',
     'dump-trailer-rental':              '/junk-removal/',
     'dump-trailer':                     '/junk-removal/',
@@ -1263,7 +1264,7 @@ SERVICES = {
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Davidson County, TN', 'Robertson County, TN', 'Williamson County, TN', 'Sumner County, TN', 'Wilson County, TN'],
         'faqs': [
             {'q': 'Does the home need to be empty?', 'a': 'It works best that way. If items were left behind, we can haul them away first and then clean.'},
-            {'q': 'Do you offer weekly or recurring house cleaning?', 'a': 'No. We clean homes between occupants, before a move-in or after a move-out, and short-term rentals between guests.'},
+            {'q': 'Do you offer weekly or recurring house cleaning?', 'a': 'No. We clean homes between occupants, before a move-in or after a move-out.'},
             {'q': 'Can you remove carpet stains or odors?', 'a': 'We vacuum carpets, but heavy stains and pet damage may not come out. If the carpet needs to go, we can tear it out and haul it away.'},
             {'q': 'How much does move-out cleaning cost?', 'a': 'It depends on the size and condition of the home. Send photos or call 615-881-2505 for a free quote.'},
         ],
@@ -1346,30 +1347,6 @@ SERVICES = {
         'meta_desc': 'We buy copper, aluminum & brass — we come to you. On-site weighing & cash payment in Nashville, Bowling Green & across Middle TN & Southern KY. Call 615-881-2505.',
         'meta_keywords': 'we buy copper Nashville TN, scrap metal pickup Bowling Green KY, mobile scrap yard Orlinda TN, copper wire buyer Clarksville, aluminum pickup Middle Tennessee, scrap metal buying Southern KY, brass buyer Nashville, mobile scrap metal service',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
-    },
-
-    'short-term-rental-turnover': {
-        'slug': 'short-term-rental-turnover',
-        'title': 'Short-Term Rental Turnover Cleaning',
-        'seo_title': 'Short-Term Rental Turnover Cleaning in Nashville & Middle TN',
-        'hero_h1': 'Short-Term Rental Turnover Cleaning in Middle TN & Southern KY',
-        'hero_sub': 'We clean and reset your rental between guests, so it is ready for the next check-in.',
-        'meta_desc': 'Short-term rental turnover cleaning in Nashville, Middle TN & Southern KY. Kitchens, baths, beds & restocking between guests. Call 615-881-2505 for a quote.',
-        'meta_keywords': 'short-term rental cleaning Nashville TN, vacation rental turnover Middle Tennessee, rental turnover cleaning Southern KY',
-        'section1_title': 'Ready Before the Next Guest Arrives',
-        'section1_body': [
-            'You have a few hours between checkout and check-in, and guests notice everything. We clean the unit, change the beds with your linens, restock from the supplies you leave, and let you know when it is ready.',
-            'If a guest leaves behind a mess, broken furniture, or bags of trash, we can haul that away too.',
-        ],
-        'cards_title': 'What a Turnover Includes',
-        'yellow_cards': [
-            {'title': 'Kitchen', 'body': 'Dishes, counters, sink, and appliances cleaned, and the trash taken out.'},
-            {'title': 'Bathrooms', 'body': 'Toilets, showers, tubs, and mirrors cleaned, with fresh towels and paper goods from your supply.'},
-            {'title': 'Bedrooms', 'body': 'Beds stripped and remade with your clean linens, and a check for anything guests left behind.'},
-            {'title': 'Final Check', 'body': 'A last walk through each room, with photos sent to you on request.'},
-        ],
-        'trust_body': 'Tell us where your rental is, how many bedrooms it has, and your check-in and checkout times. Call 615-881-2505 for a quote.',
-        'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
     },
 
     'light-demolition': {
@@ -1497,7 +1474,7 @@ CITY_PAGES = {
         ],
         'trust_body': 'Junk Busters LLC brings dependable, upfront-priced junk removal and cleanout services to Hendersonville and all of Sumner County. Locally owned, fully insured, and always on time. Call 615-881-2505 for a free estimate.',
         'local_areas': ['Hendersonville, TN', 'Westmoreland, TN', 'Bethpage, TN', 'Cottontown, TN', 'Madison, TN', 'Old Hickory, TN', 'Ridgetop, TN', 'Millersville, TN', 'Nashville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
-        'disposal_note': 'Your price already includes landfill fees. Mattresses and box springs carry a separate disposal charge, which we tell you about before we load. Sumner County customers also get 10% off load prices.',
+        'disposal_note': 'Your price already includes landfill fees. Mattresses and box springs are $50 each when added to a load. Sumner County customers also get 10% off load prices.',
     },
     'gallatin': {
         'slug': 'junk-removal-gallatin-tn',
@@ -1525,7 +1502,7 @@ CITY_PAGES = {
         ],
         'trust_body': 'Junk Busters LLC is your dependable junk removal partner in Gallatin, TN. We offer same-day and next-day scheduling, upfront volume-based pricing, and crews that treat your property with care. Call 615-881-2505 for a free estimate today.',
         'local_areas': ['Gallatin, TN', 'Westmoreland, TN', 'Bethpage, TN', 'Cottontown, TN', 'Millersville, TN', 'Mitchellville, TN', 'Old Hickory, TN', 'Nashville, TN', 'Hendersonville, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
-        'disposal_note': 'Your price already includes landfill fees. Mattresses and box springs carry a separate disposal charge, which we tell you about before we load. Sumner County customers also get 10% off load prices.',
+        'disposal_note': 'Your price already includes landfill fees. Mattresses and box springs are $50 each when added to a load. Sumner County customers also get 10% off load prices.',
     },
     'springfield': {
         'slug': 'junk-removal-springfield-tn',
@@ -1609,7 +1586,7 @@ CITY_PAGES = {
         ],
         'trust_body': 'Junk Busters LLC makes the drive to Portland and northern Sumner County so you don\'t have to haul it yourself. We offer upfront pricing, same-day scheduling when available, and a professional crew that gets the job done right. Call 615-881-2505 for a free estimate.',
         'local_areas': ['Portland, TN', 'Westmoreland, TN', 'Bethpage, TN', 'Mitchellville, TN', 'Greenbrier, TN', 'Cottontown, TN', 'Orlinda, TN', 'Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Franklin, KY'],
-        'disposal_note': 'Your price already includes landfill fees. Mattresses and box springs carry a separate disposal charge, which we tell you about before we load. Sumner County customers also get 10% off load prices.',
+        'disposal_note': 'Your price already includes landfill fees. Mattresses and box springs are $50 each when added to a load. Sumner County customers also get 10% off load prices.',
     },
 
 
@@ -1679,7 +1656,6 @@ ALL_SERVICES = [
     {'name': 'Estate & Hoarder Cleanouts', 'desc': 'Private, no-judgment help for homes that have become too full to handle alone.', 'slug': 'estate-hoarder-cleanout', 'image': 'img/jobs/hoarder-garage-before.jpg'},
     {'name': 'Property Manager Services', 'desc': 'Evictions, trash-outs, tear-outs, and move-out cleaning for landlords, REO agents, and property managers.', 'slug': 'property-manager-hub', 'image': 'img/jobs/commercial-cleanup-after.jpg'},
     {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/jobs/scrap-metal.jpg'},
-    {'name': 'Short-Term Rental Turnover', 'desc': 'Rentals cleaned, reset, and restocked between guests.', 'slug': 'short-term-rental-turnover', 'image': 'img/short-term-rental-turnover.jpg'},
     {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/jobs/kitchen-demolition-after.jpg'},
 ]
 
@@ -2414,7 +2390,6 @@ Junk Busters LLC is a locally owned hauling and junk removal company based in Or
 - [Demolition](/light-demolition/): Interior and exterior demolition with haul-away: full kitchens, bathrooms, subfloors, sheds, decks, and fences. Larger projects by walk-through estimate.
 - [Scrap Metal Pickup & Buying](/scrap-metal-pickup/): Mobile scrap buying — we come to you, weigh copper/aluminum/brass on-site, and pay immediately.
 - [Property Manager Hub](/property-manager-hub/): Eviction cleanouts, foreclosure trash-outs, tear-outs, and move-out cleaning for property managers and REO agents.
-- [Short-Term Rental Turnover](/short-term-rental-turnover/): Rentals cleaned, reset, and restocked from the host's supplies between guests.
 - [Move-In/Move-Out Cleaning](/move-in-move-out-cleaning/): Vacancy cleaning for landlords, property managers, and homeowners between occupants.
 
 ## Service Areas
@@ -2437,6 +2412,7 @@ Full-service junk removal is volume-based and prorated: customers are only charg
 - 1/2 trailer (10 cubic yards): $475
 - 3/4 trailer (15 cubic yards): $675
 - Full trailer (20 cubic yards): $875
+- Mattresses and box springs: $150 for a single pickup, or $50 each when added to a load
 - Sumner and Robertson County, TN customers get 10% off.
 
 Demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), including taxes and fuel.
