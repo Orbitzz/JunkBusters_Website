@@ -187,8 +187,13 @@
           <textarea name="description" rows="4" placeholder="Message"></textarea>
           <label style="display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px;">Upload a Photo (optional)</label>
           <input type="file" name="photo" accept="image/*" style="margin-bottom:12px;width:100%;">
-          <input type="hidden" name="service_type" value="Junk Removal — {{ city.city_name }}">
+          {# service_type must be one of forms.SERVICE_CHOICES or /quote/ rejects the lead #}
+          <input type="hidden" name="service_type" value="Junk Removal">
+          <input type="hidden" name="city" value="{{ city.city_name }}">
           <input type="hidden" name="last_name" value=".">
+          {% if TURNSTILE_SITEKEY %}
+          <div class="cf-turnstile" data-sitekey="{{ TURNSTILE_SITEKEY }}" style="margin-bottom:12px;"></div>
+          {% endif %}
           <button type="submit" class="btn btn-yellow" style="width:100%;padding:12px;">Send Message →</button>
         </form>
       </div>

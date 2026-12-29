@@ -163,3 +163,29 @@ class DiscontinuedServicesTests(TestCase):
                 self.assertNotIn(f'/{slug}/', html, path)
             for stale in ('$75–$600', '$75 to $600', 'starts at $75', '$210', '$525', '$710', '$699', '$450 flat'):
                 self.assertNotIn(stale, html, path)
+
+
+@override_settings(RATELIMIT_ENABLE=False, TURNSTILE_SITEKEY='site-key')
+class CityPageFormTests(TestCase):
+    """The city-page message form posts to /quote/. It used to send a
+    service_type that was not a valid choice and no Turnstile token, so every
+    submission bounced to an error page instead of becoming a lead."""
+
+    @mock.patch('website.google_reviews.get_reviews', return_value=([], False))
+    @mock.patch('website.views.verify_turnstile', return_value=True)
+    @mock.patch('website.views._post_to_fc')
+    @mock.patch('website.views.notify_lead')
+    def test_city_form_as_rendered_becomes_a_lead(self, notify, _fc, _ts, _rev):
+        import re
+        html = self.client.get('/junk-removal-white-house-tn/').content.decode()
+        form = re.search(r'<form[^>]*action="/quote/" class="inquire-form".*?</form>', html, re.S).group(0)
+        self.assertIn('cf-turnstile', form)
+        data = dict(re.findall(r'type="hidden" name="(\w+)" value="([^"]*)"', form))
+        data.update(first_name='Pat', phone='6155550100', email='pat.city@example.com',
+                    description='Couch and a broken dryer in the garage.')
+        r = self.client.post('/quote/', data, HTTP_CF_CONNECTING_IP='203.0.113.9')
+        self.assertEqual(r.status_code, 302)
+        b = BookingRequest.objects.get(email='pat.city@example.com')
+        self.assertFalse(b.is_spam, b.spam_reasons)
+        self.assertEqual(b.city, 'White House, TN')
+        notify.assert_called_once()
