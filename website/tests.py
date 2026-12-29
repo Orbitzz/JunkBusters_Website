@@ -203,3 +203,21 @@ class ServicePhotoTests(TestCase):
         names = set(re.findall(r"img/([^'\"%]+\.(?:jpe?g|png))", text))
         self.assertGreater(len(names), 20)
         self.assertEqual([n for n in sorted(names) if not (base / 'static/img' / n).exists()], [])
+
+    def test_job_photos_render_and_carry_no_location_data(self):
+        """Phone photos embed the customer's GPS position; it must never ship."""
+        from pathlib import Path
+        from django.conf import settings
+        from PIL import Image
+        from website.views import JOB_PHOTOS, SERVICE_JOBS
+        for job in JOB_PHOTOS.values():
+            for img, _label, _alt in job['shots']:
+                with Image.open(Path(settings.BASE_DIR) / 'static' / img) as im:
+                    self.assertEqual(im.size, (900, job['height']), img)
+                    self.assertEqual(len(im.getexif()), 0, img)
+        with mock.patch('website.views._post_to_fc'), \
+                mock.patch('website.google_reviews.get_reviews', return_value=([], False)):
+            for path, keys in [(f'/{s}/', k) for s, k in SERVICE_JOBS.items()] + [('/gallery/', JOB_PHOTOS)]:
+                html = self.client.get(path).content.decode()
+                shots = sum(len(JOB_PHOTOS[k]['shots']) for k in keys)
+                self.assertEqual(html.count('/img/jobs/') , shots, path)

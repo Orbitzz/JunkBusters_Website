@@ -524,6 +524,83 @@ LEGACY_REDIRECTS = {
 
 # ── Service page data ─────────────────────────────────────────────────────────
 
+# Real job photos, shown as before/after sets on service pages and the gallery.
+# Each shot is (image, label, alt text). 'height' is for a 900px-wide image.
+JOB_PHOTOS = {
+    'kitchen': {
+        'title': 'Kitchen Demolition', 'height': 1200,
+        'caption': 'Cabinets, countertops, and appliances torn out and hauled away.',
+        'shots': [
+            ('img/jobs/kitchen-demolition-before.jpg', 'Before', 'Kitchen with blue cabinets, cooktop, and dishwasher before demolition'),
+            ('img/jobs/kitchen-demolition-after.jpg', 'After', 'Same kitchen with cabinets and countertops removed down to the walls'),
+        ],
+    },
+    'flooring': {
+        'title': 'Junk Removal & Flooring Removal', 'height': 900,
+        'caption': 'First we cleared the furniture and junk, then pulled up the old flooring.',
+        'shots': [
+            ('img/jobs/flooring-removal-before.jpg', 'Before', 'Living room full of old furniture and junk before removal'),
+            ('img/jobs/flooring-removal-cleared.jpg', 'Junk cleared', 'Living room emptied of furniture, with worn stained flooring still in place'),
+            ('img/jobs/flooring-removal-after.jpg', 'Flooring out', 'Living room with the old flooring removed down to the wood boards beneath'),
+        ],
+    },
+    'basement': {
+        'title': 'Basement Demolition', 'height': 1200,
+        'caption': 'Drywall, kitchen cabinets, and plumbing removed from a basement.',
+        'shots': [
+            ('img/jobs/basement-demolition-after.jpg', 'After', 'Basement after demolition with exposed wall studs and a cleared concrete floor'),
+        ],
+    },
+    'shed': {
+        'title': 'Shed Demolition', 'height': 1200,
+        'caption': 'Old shed torn down and hauled off, leaving the yard clear.',
+        'shots': [
+            ('img/jobs/shed-demolition-before.jpg', 'Before', 'Old weathered backyard shed before demolition'),
+            ('img/jobs/shed-demolition-after.jpg', 'After', 'Cleared ground where the old shed stood'),
+        ],
+    },
+    'hot-tub': {
+        'title': 'Hot Tub Removal', 'height': 900,
+        'caption': 'Old wood-sided hot tub removed, leaving a clear concrete pad.',
+        'shots': [
+            ('img/jobs/hot-tub-removal-before.jpg', 'Before', 'Old wood-sided hot tub in a backyard before removal'),
+            ('img/jobs/hot-tub-removal-after.jpg', 'After', 'Empty concrete pad after the hot tub was removed'),
+        ],
+    },
+    'storage': {
+        'title': 'Storage Cleanout', 'height': 1200,
+        'caption': 'Furniture, a mattress, and boxes hauled out, with the hallway left clear.',
+        'shots': [
+            ('img/jobs/storage-cleanout-before.jpg', 'Before', 'Storage facility hallway lined with furniture, a mattress, and boxes'),
+            ('img/jobs/storage-cleanout-after.jpg', 'After', 'Same storage facility hallway completely cleared'),
+        ],
+    },
+    'commercial': {
+        'title': 'Commercial Property Cleanup', 'height': 1200,
+        'caption': 'Trash and cardboard cleared from the grounds of a commercial property.',
+        'shots': [
+            ('img/jobs/commercial-cleanup-before.jpg', 'Before', 'Drainage area at a commercial property filled with trash and cardboard'),
+            ('img/jobs/commercial-cleanup-after.jpg', 'After', 'Same drainage area after the trash was cleared'),
+        ],
+    },
+    'tires': {
+        'title': 'Tire Removal', 'height': 900,
+        'caption': 'A large pile of used tires loaded up and hauled away.',
+        'shots': [
+            ('img/jobs/tire-removal-before.jpg', 'Before', 'Large pile of used tires outside a garage'),
+            ('img/jobs/tire-removal-loaded.jpg', 'Loaded', 'Used tires loaded in a Junk Busters dump trailer'),
+        ],
+    },
+}
+
+SERVICE_JOBS = {
+    'light-demolition': ['kitchen', 'shed', 'flooring', 'basement'],
+    'hot-tub-removal': ['hot-tub'],
+    'storage-unit-clean-out': ['storage'],
+    'property-manager-hub': ['commercial', 'flooring'],
+    'junk-removal': ['flooring', 'tires', 'commercial'],
+}
+
 SERVICES = {
     'junk-removal': {
         'slug': 'junk-removal',
@@ -1324,6 +1401,7 @@ def service_page(request, slug):
         'svc': svc,
         'local_areas': enrich_areas(svc.get('local_areas', [])),
         'hub_cities': SERVICE_AREAS_PRIMARY,
+        'jobs': [JOB_PHOTOS[k] for k in SERVICE_JOBS.get(slug, [])],
     })
 
 
@@ -1619,7 +1697,9 @@ def gallery(request):
         {'img': 'img/1000002314.jpg', 'alt': 'Clean-out project'},
         {'img': 'img/1000005703.jpg', 'alt': 'Junk removal project'},
     ]
-    return render(request, 'website/gallery.html', {'gallery_items': gallery_items})
+    return render(request, 'website/gallery.html', {
+        'gallery_items': gallery_items, 'jobs': list(JOB_PHOTOS.values()),
+    })
 
 
 def contact(request):

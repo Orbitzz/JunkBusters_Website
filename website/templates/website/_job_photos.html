@@ -1,0 +1,24 @@
+{% load static %}
+{% if jobs %}
+<section class="section section-alt">
+  <div class="container">
+    <h2 style="font-size:24px;font-weight:800;margin-bottom:20px;">Real Jobs: Before &amp; After</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start;">
+      {% for job in jobs %}
+      <div style="max-width:640px;">
+        <div style="display:flex;gap:8px;">
+          {% for img, label, alt in job.shots %}
+          <figure style="flex:1 1 0;min-width:0;max-width:{% if job.shots|length == 1 %}50%{% else %}none{% endif %};margin:0;">
+            <img src="{% static img %}" alt="{{ alt }}" width="900" height="{{ job.height }}" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px;">
+            <figcaption style="font-size:13px;font-weight:700;color:var(--navy-dark);margin-top:6px;text-align:center;">{{ label }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+        <h3 style="font-size:17px;font-weight:800;margin:10px 0 4px;">{{ job.title }}</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.6;margin:0;">{{ job.caption }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
