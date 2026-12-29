@@ -2,7 +2,7 @@
 {% if jobs %}
 <section class="section section-alt">
   <div class="container">
-    <h2 style="font-size:24px;font-weight:800;margin-bottom:20px;">Real Jobs: Before &amp; After</h2>
+    <h2 style="font-size:24px;font-weight:800;margin-bottom:20px;">{{ jobs_heading|default:"Real Jobs: Before &amp; After" }}</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start;">
       {% for job in jobs %}
       <div style="max-width:640px;">

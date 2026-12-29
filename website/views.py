@@ -586,6 +586,62 @@ JOB_PHOTOS = {
             ('img/jobs/hoarder-garage-after.jpg', 'After', 'The same garage with the floor cleared after a hoarder cleanout'),
         ],
     },
+    'gut-front': {
+        'title': 'Full Interior Demolition', 'height': 1200,
+        'caption': 'Walls, ceilings, and subfloor taken out, down to the framing.',
+        'shots': [
+            ('img/jobs/gut-front-during.jpg', 'During', 'House interior mid-demolition with walls open to the studs and debris on the floor'),
+            ('img/jobs/gut-front-after.jpg', 'After', 'The same rooms with the subfloor removed and floor joists exposed'),
+        ],
+    },
+    'gut-back': {
+        'title': 'Full Interior Demolition: Opposite View', 'height': 1200,
+        'caption': 'Old subfloor pulled up and the debris hauled away.',
+        'shots': [
+            ('img/jobs/gut-back-during-1.jpg', 'During', 'Exposed studs, ceiling framing, and floor joists during a full interior demolition'),
+            ('img/jobs/gut-back-during-2.jpg', 'During', 'Demolition tools and debris in a house stripped to the framing'),
+            ('img/jobs/gut-back-after.jpg', 'After', 'The same rooms with the subfloor removed and debris cleared'),
+        ],
+    },
+    'condo-bath': {
+        'title': 'Two-Story Condo: Bathroom Demolition', 'height': 1200,
+        'caption': 'Toilets, flooring, and subfloor removed, with the plumbing lines left in place.',
+        'shots': [
+            ('img/jobs/condo-bath-1.jpg', 'Tub bathroom', 'Condo bathroom with the subfloor removed and plumbing exposed beside the tub'),
+            ('img/jobs/condo-bath-2.jpg', 'Second bathroom', 'Condo bathroom with the toilet and subfloor removed'),
+            ('img/jobs/condo-bath-3.jpg', 'Doorway view', 'Doorway into a condo bathroom with the subfloor removed'),
+        ],
+    },
+    'condo-bedrooms': {
+        'title': 'Two-Story Condo: Bedroom Subfloors', 'height': 900,
+        'caption': 'Second-story subfloor taken up to the floor trusses.',
+        'shots': [
+            ('img/jobs/condo-bedroom-1.jpg', 'Bedroom', 'Second-story condo bedroom with the subfloor removed and trusses exposed'),
+            ('img/jobs/condo-bedroom-2.jpg', 'Second bedroom', 'Large condo bedroom with the subfloor removed and trusses exposed'),
+        ],
+    },
+    'condo-hall': {
+        'title': 'Two-Story Condo: Hallway Subfloor', 'height': 1200,
+        'caption': 'The upstairs hallway opened up from end to end.',
+        'shots': [
+            ('img/jobs/condo-hall-1.jpg', 'Hallway', 'Upstairs condo hallway with the subfloor removed'),
+            ('img/jobs/condo-hall-2.jpg', 'Hallway to bedroom', 'Upstairs condo hallway and bedroom with the subfloor removed'),
+        ],
+    },
+    'condo-drywall': {
+        'title': 'Two-Story Condo: Drywall Removal', 'height': 900,
+        'caption': 'Ceiling and wall drywall cut out around the kitchen.',
+        'shots': [
+            ('img/jobs/condo-ceiling.jpg', 'Kitchen ceiling and walls', 'Condo kitchen with ceiling and wall drywall removed and framing exposed'),
+        ],
+    },
+    'scrap-metal': {
+        'title': 'Scrap Metal Pickup', 'height': 900,
+        'caption': 'Copper wire, pipe, and old motors loaded up for pickup.',
+        'shots': [
+            ('img/jobs/scrap-metal.jpg', 'Loaded up', 'Copper wire, copper pipe, and electric motors loaded for scrap metal pickup'),
+        ],
+    },
     'flooring': {
         'title': 'Whole-House Cleanout & Demolition: Living Room', 'height': 900,
         'caption': 'First we cleared the furniture and junk, then pulled up the old flooring.',
@@ -750,15 +806,19 @@ HOME_CLEANOUT = [k for k in JOB_PHOTOS if k.startswith('home-')]
 
 EVICTION = ['evict-yard', 'evict-back', 'kitchen', 'evict-dining', 'evict-bedrooms', 'evict-more']
 
+FULL_GUT = ['gut-front', 'gut-back']
+CONDO_DEMOLITION = [k for k in JOB_PHOTOS if k.startswith('condo-')]
+
 SERVICE_JOBS = {
+    'scrap-metal-pickup': ['scrap-metal'],
     'eviction-clean-out': EVICTION,
     'estate-clean-out': HOME_CLEANOUT,
     'estate-hoarder-cleanout': ['hoarder-garage', *HOME_CLEANOUT],
     'garage-clean-out': ['hoarder-garage'],
-    'light-demolition': ['kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
+    'light-demolition': [*FULL_GUT, *CONDO_DEMOLITION, 'kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
-    'property-manager-hub': ['evict-yard', 'commercial', *HOUSE_DEMOLITION],
+    'property-manager-hub': ['evict-yard', 'commercial', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
     'junk-removal': ['evict-yard', 'flooring', 'tires', 'commercial'],
 }
 
