@@ -1,0 +1,22 @@
+{% if sections %}
+<!-- In-depth content -->
+<section class="section">
+  <div class="container content-sections">
+    {% for s in sections %}
+    <h2>{{ s.title }}</h2>
+    {% for b in s.blocks %}
+      {% if b.p %}<p>{{ b.p|safe }}</p>
+      {% elif b.ul %}<ul>{% for li in b.ul %}<li>{{ li|safe }}</li>{% endfor %}</ul>
+      {% elif b.rows %}<div class="content-table"><table>
+        <thead><tr>{% for h in b.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in b.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>{% endif %}
+    {% endfor %}
+    {% endfor %}
+    <div class="content-cta">
+      <a href="/quote/" class="btn btn-yellow">Get a Free Estimate</a>
+      <a href="tel:6158812505">or call 615-881-2505</a>
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -1141,3 +1141,28 @@ img { max-width: 100%; height: auto; }
   .hero-badge { display: none; }
   .header-info-bottom { display: none; }
 }
+
+/* Service and city page content */
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0 0 36px; background: #e2e8f0; border: 1px solid #e2e8f0; border-top: 4px solid var(--yellow); border-radius: 8px; overflow: hidden; }
+.glance > div { background: #fff; padding: 18px 20px; }
+.glance dt { font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
+.glance dd { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--navy-dark); }
+.content-sections { max-width: 860px; }
+.content-sections h2 { font-size: 23px; font-weight: 800; line-height: 1.3; margin: 44px 0 14px; color: var(--navy-dark); }
+.content-sections h2:first-child { margin-top: 0; }
+.content-sections p, .content-sections li { font-size: 16px; line-height: 1.75; color: #475569; }
+.content-sections p { margin-bottom: 14px; }
+.content-sections ul { list-style: disc; margin: 0 0 18px; padding-left: 22px; }
+.content-sections li { margin-bottom: 8px; }
+.content-sections p a, .content-sections li a { color: var(--navy); font-weight: 700; text-decoration: underline; }
+.content-sections strong { color: var(--navy-dark); }
+.content-table { overflow-x: auto; margin: 6px 0 20px; }
+.content-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.content-table th { background: var(--navy-dark); color: #fff; text-align: left; padding: 11px 14px; font-weight: 700; }
+.content-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; color: #475569; vertical-align: top; }
+.content-table td:first-child { font-weight: 700; color: var(--navy-dark); }
+.content-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 36px; }
+.content-cta a:last-child { font-weight: 700; color: var(--navy-dark); text-decoration: underline; }
+@media (max-width: 900px) { .glance { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .glance { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .trust-box-img { display: none; } }

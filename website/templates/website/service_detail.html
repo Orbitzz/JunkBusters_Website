@@ -24,17 +24,7 @@
   "areaServed": "Middle TN and Southern KY — including Nashville, Clarksville, and Bowling Green"
 }
 </script>
-{% if svc.faqs %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [{% for faq in svc.faqs %}{% if not forloop.first %},{% endif %}
-    {"@type": "Question", "name": "{{ faq.q }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ faq.a }}"}}{% endfor %}
-  ]
-}
-</script>
-{% endif %}
+{% if faq_schema %}<script type="application/ld+json">{{ faq_schema|safe }}</script>{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -54,13 +44,18 @@
 <!-- Main content -->
 <section class="section">
   <div class="container">
+    {% if svc.facts %}
+    <dl class="glance">
+      {% for label, value in svc.facts %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
     <h2 style="font-size:24px;font-weight:800;margin-bottom:20px;">{{ svc.section1_title }}</h2>
     {% for para in svc.section1_body %}
     <p style="color:var(--text-muted);font-size:15px;line-height:1.75;margin-bottom:14px;">{{ para|safe }}</p>
     {% endfor %}
 
     {% if svc.yellow_cards %}
-    <h3 style="font-size:20px;font-weight:800;margin:32px 0 8px;">{{ svc.cards_title }}</h3>
+    <h2 style="font-size:22px;font-weight:800;margin:32px 0 8px;">{{ svc.cards_title }}</h2>
     <div class="yellow-cards">
       {% for card in svc.yellow_cards %}
       <div class="yellow-card">
@@ -88,6 +83,8 @@
     </div>
   </div>
 </section>
+
+{% include "website/_content_sections.html" with sections=svc.sections %}
 
 {% include "website/_job_photos.html" %}
 

@@ -4,6 +4,7 @@ from django.http import Http404, HttpResponse
 from django.views.decorators.http import require_http_methods
 from django.core.mail import EmailMessage, EmailMultiAlternatives
 from django.conf import settings
+from .page_content import SERVICE_CONTENT
 from .forms import QuoteForm, BookingForm
 from .models import BookingRequest, GiftCard
 from .omnihq_client import ohq_headers
@@ -1003,7 +1004,7 @@ SERVICES = {
         'slug': 'fence-removal',
         'title': 'Fence Removal',
         'seo_title': 'Fence Removal & Haul-Away in Nashville & Middle TN',
-        'hero_h1': 'Fence Removal in Middle TN & Southern KY',
+        'hero_h1': 'Fence Removal in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Wood, chain-link, metal, and vinyl fences taken down and hauled away, posts included.',
         'meta_desc': 'Fence removal in Nashville, Middle TN & Southern KY. Wood, chain-link, metal & vinyl fences torn down and hauled away, posts included. Free estimate: 615-881-2505.',
         'meta_keywords': 'fence removal Nashville TN, fence removal Clarksville TN, fence removal Bowling Green KY, wood fence disposal Middle Tennessee, vinyl fence removal Nashville, chain-link fence disposal Clarksville, property line clearing Bowling Green, fence removal Robertson County, fence hauling Middle TN',
@@ -1032,7 +1033,7 @@ SERVICES = {
         'slug': 'estate-clean-out',
         'title': 'Estate Clean-Out',
         'seo_title': 'Estate Cleanout Services in Nashville & Middle TN',
-        'hero_h1': 'Estate Cleanouts in Middle TN & Southern KY',
+        'hero_h1': 'Estate Cleanouts in Nashville, Middle TN & Southern KY',
         'hero_sub': 'We empty the whole home, room by room, so your family, executor, or realtor can take the next step.',
         'meta_desc': 'Estate cleanouts in Nashville, Middle TN & Southern KY. Whole homes emptied room by room with care. Free in-person walk-through. Call Junk Busters: 615-881-2505.',
         'meta_keywords': 'estate clean out Nashville TN, estate cleanout Clarksville TN, estate cleanout Bowling Green KY, probate cleanout Nashville, real estate readiness Middle TN, senior downsizing help Clarksville, estate cleanout Davidson County, estate cleanout Robertson County, full estate clearing Middle Tennessee',
@@ -1063,7 +1064,7 @@ SERVICES = {
         'slug': 'eviction-clean-out',
         'title': 'Eviction Clean-Out',
         'seo_title': 'Eviction Cleanout Services in Nashville & Middle TN',
-        'hero_h1': 'Eviction Cleanouts for Landlords & Property Managers',
+        'hero_h1': 'Eviction Cleanouts in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Furniture, trash, and belongings cleared out so you can clean, repair, and re-rent. Serving Nashville, Middle TN, and Southern KY.',
         'meta_desc': 'Eviction cleanouts for landlords in Nashville, Middle TN & Southern KY. Units cleared fast, before & after photos available. Free estimate: 615-881-2505.',
         'meta_keywords': 'eviction clean out Nashville TN, eviction cleanout Clarksville TN, eviction cleanout Bowling Green KY, property manager services Nashville, rapid turnover cleanout Clarksville, tenant debris removal Bowling Green, landlord junk removal Middle Tennessee, eviction debris removal Davidson County',
@@ -1093,7 +1094,7 @@ SERVICES = {
         'slug': 'foreclosure-clean-out',
         'title': 'Foreclosure Clean-Out',
         'seo_title': 'Foreclosure & REO Cleanouts in Nashville & Middle TN',
-        'hero_h1': 'Foreclosure & REO Cleanouts in Middle TN & Southern KY',
+        'hero_h1': 'Foreclosure & REO Cleanouts in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Trash-outs for bank-owned homes, with photos for your file. We work with REO agents, asset managers, and investors.',
         'meta_desc': 'Foreclosure & REO trash-outs in Nashville, Middle TN & Southern KY. Homes, garages & yards cleared, before & after photos included. Call 615-881-2505.',
         'meta_keywords': 'foreclosure clean out Nashville TN, foreclosure cleanout Clarksville TN, foreclosure cleanout Bowling Green KY, bank-owned property clearing Nashville, trash-out services Clarksville, REO yard cleanup Middle Tennessee, REO property junk removal Nashville, foreclosure cleanout Southern KY',
@@ -1123,7 +1124,7 @@ SERVICES = {
         'slug': 'bulk-cardboard-removal',
         'title': 'Bulk Cardboard Removal & Pickup',
         'seo_title': 'Bulk Cardboard Removal & Pickup in Nashville & Middle TN',
-        'hero_h1': 'Bulk Cardboard Removal & Pickup',
+        'hero_h1': 'Bulk Cardboard Removal & Pickup in Nashville & Middle TN',
         'hero_sub': 'One-time or scheduled cardboard pickup for stores, warehouses, offices, and new homeowners in Middle TN and Southern KY.',
         'meta_desc': 'Bulk cardboard pickup in Nashville, Middle TN & Southern KY. One-time haul-aways or scheduled pickups for businesses and homes. Free quote: 615-881-2505.',
         'meta_keywords': 'bulk cardboard removal Nashville TN, cardboard removal Clarksville TN, cardboard hauling Bowling Green KY, warehouse recycling Nashville, scheduled cardboard pickups Clarksville, commercial cardboard removal Middle TN, cardboard pickup Nashville, cardboard recycling Middle Tennessee',
@@ -1152,7 +1153,7 @@ SERVICES = {
         'slug': 'garage-clean-out',
         'title': 'Garage Clean-Out Service',
         'seo_title': 'Garage & Basement Cleanouts in Nashville & Middle TN',
-        'hero_h1': 'Garage & Basement Cleanouts in Middle TN & Southern KY',
+        'hero_h1': 'Garage & Basement Cleanouts in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Park in your garage again. We clear out the boxes, broken tools, and old furniture, and haul it all away.',
         'meta_desc': 'Garage & basement cleanouts in Nashville, Middle TN & Southern KY. We sort, load & haul it all away. Most two-car garages take 2-4 hours. Call 615-881-2505.',
         'meta_keywords': 'garage clean out Nashville TN, garage cleanout Clarksville TN, basement clean out Bowling Green KY, clutter removal Nashville, shelving teardown service Middle TN, organized disposal Clarksville, garage junk removal Nashville, garage cleanout Bowling Green KY',
@@ -1181,7 +1182,7 @@ SERVICES = {
         'slug': 'storage-unit-clean-out',
         'title': 'Storage Unit Clean-Out',
         'seo_title': 'Storage Unit Cleanouts in Nashville & Middle TN',
-        'hero_h1': 'Storage Unit Cleanouts in Middle TN & Southern KY',
+        'hero_h1': 'Storage Unit Cleanouts in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Stop paying rent on things you do not need. We empty the unit, haul it away, and leave it swept.',
         'meta_desc': 'Storage unit cleanouts in Nashville, Middle TN & Southern KY, typically $150-$475. We empty it, haul it & sweep it. Often same or next day. Call 615-881-2505.',
         'meta_keywords': 'storage unit clean out Nashville TN, storage unit cleanout Clarksville TN, storage unit cleanout Bowling Green KY, delinquent unit clearing Nashville, downsizing storage cleanout Clarksville, off-site junk removal Bowling Green, storage unit junk removal Middle TN, storage facility cleanout Middle Tennessee',
@@ -1242,7 +1243,7 @@ SERVICES = {
         'slug': 'move-in-move-out-cleaning',
         'title': 'Move In/Move Out Cleaning',
         'seo_title': 'Move-In & Move-Out Cleaning in Nashville & Middle TN',
-        'hero_h1': 'Move-In & Move-Out Cleaning in Middle TN & Southern KY',
+        'hero_h1': 'Move-In & Move-Out Cleaning in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Empty-home cleaning for renters, homeowners, landlords, and property managers. We can haul off what was left behind too.',
         'meta_desc': 'Move-in & move-out cleaning in Nashville, Middle TN & Southern KY. Kitchens, baths, floors & baseboards, plus junk haul-away. Free quote: 615-881-2505.',
         'meta_keywords': 'move in move out cleaning Nashville TN, vacancy cleaning Nashville Tennessee, move out cleaning service Nashville, move in cleaning White House TN, rental property cleaning Nashville Davidson County',
@@ -1274,7 +1275,7 @@ SERVICES = {
         'slug': 'estate-hoarder-cleanout',
         'title': 'Estate & Hoarder Home Cleanouts',
         'seo_title': 'Hoarder House Cleanouts in Nashville & Middle TN',
-        'hero_h1': 'Hoarder & Estate Home Cleanouts in Middle TN & Southern KY',
+        'hero_h1': 'Hoarder & Estate Home Cleanouts in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Patient, private help for homes that have become too full to handle alone. No judgment, and a free in-person walk-through.',
         'meta_desc': 'Hoarder house & estate cleanouts in Nashville, Middle TN & Southern KY. Private, no-judgment help and a free in-person walk-through. Call 615-881-2505.',
         'meta_keywords': 'probate cleanout Nashville TN, hoarding help Clarksville TN, estate liquidation assistance Bowling Green, hoarder home cleanup Middle Tennessee, estate cleanout Southern KY, senior downsizing Nashville, probate junk removal Robertson County',
@@ -1353,7 +1354,7 @@ SERVICES = {
         'slug': 'light-demolition',
         'title': 'Demolition Services',
         'seo_title': 'Interior & Exterior Demolition in Nashville & Middle TN',
-        'hero_h1': 'Interior & Exterior Demolition in Middle TN & Southern KY',
+        'hero_h1': 'Interior & Exterior Demolition in Nashville, Middle TN & Southern KY',
         'hero_sub': 'Kitchens, bathrooms, subfloors, sheds, decks, and fences: we tear it out and haul it away across Nashville, Clarksville & Bowling Green.',
         'meta_desc': 'Interior and exterior demolition in Middle TN & Southern KY: kitchens, bathrooms, subfloors, sheds, decks & fences. Haul-away included. Call 615-881-2505.',
         'meta_keywords': 'demolition Nashville TN, interior demolition Nashville TN, kitchen demolition Middle Tennessee, bathroom demolition Nashville, subfloor removal Middle Tennessee, shed demolition Nashville TN, hot tub removal Clarksville TN, fence removal Bowling Green KY, deck teardown Middle Tennessee, demolition Southern KY, shed removal Nashville, structure demolition Robertson County, deck removal Clarksville',
@@ -1688,6 +1689,22 @@ def services(request):
     return render(request, 'website/services.html', {'all_services': ALL_SERVICES})
 
 
+def faq_schema(faqs):
+    """FAQPage JSON-LD for the questions shown on the page."""
+    if not faqs:
+        return ''
+    data = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': [
+            {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}}
+            for f in faqs
+        ],
+    }
+    # "</" must not appear inside a <script> block
+    return _json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
 def service_page(request, slug):
     redirect_url = LEGACY_REDIRECTS.get(slug)
     if redirect_url:
@@ -1696,10 +1713,13 @@ def service_page(request, slug):
     svc = SERVICES.get(slug)
     if not svc:
         raise Http404
+    extra = SERVICE_CONTENT.get(slug, {})
+    svc = {**svc, **extra, 'faqs': svc.get('faqs', []) + extra.get('faqs', [])}
     _post_to_fc('page-view', {'slug': slug, 'title': svc.get('title', slug)})
     template = svc.get('custom_template', 'website/service_detail.html')
     return render(request, template, {
         'svc': svc,
+        'faq_schema': faq_schema(svc['faqs']),
         'local_areas': enrich_areas(svc.get('local_areas', [])),
         'hub_cities': SERVICE_AREAS_PRIMARY,
         'jobs': [JOB_PHOTOS[k] for k in SERVICE_JOBS.get(slug, [])],
