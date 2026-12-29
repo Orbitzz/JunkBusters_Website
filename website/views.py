@@ -807,6 +807,15 @@ JOB_PHOTOS = {
             ('img/jobs/commercial-cleanup-after.jpg', 'After', 'Same drainage area after the trash was cleared'),
         ],
     },
+    'commercial-lot': {
+        'title': 'Commercial Property Cleanup: Dumpster Area', 'height': 900,
+        'caption': 'Overflow trash and cardboard cleared from around the dumpsters and parking lot.',
+        'shots': [
+            ('img/jobs/lot-overflow-before.jpg', 'Before', 'Cardboard and trash bags piled beside a commercial dumpster'),
+            ('img/jobs/lot-dumpster-before.jpg', 'Before', 'Trash covering the ground around commercial dumpsters'),
+            ('img/jobs/lot-dumpster-after.jpg', 'After', 'The same dumpster area cleared of trash after a commercial property cleanup'),
+        ],
+    },
     'tires': {
         'title': 'Tire Removal', 'height': 900,
         'caption': 'A large pile of used tires loaded up and hauled away.',
@@ -887,8 +896,8 @@ SERVICE_JOBS = {
     'light-demolition': [*FULL_GUT, *CONDO_DEMOLITION, 'kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
-    'property-manager-hub': ['property-1', 'property-2', 'evict-yard', 'commercial', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
-    'junk-removal': ['property-1', 'property-2', 'construction', 'evict-yard', 'flooring', 'tires', 'commercial'],
+    'property-manager-hub': ['property-1', 'property-2', 'evict-yard', 'commercial', 'commercial-lot', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
+    'junk-removal': ['property-1', 'property-2', 'construction', 'evict-yard', 'flooring', 'tires', 'commercial', 'commercial-lot'],
 }
 
 SERVICES = {
