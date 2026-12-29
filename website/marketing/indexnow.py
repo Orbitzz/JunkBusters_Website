@@ -52,33 +52,12 @@ def ping(urls=None):
 
 
 def _default_urls():
-    return [
-        '/',
-        '/junk-removal/',
-        '/junk-removal-nashville/',
-        '/junk-removal-clarksville/',
-        '/junk-removal-bowling-green/',
-        '/estate-hoarder-cleanout/',
-        '/eviction-clean-out/',
-        '/estate-clean-out/',
-        '/foreclosure-clean-out/',
-        '/storage-unit-clean-out/',
-        '/hot-tub-removal/',
-        '/garage-clean-out/',
-        '/light-demolition/',
-        '/scrap-metal-pickup/',
-        '/dump-trailer-rental/',
-        '/property-manager-hub/',
-        '/short-term-rental-turnover/',
-        '/move-out-deep-cleaning/',
-        '/services/',
-        '/areas-we-serve/',
-        '/pricing/',
-        '/faq/',
-        '/llms.txt',
-        '/blog/',
-        '/blog/why-junk-removal-costs-more-nashville-waste-crisis/',
-        '/blog/hoarder-house-cleanout-nashville-guide/',
-        '/blog/estate-cleanout-after-death-nashville-guide/',
-        '/blog/storage-unit-cleanout-nashville-guide/',
-    ]
+    """Every page in the live sitemap, so removed pages can never linger here."""
+    from website.models import BlogPost
+    from website.views import CITY_PAGES, SERVICES
+    core = ['/', '/services/', '/areas-we-serve/', '/pricing/', '/faq/', '/blog/', '/llms.txt']
+    blog = BlogPost.objects.filter(is_live=True).values_list('slug', flat=True)
+    return (core
+            + [f'/{slug}/' for slug in SERVICES]
+            + [f"/{city['slug']}/" for city in CITY_PAGES.values()]
+            + [f'/blog/{slug}/' for slug in blog])

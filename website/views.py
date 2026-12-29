@@ -443,11 +443,10 @@ LEGACY_REDIRECTS = {
     'airbnb-cleaning':                  '/short-term-rental-turnover/',
     'air-bnb':                          '/short-term-rental-turnover/',
     'short-term-rental':                '/short-term-rental-turnover/',
-    'move-in-out-cleaning':             '/move-out-deep-cleaning/',
-    'move-in-move-out':                 '/move-out-deep-cleaning/',
-    'moving-cleaning':                  '/move-out-deep-cleaning/',
+    'move-in-out-cleaning':             '/move-in-move-out-cleaning/',
+    'move-in-move-out':                 '/move-in-move-out-cleaning/',
+    'moving-cleaning':                  '/move-in-move-out-cleaning/',
     'scrap-metal':                      '/scrap-metal-pickup/',
-    'dump-trailer':                     '/dump-trailer-rental/',
     'hoarder-cleanout':                 '/estate-hoarder-cleanout/',
     'estate-cleanout':                  '/estate-clean-out/',
     'eviction-cleanout':                '/eviction-clean-out/',
@@ -467,6 +466,16 @@ LEGACY_REDIRECTS = {
     # Air-duct-cleaning removed as an orphan service (2026-08-17). Redirect to
     # the services index.
     'air-duct-cleaning':                '/services/',
+
+    # Services discontinued 2026-12-29 (regular/maid cleaning and trailer
+    # rental) plus the duplicate move-out page. Redirect to the closest service
+    # still offered.
+    'residential-cleaning':             '/services/',
+    'recurring-maid-services':          '/services/',
+    'air-bnb-cleaning':                 '/short-term-rental-turnover/',
+    'move-out-deep-cleaning':           '/move-in-move-out-cleaning/',
+    'dump-trailer-rental':              '/junk-removal/',
+    'dump-trailer':                     '/junk-removal/',
 
     # City slug no-suffix / wrong-suffix variants. Every one goes to a surviving
     # hub in a single 301 hop; historically some 301'd to a removed city page
@@ -541,7 +550,7 @@ SERVICES = {
         'trust_body': 'Trust Junk Busters LLC to deliver fast and professional junk removal services across Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green. We have access to the knowledge, tools, and expertise to handle items of all sizes, including heavy and bulky ones. Our team follows a structured approach, making each job seamless and hassle-free. Every job is handled with professionalism, efficiency, and proper disposal methods. Our safe disposal practices help reduce environmental impact. Give us a call now to schedule a service.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
         'faqs': [
-            {'q': 'How is junk removal priced?', 'a': 'Volume-based — you only pay for the space your load takes in our truck. Most jobs run $75–$600. Factors include total volume, weight (heavy construction debris costs more due to rising landfill tipping fees across Middle TN), item type (mattresses, hot tubs, and tires carry disposal surcharges), and access difficulty. We quote upfront before we lift a finger.'},
+            {'q': 'How is junk removal priced?', 'a': 'Volume-based — you only pay for the space your load takes in our truck. Single items and minimum pickups are $150 (up to 2 cu. yd.), 1/4 trailer is $265, 1/2 is $475, 3/4 is $675, and a full 20 cu. yd. trailer is $875. Sumner and Robertson County customers get 10% off. Other factors include weight (heavy construction debris costs more due to rising landfill tipping fees across Middle TN), item type (mattresses, hot tubs, and tires carry disposal surcharges), and access difficulty. We quote upfront before we lift a finger.'},
             {'q': 'Do you offer same-day pickup?', 'a': 'Yes, subject to availability. Call 615-881-2505 by mid-morning and we\'ll do our best to fit you in the same day. Next-day slots are almost always available.'},
             {'q': 'What items do you NOT take?', 'a': 'We don\'t haul: wet or liquid paint, car batteries, propane tanks, asbestos-containing materials, biohazard or medical waste, or items requiring freon removal (AC units and refrigerators must be degassed by a certified tech first — we can advise). Call us if you\'re unsure about a specific item.'},
             {'q': 'Do you donate or recycle what you haul?', 'a': 'Yes. We sort loads and divert usable items to local donation centers and recyclers when possible. We also buy scrap copper and aluminum at competitive rates — ask about this when you call.'},
@@ -761,7 +770,7 @@ SERVICES = {
         'trust_body': 'Trust Junk Busters LLC for professional storage unit clean-outs across Middle TN & Southern KY — Nashville, Clarksville, and Bowling Green. Contact us at 615-881-2505 or schedule online.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
         'faqs': [
-            {'q': 'How much does a storage unit cleanout cost?', 'a': 'Storage unit cleanouts typically run $150–$450 depending on how full the unit is and what\'s inside. We price by volume — the more truck space your items take up, the higher the cost. We can give you a firm quote over the phone if you describe the unit size and how full it is.'},
+            {'q': 'How much does a storage unit cleanout cost?', 'a': 'Storage unit cleanouts typically run $150–$475 depending on how full the unit is and what\'s inside. We price by volume — the more truck space your items take up, the higher the cost. We can give you a firm quote over the phone if you describe the unit size and how full it is.'},
             {'q': 'Do I need to be at the storage facility during the cleanout?', 'a': 'You need to be there to unlock the unit at the start, but you don\'t have to stay for the duration. Many clients hand us the key and come back when we\'re done. We\'ll call you when the unit is cleared and ready for your final walkthrough.'},
             {'q': 'Can you clean out a delinquent or abandoned storage unit?', 'a': 'Yes. We work with storage facility owners and managers to clear delinquent units after the lien process is complete. We handle removal, disposal, and leave the unit swept clean and ready to re-rent. Contact us to discuss recurring contracts for facilities with multiple units.'},
             {'q': 'What items can\'t you remove from a storage unit?', 'a': 'We cannot remove hazardous materials such as propane tanks, certain chemicals, or biological waste. If you\'re unsure about an item, call us ahead of time — we can usually advise over the phone and in many cases coordinate with the right disposal vendor.'},
@@ -802,58 +811,6 @@ SERVICES = {
         ],
     },
 
-    'residential-cleaning': {
-        'slug': 'residential-cleaning',
-        'title': 'Residential Cleaning Services',
-        'hero_h1': 'Residential Cleaning Services in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green',
-        'hero_sub': 'Professional, thorough residential cleaning for homes across Davidson, Robertson, Sumner & surrounding counties.',
-        'meta_desc': 'Professional residential cleaning services in Nashville, White House & Middle Tennessee. Junk Busters keeps your home spotless. General cleaning, deep cleaning & more. Call 615-881-2505.',
-        'meta_keywords': 'residential cleaning Nashville TN, house cleaning Nashville Tennessee, home cleaning White House TN, residential cleaning Davidson County, maid service Nashville, cleaning service Robertson County',
-        'section1_title': 'Bringing Shine Back to Your Space',
-        'section1_body': [
-            'A clean home provides a comfortable and healthy living space. Dirt, dust, and clutter accumulate quickly, making rooms feel untidy. If you are looking for a reliable residential cleaning service in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green, that can help you remove clutter, Junk Busters LLC. Many people struggle to find time for deep cleaning. Our professional services handle this task, making home maintenance easier. We understand that household cleaning requires both light upkeep, while others require a more detailed approach. Our process addresses floors, surfaces, furniture, and other areas that need frequent attention.',
-            'High-traffic areas collect more dirt and dust. Kitchen grease, bathroom buildup, and unclean surfaces create an unhealthy environment. Expert cleaning removes these problems efficiently. Our methods help you maintain dust-free furniture, spotless floors, and sanitized countertops. Improving indoor air quality. Scheduling routine cleanings with us will enable you to keep your home looking and feeling fresh.',
-        ],
-        'cards_title': 'Residential Cleaning Services We Offer',
-        'yellow_cards': [
-            {'title': 'General House Cleaning', 'body': 'Keeping a home clean improves daily living. Dust, dirt, and grime build up on furniture, floors, and surfaces. Cleaning removes these particles, keeping the environment fresh. Our services include mopping, sweeping, dusting, and disinfecting high-touch surfaces. Appliances, door handles, and light switches receive special attention.'},
-            {'title': 'One-Time Deep Cleaning', 'body': 'Deep cleaning focuses on hidden dirt and neglected areas. Standard cleaning removes surface dust, but deeper grime requires extra attention. Over time, buildup forms on baseboards, vents, and ceiling fans. We clean baseboards, walls, windowsills, and hard-to-reach areas. A detailed approach creates a healthier home.'},
-            {'title': 'Move-In and Move-Out Cleaning', 'body': 'Moving brings excitement and stress. Getting into the space looks better when the space is clean. Our services include a thorough cleaning of floors, walls, appliances, and cabinets. Those moving out also benefit from our dependable cleaning service. Leaving a property clean helps get a smooth transition.'},
-            {'title': 'Recurring Cleaning Services', 'body': 'Regular cleaning keeps a busy lifestyle in check. A cleaning schedule prevents dust and dirt from accumulating. We offer weekly, bi-weekly, and monthly cleaning plans. Mopping, vacuuming, dusting, and sanitizing help maintain cleanliness. Routine maintenance makes home care simpler.'},
-        ],
-        'section2_title': None,
-        'section2_body': [],
-        'step_cards': [],
-        'trust_body': 'Junk Busters LLC delivers reliable residential cleaning for a better living experience. We help keep your property clean, making sure all areas receive proper care. Our experienced cleaning crew in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green, pays attention to every room, making sure all areas receive proper care. If you want to learn more about our residential cleaning services in White House & Nashville, reach out to us today.',
-        'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Davidson County, TN', 'Robertson County, TN', 'Sumner County, TN'],
-    },
-
-    'air-bnb-cleaning': {
-        'slug': 'air-bnb-cleaning',
-        'title': 'Air BnB Cleaning Services',
-        'hero_h1': 'Air BnB Cleaning Services in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green',
-        'hero_sub': 'Professional Airbnb cleaning to keep your rental spotless and guests happy across Middle TN & Southern KY.',
-        'meta_desc': 'Professional Airbnb cleaning services in Nashville, White House & Middle Tennessee. Fast turnovers, spotless results. Junk Busters keeps your rental 5-star ready. Call 615-881-2505.',
-        'meta_keywords': 'airbnb cleaning Nashville TN, Airbnb cleaning service Nashville Tennessee, vacation rental cleaning Nashville, short term rental cleaning Nashville, Airbnb turnover cleaning White House TN',
-        'section1_title': 'Cleaning with Your Guests in Mind',
-        'section1_body': [
-            'A well-maintained short-term rental creates a welcoming environment for guests. Cleanliness plays a major role in guest satisfaction, influencing reviews and future bookings. Travelers expect spotless spaces, fresh linens, and sanitized surfaces. Any sign of dirt, dust, or clutter can create a negative impression. At Junk Busters LLC, we provide expert AirBnB cleaning services in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green, helping you get better ratings and increase reservations. Regular cleaning removes dirt, eliminates germs, and keeps rental properties guest ready.',
-            'The appearance of each room directly affects guest comfort. A tidy space helps travelers feel comfortable and at home. By choosing us, you can create a more pleasant stay with neatly arranged furniture, dust-free surfaces, and fresh-smelling spaces. We clean kitchens, bathrooms, and living areas to make a positive impact. Our services prevent dirt and clutter from accumulating. By choosing us you create a well-prepared property that increases guest satisfaction and encourages repeat bookings. A spotless property creates a positive impression from the moment guests arrive.',
-        ],
-        'cards_title': 'Comprehensive Range of AirBnB Cleaning Solutions',
-        'yellow_cards': [
-            {'title': 'Guest Room Cleaning', 'body': 'A fresh and inviting bedroom makes guests feel comfortable. Clean linens, dust-free surfaces, and vacuumed floors improve the overall appearance of a rental. Any overlooked detail can affect how guests perceive the rental. Our services include changing bedsheets, wiping down surfaces, cleaning door handles, and removing stains from all surfaces.'},
-            {'title': 'Bathroom Sanitization', 'body': 'A sparkling bathroom adds to the overall appeal of a rental. Water spots, grime, and soap residue can create an unpleasant appearance. We scrub, disinfect showers, bathtubs, and toilets. All surfaces receive disinfection, including countertops, mirrors, and fixtures. A properly cleaned bathroom enhances guest satisfaction.'},
-            {'title': 'Kitchen Cleaning', 'body': 'A spotless kitchen makes a rental feel more inviting. Food spills, grease, and crumbs can make the space look unkempt. We clean and sanitize all kitchen surfaces. Our services include wiping countertops, disinfecting sinks, and cleaning appliances. A well-organized cooking area adds convenience for guests.'},
-            {'title': 'Living Area and Common Space Cleaning', 'body': 'A neat and organized living space makes guests feel welcome. Clutter, dust, and dirt can create a negative impression. We vacuum carpets, wipe down coffee tables, and disinfect high-touch areas. Clean surroundings create a more enjoyable stay.'},
-        ],
-        'section2_title': None,
-        'section2_body': [],
-        'step_cards': [],
-        'trust_body': 'Junk Busters LLC delivers reliable AirBnB cleaning for a better guest experience. We help keep your rental property clean, making sure all areas receive proper care. Our experienced cleaning crew in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green, pays attention to every room, making sure all areas receive proper care. Hosts benefit from fast turnovers, allowing new guests to check in without delay. To find out more information about our services and scheduling options, reach out to us today.',
-        'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
-    },
-
     'move-in-move-out-cleaning': {
         'slug': 'move-in-move-out-cleaning',
         'title': 'Move In/Move Out Cleaning',
@@ -885,32 +842,6 @@ SERVICES = {
         'step_cards': [],
         'trust_body': 'Experience the thoroughness of Junk Busters\' move-in/move-out deep cleaning services. Call 615-881-2505 or book online today to schedule your appointment and enjoy a pristine property.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Davidson County, TN', 'Robertson County, TN', 'Williamson County, TN', 'Sumner County, TN', 'Wilson County, TN'],
-    },
-
-    'recurring-maid-services': {
-        'slug': 'recurring-maid-services',
-        'title': 'Recurring Maid Services',
-        'hero_h1': 'Recurring Maid Services in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green',
-        'hero_sub': 'Consistent, reliable recurring cleaning plans — weekly, bi-weekly, or monthly — across Middle TN & Southern KY.',
-        'meta_desc': 'Recurring maid services in Nashville, White House & Middle Tennessee. Weekly, bi-weekly & monthly cleaning plans from Junk Busters. Call 615-881-2505 for a free quote.',
-        'meta_keywords': 'recurring maid services Nashville TN, maid service Nashville Tennessee, weekly cleaning service Nashville, bi-weekly cleaning Nashville, monthly cleaning service Nashville Davidson County',
-        'section1_title': 'Consistent Care for a Spotless Home',
-        'section1_body': [
-            'Keeping a clean home requires ongoing effort. Dust settles on surfaces daily, and floors collect dirt from constant use. Wiping counters, vacuuming carpets, and disinfecting bathrooms takes time, making it difficult to maintain a consistently tidy space. A structured cleaning routine keeps every room fresh, creating a more comfortable living area. Choosing our weekly, bi-weekly, or monthly cleaning services eliminates the hassle of frequent scrubbing and sweeping. We provide organized cleaning visits that prevent dust accumulation, reduce allergens, and keep surfaces germ free.',
-            'Using household cleaning products helps, but skipping scheduled maintenance results in stubborn stains and lingering odors. Floors require frequent attention to remove tracked-in debris, and furniture collects dust that affects air quality. With us, you can create a clean home that promotes healthier living, reducing allergens and bacteria that can cause discomfort.',
-        ],
-        'cards_title': 'Our Recurring Maid Services',
-        'yellow_cards': [
-            {'title': 'Cooking Area Cleaning', 'body': 'Food preparation leaves behind spills, grease, and crumbs. Over time, these attract bacteria and pests, creating unpleasant odors. Our cleaning methods remove buildup from countertops, sinks, and appliances. Stovetops, cabinet doors, and backsplashes stay free from sticky residue. We also mop and sweep floors to remove dirt.'},
-            {'title': 'Restroom Sanitization', 'body': 'Moisture and daily use lead to mold, soap scum, and lingering odors. Our routine cleaning service stops grime from building up on tiles, tubs, and toilets. Surfaces get disinfected to remove bacteria and stains. Mirrors, glass surfaces, and fixtures stay spotless, enhancing the appearance of the space. Also, floors receive thorough scrubbing to eliminate dust and residue.'},
-            {'title': 'Living and Bedroom Maintenance', 'body': 'Daily activities cause dust to settle on furniture, shelves, and electronics. We help keep tables, chairs, and decorative items clean and free from fingerprints. Vacuuming carpets and sweeping floors remove dirt, pet hair, and allergens. Our services include organizing cluttered areas to maintain a neat appearance throughout the home.'},
-            {'title': 'Floor and Surface Care', 'body': 'Shoes, spills, and daily movement leave floors dirty. Hard surfaces require frequent mopping, and carpets need vacuuming to stay fresh. With our structured cleaning routine, you can preserve floor quality and prevent damage from dirt buildup. Every visit includes thorough care and maintaining cleanliness throughout the home.'},
-        ],
-        'section2_title': None,
-        'section2_body': [],
-        'step_cards': [],
-        'trust_body': 'At Junk Busters LLC we value thorough cleaning methods, keeping homes spotless without unnecessary effort from homeowners. Our professionals follow a detailed process, focusing on essential areas that collect dust and grime. Cleaning routines allow residents to enjoy a tidy home without constant maintenance. Communication remains a priority, with clear scheduling options that fit different lifestyles. If you want to learn more about our recurring maid services in Middle TN & Southern KY — including Nashville, Clarksville, and Bowling Green, call now.',
-        'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Davidson County, TN', 'Robertson County, TN', 'Sumner County, TN', 'Williamson County, TN'],
     },
 
 
@@ -1017,7 +948,7 @@ SERVICES = {
         'hero_h1': 'Short-Term Rental Turnover Cleaning — Middle TN & Southern KY',
         'hero_sub': 'Hotel-ready Airbnb and vacation rental turnovers in Nashville, Clarksville & Bowling Green — fast scheduling, 5-star results.',
         'meta_desc': 'Hotel-ready AirBnB & vacation rental turnover cleaning in Nashville, Clarksville & Bowling Green. Fast scheduling, 5-star results. Call Junk Busters at 615-881-2505.',
-        'meta_keywords': 'airbnb cleaning Nashville TN, short-term rental turnover Clarksville TN, vacation rental maid service Bowling Green KY, Airbnb turnover cleaning Middle Tennessee, short-term rental cleaning Southern KY, VRBO cleaning Nashville, 5-star rental cleaning service',
+        'meta_keywords': 'airbnb cleaning Nashville TN, short-term rental turnover Clarksville TN, vacation rental turnover Bowling Green KY, Airbnb turnover cleaning Middle Tennessee, short-term rental cleaning Southern KY, VRBO cleaning Nashville, 5-star rental cleaning service',
         'section1_title': 'Turnover Cleaning Built for High-Volume Short-Term Rentals',
         'section1_body': [
             'In the short-term rental market, your cleaning team is your most critical operational partner. A slow or sloppy turnover leads to bad reviews, cancelled bookings, and lost revenue. Junk Busters LLC provides specialized turnover cleaning services for Airbnb hosts, VRBO operators, and vacation rental management companies across Nashville, Clarksville, Bowling Green, and the surrounding region.',
@@ -1036,33 +967,6 @@ SERVICES = {
         'step_cards': [],
         'trust_body': 'Your guests deserve a hotel-quality experience. Junk Busters LLC delivers exactly that — every turnover, every time. Call 615-881-2505 to schedule your first turnover cleaning and discuss a recurring plan that matches your booking calendar. Serving Nashville, Clarksville, Bowling Green, and the full Middle TN & Southern KY region.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
-    },
-
-    'move-out-deep-cleaning': {
-        'slug': 'move-out-deep-cleaning',
-        'title': 'Move-In / Move-Out Deep Cleaning',
-        'hero_h1': 'Move-In / Move-Out Deep Cleaning — Middle TN & Southern KY',
-        'hero_sub': 'Stress-free transition cleaning for homeowners, renters, and landlords — appliances, cabinets, baseboards, and every inch in between.',
-        'meta_desc': 'Move-out deep cleaning in Clarksville, Nashville & Bowling Green. Appliances, cabinets, baseboards — every inch cleaned. Free estimate. Call 615-881-2505.',
-        'meta_keywords': 'move out cleaning Clarksville TN, deep cleaning Nashville TN, apartment turnover cleaning Bowling Green KY, move in cleaning Middle Tennessee, move out deep clean Southern KY, rental property cleaning Nashville, security deposit cleaning Clarksville',
-        'section1_title': 'Leave Nothing Behind — or Walk Into Something Spotless',
-        'section1_body': [
-            'Moving is already stressful. The last thing you need is to lose your security deposit over cleaning — or to move into a home that the previous occupants left in rough shape. Junk Busters LLC provides thorough move-in and move-out deep cleaning services across Clarksville, Nashville, Bowling Green, and Middle TN & Southern KY, designed to meet even the strictest landlord or property management standards.',
-            'Our move-out deep cleans go well beyond standard surface cleaning. We clean inside and behind appliances, scrub cabinet interiors, detail baseboards and door frames, remove soap scum and hard water buildup from showers and tubs, clean oven interiors, and wipe down every surface — including light switches, outlet covers, and ceiling fan blades. We do the things that standard cleaning visits skip.',
-            'For move-in cleans, we make sure the property is genuinely ready for your arrival — not just "clean enough." We verify that every drawer, cabinet, and closet is wiped out, every appliance interior is clean, and the bathroom is properly sanitized. You should be able to unpack without cleaning first. That\'s the standard we hold ourselves to on every job.',
-        ],
-        'cards_title': 'What Our Move-Out Deep Clean Covers',
-        'yellow_cards': [
-            {'title': 'Kitchen — Inside & Out', 'body': 'Oven interior scrubbed and degreased. Refrigerator emptied, wiped, and deodorized. Microwave cleaned inside and out. All cabinet interiors wiped. Countertops and backsplash sanitized. Sink scrubbed. Floor mopped including corners and under appliances.'},
-            {'title': 'Bathrooms — Detail Level', 'body': 'Toilet cleaned inside bowl, under rim, and base. Shower and tub scrubbed free of soap scum and hard water deposits. Tile grout cleaned. Mirrors streak-free. Cabinet interiors wiped. Exhaust fan dusted. Floor mopped and baseboards wiped.'},
-            {'title': 'Bedrooms & Living Areas', 'body': 'All surfaces dusted including ceiling fan blades, light fixtures, and window sills. Baseboards and door frames wiped. Closet interiors vacuumed and wiped. Carpets vacuumed or hard floors swept and mopped. Window tracks cleaned.'},
-            {'title': 'Final Walkthrough & Checklist', 'body': 'Before we leave, we complete a room-by-room checklist covering every item on a standard landlord inspection list. You\'ll know exactly what was cleaned and to what standard — documentation you can use if your deposit is ever disputed.'},
-        ],
-        'section2_title': None,
-        'section2_body': [],
-        'step_cards': [],
-        'trust_body': 'Whether you\'re moving out and want your full deposit back, or moving in and want a genuinely clean start, Junk Busters LLC delivers a deep clean that passes inspection. Call 615-881-2505 for a free estimate. We serve Clarksville, Nashville, Bowling Green, and the full Middle TN & Southern KY region.',
-        'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
     },
 
     'light-demolition': {
@@ -1093,6 +997,7 @@ SERVICES = {
         'trust_body': 'Junk Busters LLC combines light demolition expertise with our full-service hauling operation — meaning the same crew that tears it down loads it up and drives it away. No subcontractors, no coordination headaches. Call 615-881-2505 for a free on-site estimate anywhere in Nashville, Clarksville, Bowling Green, or the surrounding Middle TN & Southern KY area.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
         'faqs': [
+            {'q': 'How much does light demolition cost?', 'a': 'Demolition is priced by estimate. As a guide, a half day (4 hours) runs about $1,300 and a full day (8 hours) about $2,600, before taxes and fuel. That covers a crew of 3–4 and debris haul-away. We confirm your price with a free estimate before any work starts.'},
             {'q': 'Do I need a permit to demolish a shed?', 'a': 'In most Tennessee and Kentucky municipalities, sheds under 200 sq ft don\'t require a demolition permit — but rules vary by county. We recommend confirming with your local codes office. We\'re not responsible for permit compliance.'},
             {'q': 'How long does shed demolition take?', 'a': 'Most residential sheds: 2–4 hours including cleanup and haul-away. Larger structures or those with concrete slabs take longer.'},
             {'q': 'Is there a size limit on what you demo?', 'a': 'No hard limit — we\'ve demo\'d large outbuildings and small barns. For anything over ~400 sq ft, call us to discuss access, haul volume, and pricing.'},
@@ -1100,36 +1005,6 @@ SERVICES = {
         ],
     },
 
-    'dump-trailer-rental': {
-        'slug': 'dump-trailer-rental',
-        'title': 'Dump Trailer Rental',
-        'hero_h1': 'Dump Trailer Rental in Middle TN & Southern KY',
-        'hero_sub': '20-yard dump trailer delivered to your door — $450 flat rate, up to 2 tons included. You load it, we haul it away. Limited availability, so book early.',
-        'meta_desc': '20-yard dump trailer rental in Middle TN & Southern KY. $450 flat rate covers up to 2 tons. We deliver and pick up. Call Junk Busters at 615-881-2505.',
-        'meta_keywords': 'dump trailer rental Nashville TN, dump trailer rental Clarksville TN, dump trailer rental Bowling Green KY, 20 yard trailer rental Middle Tennessee, dump trailer rental Robertson County, junk trailer rental Nashville, dump trailer delivery Nashville, DIY dumpster rental TN',
-        'section1_title': 'Skip the Labor Cost — Rent Our Dump Trailer & Load It Yourself',
-        'section1_body': [
-            'Junk Busters LLC is first and foremost a full-service junk removal company — our crews do the heavy lifting so you don\'t have to. But we know that\'s not the right fit for every job. Some customers have the manpower and just need somewhere to put it all. That\'s exactly why we offer dump trailer rental: a straightforward DIY option that gets you the hauling capacity without paying for labor.',
-            'We currently operate one 20-yard heavy-duty dump trailer. It holds the equivalent of roughly 6–8 pickup truck loads and can handle up to 2 tons of weight — enough for most residential cleanouts, landscaping projects, roofing jobs, and renovation debris. Because we only have one trailer in the fleet right now, availability is limited. We recommend calling ahead to check the schedule and reserve your spot.',
-            'We deliver the trailer to your property, drop it where you need it, and pick it up when you\'re done. Load it at your own pace — no rushing to beat a window. When you\'re ready, give us a call and we\'ll come haul everything away. Simple, transparent pricing with nothing hidden.',
-        ],
-        'cards_title': 'How It Works',
-        'yellow_cards': [
-            {'title': '1. Call to Reserve', 'body': 'We only have one trailer, so availability moves fast. Call 615-881-2505 to check the schedule and lock in your date. We\'ll confirm delivery details and review pricing based on your location.'},
-            {'title': '2. We Deliver — You Load', 'body': 'We drop the 20-yard trailer exactly where you need it. Fill it with furniture, appliances, yard debris, renovation materials, concrete, dirt, lumber — whatever you\'re clearing out. You\'ve got the time, use it.'},
-            {'title': '3. We Pick Up & Haul Away', 'body': 'When you\'re done loading, give us a call. We\'ll hook up the trailer and haul everything away for proper disposal or recycling. No dump runs, no second trips — one call and it\'s gone.'},
-        ],
-        'section2_title': 'Pricing & What\'s Included',
-        'section2_body': [
-            '<strong>$450 flat rate</strong> — includes delivery, pickup, and up to <strong>2 tons</strong> of material. That covers the vast majority of residential cleanouts and weekend projects.',
-            '<strong>Overweight fee:</strong> Any weight beyond 2 tons is charged at <strong>$100 per additional ton</strong>. We weigh at the disposal facility and will let you know if you\'re close to the limit before we pick up.',
-            '<strong>Distance fee:</strong> Deliveries beyond <strong>20 miles</strong> from our base in Orlinda, TN carry a <strong>$50 surcharge</strong>. Not sure if you\'re in range? Call us at 615-881-2505 and we\'ll check for you — no hassle.',
-            '<strong>What\'s not accepted:</strong> Hazardous materials including paint, chemicals, asbestos, propane tanks, and tires cannot go in the trailer. Everything else — furniture, appliances, mattresses, yard waste, drywall, roofing shingles, concrete, dirt — is fair game. When in doubt, ask when you book.',
-        ],
-        'step_cards': [],
-        'trust_body': 'Junk Busters LLC is growing its trailer fleet to give more customers the flexibility to handle jobs on their own terms. Right now we run one trailer and we take care of it like it\'s the only one we\'ve got — because it is. You\'ll get the same on-time, professional service we bring to every full-service job. Call 615-881-2505 to reserve your trailer today.',
-        'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Greenbrier, TN', 'Orlinda, TN', 'Simpson County, KY'],
-    },
 }
 
 CITY_PAGES = {
@@ -1182,7 +1057,7 @@ CITY_PAGES = {
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for White House landlords and property managers.', 'slug': 'eviction-clean-out'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub disassembly and removal in White House and surrounding areas.', 'slug': 'hot-tub-removal'},
             {'name': 'Move-Out Deep Cleaning', 'desc': 'Security-deposit-ready move-out cleaning for White House rental properties.', 'slug': 'move-in-move-out-cleaning'},
-            {'name': 'Light Demolition', 'desc': 'Shed teardown, deck removal, fence demo — we knock it down and haul it away.', 'slug': 'junk-removal'},
+            {'name': 'Light Demolition', 'desc': 'Shed teardown, deck removal, fence demo — we knock it down and haul it away.', 'slug': 'light-demolition'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash paid on the spot for copper, aluminum & brass in the White House area.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'As a Robertson County-based company, Junk Busters LLC is your local junk removal expert in White House, TN. We offer same-day and next-day service, upfront pricing, and a crew that treats your property with respect. Call 615-881-2505 for a free estimate.',
@@ -1264,7 +1139,7 @@ CITY_PAGES = {
             {'name': 'Estate Clean-Out', 'desc': 'Compassionate estate clearing for Robertson County families.', 'slug': 'estate-clean-out'},
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for Springfield landlords and property managers.', 'slug': 'eviction-clean-out'},
             {'name': 'Garage Clean-Out', 'desc': 'Reclaim your garage or outbuilding — we haul everything away.', 'slug': 'garage-clean-out'},
-            {'name': 'Light Demolition', 'desc': 'Shed teardown, fence removal, and deck demolition in Robertson County.', 'slug': 'junk-removal'},
+            {'name': 'Light Demolition', 'desc': 'Shed teardown, fence removal, and deck demolition in Robertson County.', 'slug': 'light-demolition'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Springfield and surrounding areas.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Robertson County REO and bank-owned properties market-ready.', 'slug': 'foreclosure-clean-out'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in the Springfield area.', 'slug': 'scrap-metal-pickup'},
@@ -1294,7 +1169,7 @@ CITY_PAGES = {
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for Goodlettsville landlords.', 'slug': 'eviction-clean-out'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Goodlettsville.', 'slug': 'hot-tub-removal'},
             {'name': 'Move-Out Cleaning', 'desc': 'Security-deposit-ready cleaning for Goodlettsville rental properties.', 'slug': 'move-in-move-out-cleaning'},
-            {'name': 'Light Demolition', 'desc': 'Shed and deck removal for Goodlettsville homeowners.', 'slug': 'junk-removal'},
+            {'name': 'Light Demolition', 'desc': 'Shed and deck removal for Goodlettsville homeowners.', 'slug': 'light-demolition'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash paid on the spot for copper, aluminum & brass in Goodlettsville.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC is Goodlettsville\'s go-to junk removal and cleanout crew. We offer upfront pricing, same-day availability, and a team that takes pride in every job. Call 615-881-2505 for a free estimate.',
@@ -1320,7 +1195,7 @@ CITY_PAGES = {
             {'name': 'Estate Clean-Out', 'desc': 'Compassionate estate clearing for Portland and northern Sumner County families.', 'slug': 'estate-clean-out'},
             {'name': 'Garage Clean-Out', 'desc': 'Reclaim your Portland garage or outbuilding — we haul everything away.', 'slug': 'garage-clean-out'},
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for Portland landlords and property managers.', 'slug': 'eviction-clean-out'},
-            {'name': 'Light Demolition', 'desc': 'Shed teardown, fence removal, and deck demo in the Portland area.', 'slug': 'junk-removal'},
+            {'name': 'Light Demolition', 'desc': 'Shed teardown, fence removal, and deck demo in the Portland area.', 'slug': 'light-demolition'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Portland and Sumner County.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Portland REO properties market-ready fast.', 'slug': 'foreclosure-clean-out'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in the Portland area.', 'slug': 'scrap-metal-pickup'},
@@ -1373,7 +1248,6 @@ CITY_PAGES = {
 
 ADDITIONAL_SERVICES = [
     {'name': 'Move In/Move Out Cleaning', 'desc': 'Thorough cleaning for new or vacated homes, making every space spotless.', 'icon': '🏠'},
-    {'name': 'Recurring Maid Services', 'desc': 'Weekly, bi-weekly, or monthly cleaning plans tailored to your schedule.', 'icon': '🧹'},
     {'name': 'Fence Removal', 'desc': 'We dismantle and haul away old wood, chain-link, or metal fencing.', 'icon': '🔧'},
     {'name': 'Estate Clean-Out', 'desc': "Full estate clearing done with care and respect during life's big transitions.", 'icon': '🏡'},
     {'name': 'Eviction Clean-Out', 'desc': 'Rapid property cleanouts for landlords needing units turned around fast.', 'icon': '🔑'},
@@ -1386,10 +1260,7 @@ ADDITIONAL_SERVICES = [
 
 ALL_SERVICES = [
     {'name': 'Junk Removal', 'desc': 'We haul away furniture, appliances, yard debris, mattresses, and more. Upfront pricing with no hidden fees.', 'slug': 'junk-removal', 'image': 'img/1000003360.jpg'},
-    {'name': 'Residential Cleaning', 'desc': 'Deep cleaning for homes of all sizes. We leave every room spotless and fresh.', 'slug': 'residential-cleaning', 'image': 'img/Recurring Maid Services.jpg'},
     {'name': 'Move In/Move Out Cleaning', 'desc': 'Thorough move-in or move-out cleaning so your property is ready for its next chapter.', 'slug': 'move-in-move-out-cleaning', 'image': 'img/image_2.jpg'},
-    {'name': 'Recurring Maid Services', 'desc': 'Flexible weekly, bi-weekly, or monthly cleaning plans to keep your home in top shape.', 'slug': 'recurring-maid-services', 'image': 'img/Recurring Maid Services.jpg'},
-    {'name': 'Air BnB Cleaning', 'desc': 'Keep your short-term rental spotless and guest-ready between every booking.', 'slug': 'air-bnb-cleaning', 'image': 'img/Move In Move Out Cleaning.jpg'},
     {'name': 'Fence Removal', 'desc': 'Old wood, chain-link, or metal fencing — we dismantle and haul it all away.', 'slug': 'fence-removal', 'image': 'img/Fence Removal.jpg'},
     {'name': 'Estate Clean-Out', 'desc': "Complete estate clearing done with care and efficiency during life's big transitions.", 'slug': 'estate-clean-out', 'image': 'img/1000003685.jpg'},
     {'name': 'Eviction Clean-Out', 'desc': 'Rapid clean-outs for landlords needing units turned over quickly and professionally.', 'slug': 'eviction-clean-out', 'image': 'img/Eviction cleanout.jpg'},
@@ -1402,9 +1273,7 @@ ALL_SERVICES = [
     {'name': 'Property Manager Hub', 'desc': 'Fast eviction cleanouts and foreclosure trash-outs for landlords, REO agents, and property management companies.', 'slug': 'property-manager-hub', 'image': 'img/Foreclosure.jpg'},
     {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/1000005980.jpg'},
     {'name': 'Short-Term Rental Turnover', 'desc': 'Hotel-ready Airbnb and vacation rental turnovers with photo reports and calendar-synced scheduling.', 'slug': 'short-term-rental-turnover', 'image': 'img/Move In Move Out Cleaning.jpg'},
-    {'name': 'Move-Out Deep Cleaning', 'desc': 'Thorough move-in/move-out cleaning — appliances, cabinets, baseboards, and every inch. Security-deposit ready.', 'slug': 'move-out-deep-cleaning', 'image': 'img/image_2.jpg'},
     {'name': 'Light Demolition', 'desc': 'Shed demolition, deck teardown, fence removal, and hot tub removal — we tear it down and haul it away in one visit.', 'slug': 'light-demolition', 'image': 'img/demolition.png'},
-    {'name': 'Dump Trailer Rental', 'desc': 'We deliver a heavy-duty dump trailer to your property, you load it on your schedule, and we haul it away. Simple flat-rate pricing.', 'slug': 'dump-trailer-rental', 'image': 'img/1000003360.jpg'},
 ]
 
 SERVICE_AREAS = [
@@ -2134,10 +2003,9 @@ Junk Busters LLC is a locally owned hauling and junk removal company based in Or
 - [Hot Tub Removal](/hot-tub-removal/): Safe disassembly and full hauling of hot tubs, spas, and jacuzzis from any location.
 - [Light Demolition](/light-demolition/): Shed demolition, deck teardown, fence removal — we tear it down and haul it away same visit.
 - [Scrap Metal Pickup & Buying](/scrap-metal-pickup/): Mobile scrap buying — we come to you, weigh copper/aluminum/brass on-site, and pay immediately.
-- [Dump Trailer Rental](/dump-trailer-rental/): Rent a dump trailer for DIY projects. We drop it, you fill it, we haul it.
 - [Property Manager Hub](/property-manager-hub/): Ongoing eviction cleanout and foreclosure trash-out contracts for property managers and REO agents.
 - [Short-Term Rental Turnover](/short-term-rental-turnover/): Hotel-ready Airbnb and VRBO turnovers with photo reports and calendar-synced scheduling.
-- [Move-Out Deep Cleaning](/move-out-deep-cleaning/): Security-deposit-ready move-in/move-out deep cleaning across Middle TN.
+- [Move-In/Move-Out Cleaning](/move-in-move-out-cleaning/): Vacancy cleaning for landlords, property managers, and homeowners between occupants.
 
 ## Service Areas
 Junk Busters serves the full Nashville–Middle TN & Southern KY region. Every town and
@@ -2153,7 +2021,20 @@ hubs from which service is dispatched.
 - [Franklin, KY](/junk-removal-franklin-ky/): Southern KY hub — Simpson, Logan, Warren, Allen Counties, plus Bowling Green, Russellville, Scottsville, Adairville, Auburn, Lewisburg, Alvaton, Smiths Grove, Oakland, Woodburn, Rockfield, Morgantown.
 
 ## Pricing
-Pricing is volume-based — you pay only for the truck space used. No hourly rates, no hidden fees. Free on-site estimates for all jobs. Typical ranges: small loads from $99, full truck loads up to $699. [See pricing](/pricing/).
+Full-service junk removal is priced by volume, with no hidden fees and free estimates:
+- Single item / minimum pickup (up to 2 cubic yards): $150
+- 1/4 trailer (5 cubic yards): $265
+- 1/2 trailer (10 cubic yards): $475
+- 3/4 trailer (15 cubic yards): $675
+- Full trailer (20 cubic yards): $875
+- Sumner and Robertson County, TN customers get 10% off.
+
+Light demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), before taxes and fuel.
+
+[See full pricing](/pricing/).
+
+## Services Not Offered
+Junk Busters does not offer dumpster or dump trailer rental, recurring maid service, or regular house cleaning.
 
 ## Contact
 - Phone: 615-881-2505
@@ -2171,7 +2052,6 @@ Pricing is volume-based — you pay only for the truck space used. No hourly rat
 - Do you buy scrap metal and come to me?
 - What is the cheapest way to get rid of a storage unit full of junk?
 - Who does foreclosure trash-outs in Nashville?
-- Can I rent a dump trailer near Nashville?
 """
     return HttpResponse(content, content_type='text/plain; charset=utf-8')
 
@@ -2241,7 +2121,7 @@ def _gift_card_email_html(gift_card):
     </div>
     <div style="padding:32px 40px;">
       <p style="margin:0 0 12px;color:#0d1b2a;font-size:16px;">Hi <strong>{gift_card.recipient_name}</strong>,</p>
-      <p style="margin:0 0 20px;color:#475569;font-size:15px;line-height:1.6;"><strong>{gift_card.buyer_name}</strong> sent you a <strong>${gift_card.amount:.0f} Junk Busters gift card</strong> — good for junk removal, estate clean-outs, cleaning services, and more!</p>
+      <p style="margin:0 0 20px;color:#475569;font-size:15px;line-height:1.6;"><strong>{gift_card.buyer_name}</strong> sent you a <strong>${gift_card.amount:.0f} Junk Busters gift card</strong> — good for junk removal, estate clean-outs, light demolition, and more!</p>
       {msg_block}
       <div style="background:#f8fafc;border:2px dashed #e2e8f0;border-radius:10px;padding:20px;text-align:center;margin-bottom:24px;">
         <div style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Your Gift Card Code</div>

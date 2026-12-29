@@ -3,10 +3,9 @@ from django import forms
 SERVICE_CHOICES = [
     ('', '— Select a service —'),
     ('Junk Removal', 'Junk Removal'),
-    ('Residential Cleaning', 'Residential Cleaning'),
-    ('Air BnB Cleaning', 'Air BnB Cleaning'),
     ('Move In/Move Out Cleaning', 'Move In/Move Out Cleaning'),
-    ('Recurring Maid Services', 'Recurring Maid Services'),
+    ('Short-Term Rental Turnover', 'Short-Term Rental Turnover'),
+    ('Light Demolition', 'Light Demolition'),
     ('Fence Removal', 'Fence Removal'),
     ('Estate Clean-Out', 'Estate Clean-Out'),
     ('Eviction Clean-Out', 'Eviction Clean-Out'),

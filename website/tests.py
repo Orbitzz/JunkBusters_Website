@@ -132,3 +132,34 @@ class GoogleReviewsSourceTests(TestCase):
                 mock.patch.object(gr, '_api_get', side_effect=OSError('404')), \
                 self.assertLogs('website.google_reviews', level='ERROR'):
             self.assertEqual(gr._fetch_business_profile_reviews('t'), (None, None))
+
+
+class DiscontinuedServicesTests(TestCase):
+    GONE = ['residential-cleaning', 'recurring-maid-services', 'air-bnb-cleaning',
+            'move-out-deep-cleaning', 'dump-trailer-rental']
+
+    def setUp(self):
+        for target in ('website.views._post_to_fc', 'website.google_reviews.get_reviews'):
+            p = mock.patch(target, return_value=([], False))
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_removed_pages_redirect_in_one_hop(self):
+        for slug in self.GONE:
+            r = self.client.get(f'/{slug}/')
+            self.assertEqual(r.status_code, 301, slug)
+            self.assertEqual(self.client.get(r['Location']).status_code, 200, slug)
+
+    def test_every_sitemap_page_renders_without_stale_links_or_prices(self):
+        import re
+        xml = self.client.get('/sitemap.xml').content.decode()
+        paths = re.findall(r'<loc>https://www\.junkbustershauling\.com(.*?)</loc>', xml) + ['/llms.txt']
+        self.assertGreater(len(paths), 30)
+        for path in paths:
+            r = self.client.get(path)
+            self.assertEqual(r.status_code, 200, path)
+            html = r.content.decode()
+            for slug in self.GONE:
+                self.assertNotIn(f'/{slug}/', html, path)
+            for stale in ('$75–$600', '$75 to $600', 'starts at $75', '$210', '$525', '$710', '$699', '$450 flat'):
+                self.assertNotIn(stale, html, path)

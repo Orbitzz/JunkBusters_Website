@@ -7,8 +7,8 @@
 
   <!-- ── Primary SEO ───────────────────────────────────────────────────── -->
   <title>{% block title %}Junk Removal Nashville &amp; Southern KY | Junk Busters LLC{% endblock %}</title>
-  <meta name="description" content="{% block meta_desc %}Junk Busters LLC provides junk removal, estate clean-outs, and cleaning services across Middle TN &amp; Southern KY — including Nashville, Clarksville, Bowling Green, and a 50-mile radius around Orlinda, TN. Call 615-881-2505 for a free quote.{% endblock %}">
-  <meta name="keywords" content="{% block meta_keywords %}estate cleanout Nashville TN, foreclosure cleanout Clarksville TN, junk removal Clarksville TN, dumpster rental Bowling Green KY, scrap copper pickup Middle Tennessee, junk removal Nashville TN, junk removal Bowling Green KY, junk hauling Middle Tennessee, eviction cleanout Nashville, shed demolition Tennessee, hot tub removal Nashville, scrap metal pickup TN KY, garage clean out Clarksville, junk removal Robertson County, junk removal Montgomery County, cleaning services Nashville, junk removal near me{% endblock %}">
+  <meta name="description" content="{% block meta_desc %}Junk Busters LLC provides junk removal, estate clean-outs, and light demolition across Middle TN &amp; Southern KY — including Nashville, Clarksville, Bowling Green, and a 50-mile radius around Orlinda, TN. Call 615-881-2505 for a free quote.{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}estate cleanout Nashville TN, foreclosure cleanout Clarksville TN, junk removal Clarksville TN, scrap copper pickup Middle Tennessee, junk removal Nashville TN, junk removal Bowling Green KY, junk hauling Middle Tennessee, eviction cleanout Nashville, shed demolition Tennessee, hot tub removal Nashville, scrap metal pickup TN KY, garage clean out Clarksville, junk removal Robertson County, junk removal Montgomery County, junk removal near me{% endblock %}">
   {% block robots %}<meta name="robots" content="index, follow">{% endblock %}
   <meta name="google-site-verification" content="hqr_4KGn8dYWDbLusEIY9ZTBvWYzze8ZigKeWJm7xP0">
   <link rel="canonical" href="{% block canonical %}https://www.junkbustershauling.com{{ request.path }}{% endblock %}">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Junk Busters LLC">
   <meta property="og:title" content="{% block og_title %}Junk Removal Nashville &amp; Southern KY | Junk Busters LLC{% endblock %}">
-  <meta property="og:description" content="{% block og_desc %}Middle TN &amp; Southern KY's trusted junk removal &amp; cleaning company. Serving Nashville, Clarksville, Bowling Green, and a 50-mile radius around Orlinda, TN. Call 615-881-2505.{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}Middle TN &amp; Southern KY's trusted junk removal &amp; cleanout company. Serving Nashville, Clarksville, Bowling Green, and a 50-mile radius around Orlinda, TN. Call 615-881-2505.{% endblock %}">
   <meta property="og:url" content="{% block og_url %}https://www.junkbustershauling.com{% endblock %}">
   <meta property="og:image" content="{% block og_image %}https://www.junkbustershauling.com{% static 'img/logo.png' %}{% endblock %}">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{% block tw_title %}Junk Removal Nashville &amp; Southern KY | Junk Busters LLC{% endblock %}">
-  <meta name="twitter:description" content="{% block tw_desc %}Middle TN &amp; Southern KY's trusted junk removal &amp; cleaning company. Call 615-881-2505.{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_desc %}Middle TN &amp; Southern KY's trusted junk removal &amp; cleanout company. Call 615-881-2505.{% endblock %}">
   <meta name="twitter:image" content="{% block tw_image %}https://www.junkbustershauling.com{% static 'img/logo.png' %}{% endblock %}">
 
   <!-- ── Schema.org Structured Data ───────────────────────────────────── -->
@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Junk Busters LLC",
-    "description": "Professional junk removal, estate clean-outs, garage clean-outs, and cleaning services serving Middle TN and Southern KY — including Nashville, Clarksville, and Bowling Green.",
+    "description": "Professional junk removal, estate clean-outs, garage clean-outs, light demolition, and move-out cleaning serving Middle TN and Southern KY — including Nashville, Clarksville, and Bowling Green.",
     "url": "https://www.junkbustershauling.com",
     "telephone": "+16158812505",
     "priceRange": "$$",
@@ -217,7 +217,6 @@
             <a href="{% url 'website:service_page' 'property-manager-hub' %}">Property Manager Hub</a>
             <a href="{% url 'website:service_page' 'scrap-metal-pickup' %}">Scrap Metal Pickup &amp; Buying</a>
             <a href="{% url 'website:service_page' 'light-demolition' %}">Light Demolition</a>
-            <a href="{% url 'website:service_page' 'dump-trailer-rental' %}">Dump Trailer Rental</a>
           </div>
         </li>
 
@@ -225,12 +224,8 @@
         <li class="nav-dropdown">
           <a href="#" class="nav-dropdown-toggle">Cleaning Services &#9662;</a>
           <div class="nav-dropdown-menu">
-            <a href="{% url 'website:service_page' 'residential-cleaning' %}">Residential Cleaning</a>
-            <a href="{% url 'website:service_page' 'air-bnb-cleaning' %}">Air BnB Cleaning</a>
             <a href="{% url 'website:service_page' 'short-term-rental-turnover' %}">Short-Term Rental Turnover</a>
             <a href="{% url 'website:service_page' 'move-in-move-out-cleaning' %}">Move In/Move Out Cleaning</a>
-            <a href="{% url 'website:service_page' 'move-out-deep-cleaning' %}">Move-Out Deep Cleaning</a>
-            <a href="{% url 'website:service_page' 'recurring-maid-services' %}">Recurring Maid Services</a>
           </div>
         </li>
 
@@ -329,18 +324,13 @@
         <li><a href="{% url 'website:service_page' 'property-manager-hub' %}">Property Manager Hub</a></li>
         <li><a href="{% url 'website:service_page' 'scrap-metal-pickup' %}">Scrap Metal Pickup &amp; Buying</a></li>
         <li><a href="{% url 'website:service_page' 'light-demolition' %}">Light Demolition</a></li>
-        <li><a href="{% url 'website:service_page' 'dump-trailer-rental' %}">Dump Trailer Rental</a></li>
       </ul>
     </li>
     <li>
       <button class="mobile-nav-dropdown-toggle">Cleaning Services <svg class="mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg></button>
       <ul class="mobile-nav-sub">
-        <li><a href="{% url 'website:service_page' 'residential-cleaning' %}">Residential Cleaning</a></li>
-        <li><a href="{% url 'website:service_page' 'air-bnb-cleaning' %}">Air BnB Cleaning</a></li>
         <li><a href="{% url 'website:service_page' 'short-term-rental-turnover' %}">Short-Term Rental Turnover</a></li>
         <li><a href="{% url 'website:service_page' 'move-in-move-out-cleaning' %}">Move In/Move Out Cleaning</a></li>
-        <li><a href="{% url 'website:service_page' 'move-out-deep-cleaning' %}">Move-Out Deep Cleaning</a></li>
-        <li><a href="{% url 'website:service_page' 'recurring-maid-services' %}">Recurring Maid Services</a></li>
       </ul>
     </li>
     <li><a href="https://book.housecallpro.com/book/junk-busters/6a1f82ced1cd4ee7865259a916fd98fd?v2=true" target="_blank" rel="noopener">Book Now</a></li>
@@ -410,7 +400,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">Junk<span>Busters</span></div>
-        <p class="footer-desc">Junk Busters LLC — Middle TN &amp; Southern KY's trusted junk removal &amp; cleaning company. Serving Nashville, Clarksville, Bowling Green, and a 50-mile radius around Orlinda, TN.</p>
+        <p class="footer-desc">Junk Busters LLC — Middle TN &amp; Southern KY's trusted junk removal &amp; cleanout company. Serving Nashville, Clarksville, Bowling Green, and a 50-mile radius around Orlinda, TN.</p>
         <p style="margin-top:14px;font-size:13px;display:flex;align-items:center;gap:6px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="#f5c800" stroke-width="2" width="14" height="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
           <a href="tel:6158812505" style="color:var(--yellow);">{{ BUSINESS_PHONE }}</a>
@@ -453,10 +443,9 @@
           <li><a href="{% url 'website:service_page' 'garage-clean-out' %}">Garage Clean-Out</a></li>
           <li><a href="{% url 'website:service_page' 'storage-unit-clean-out' %}">Storage Unit Clean-Out</a></li>
           <li><a href="{% url 'website:service_page' 'hot-tub-removal' %}">Hot Tub Removal</a></li>
-          <li><a href="{% url 'website:service_page' 'residential-cleaning' %}">Residential Cleaning</a></li>
-          <li><a href="{% url 'website:service_page' 'air-bnb-cleaning' %}">Air BnB Cleaning</a></li>
+          <li><a href="{% url 'website:service_page' 'light-demolition' %}">Light Demolition</a></li>
           <li><a href="{% url 'website:service_page' 'move-in-move-out-cleaning' %}">Move In/Move Out Cleaning</a></li>
-          <li><a href="{% url 'website:service_page' 'recurring-maid-services' %}">Recurring Maid Services</a></li>
+          <li><a href="{% url 'website:service_page' 'short-term-rental-turnover' %}">Short-Term Rental Turnover</a></li>
         </ul>
       </div>
       <div>

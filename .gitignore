@@ -17,6 +17,7 @@ media/
 # Google OAuth cache
 website/_google_reviews_cache.json
 website/_oauth_tokens.json
+website/_gbp_ids.json
 
 # OS
 .DS_Store
