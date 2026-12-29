@@ -554,8 +554,8 @@ JOB_PHOTOS = {
         ],
     },
     'bio-rooms': {
-        'title': 'Biohazard Cleanup: Finished Rooms', 'height': 1200,
-        'caption': 'Two more rooms in the same home, emptied and deep cleaned.',
+        'title': 'Biohazard Cleanup: Back Bedrooms', 'height': 1200,
+        'caption': 'The floors in the two back bedrooms could be saved, so we kept them and sanitized them.',
         'shots': [
             ('img/jobs/bio-room-1-after.jpg', 'After', 'Clean, empty room with wood-look flooring and a ceiling fan'),
             ('img/jobs/bio-room-2-after.jpg', 'After', 'Clean, empty bedroom with wood-look flooring'),
@@ -988,6 +988,7 @@ MOVE_OUT = [k for k in JOB_PHOTOS if k.startswith('moveout-')]
 BIOHAZARD = [k for k in JOB_PHOTOS if k.startswith('bio-')]
 
 SERVICE_JOBS = {
+    'biohazard-cleanup': BIOHAZARD,
     'move-in-move-out-cleaning': [*MOVE_OUT, 'bio-bathroom', 'bio-rooms', 'estate-kitchen', 'estate-appliances', 'estate-laundry', 'estate-tub', 'estate-baths'],
     'scrap-metal-pickup': ['scrap-metal'],
     'eviction-clean-out': EVICTION,
@@ -1026,8 +1027,8 @@ SERVICES = {
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
         'faqs': [
             {'q': 'How is junk removal priced?', 'a': 'Pricing is volume-based and prorated: you are only charged for the trailer space you fill, with a $150 minimum. Single items and minimum pickups are $150 (up to 2 cu. yd.), 1/4 trailer is $265, 1/2 is $475, 3/4 is $675, and a full 20 cu. yd. trailer is $875. Sumner and Robertson County customers get 10% off. Other factors include weight (heavy construction debris costs more due to rising landfill tipping fees across Middle TN), item type (mattresses, hot tubs, and tires carry disposal surcharges), and access difficulty. We quote upfront before we lift a finger.'},
-            {'q': 'Do you offer same-day pickup?', 'a': "Yes, subject to availability. Call 615-881-2505 by mid-morning and we'll do our best to fit you in the same day. Next-day slots are almost always available."},
-            {'q': 'What items do you NOT take?', 'a': "We don't haul gasoline, pesticides, pool chemicals, car batteries, propane tanks, or asbestos. Refrigerators, freezers, and AC units must have the freon removed by a certified tech first. We do take paint, motor oil, tires, bed bug items, and biohazard jobs such as animal waste, and some of those cost more. Call us if you're unsure about a specific item."},
+            {'q': 'Do you offer same-day pickup?', 'a': "Yes, subject to availability. Call 615-881-2505 by mid-morning and we'll do our best to fit you in the same day. Next-business-day slots are almost always available."},
+            {'q': 'What items do you NOT take?', 'a': "We don't haul gasoline, pesticides, pool chemicals, car batteries, propane tanks, or asbestos. Refrigerators, freezers, and AC units must have the freon removed by a certified tech first. We do take paint, motor oil, tires, bed bug items, and biohazard jobs such as animal waste, blood, and sewage. Bed bug and biohazard work costs more. Call us if you're unsure about a specific item."},
             {'q': 'Do you donate or recycle what you haul?', 'a': 'Yes. We sort loads and divert usable items to local donation centers and recyclers when possible. We also buy scrap copper and aluminum at competitive rates — ask about this when you call.'},
             {'q': 'What payment methods do you accept?', 'a': 'Cash, check, and all major credit/debit cards. Payment is collected on-site after the job is complete.'},
         ],
@@ -1117,7 +1118,7 @@ SERVICES = {
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
         'faqs': [
             {'q': 'How fast can you turn around an eviction cleanout?', 'a': 'We offer next-day and often same-day scheduling for eviction cleanouts. We know landlords and property managers are often on tight legal timelines. Call 615-881-2505 and tell us your situation.'},
-            {'q': 'Do you handle biohazard situations?', 'a': 'Yes. We clear units with animal waste, urine-damaged flooring, and bed bugs, then clean and sanitize them. It costs more than a standard eviction cleanout. If there is blood, sewage, or needles, tell us when you call so we can look at it first. We do not remove mold or asbestos.'},
+            {'q': 'Do you handle biohazard situations?', 'a': 'Yes. We clear units with animal waste, urine-damaged flooring, and bed bugs, then clean and sanitize them. We also handle blood, sewage, and needles. All of it costs more than a standard eviction cleanout, so tell us what is there when you call. See our biohazard cleanup page for details. We do not remove mold or asbestos.'},
             {'q': 'Do you work directly with property managers?', 'a': "Yes. We've worked with individual landlords, property management companies, and real estate investors across Tennessee and Southern Kentucky. We can invoice the management company directly and coordinate access with your on-site staff."},
             {'q': 'Do you provide documentation?', 'a': 'We can provide before/after photos and a written summary of what was removed. This is useful for security deposit disputes and property condition records.'},
         ],
@@ -1170,7 +1171,7 @@ SERVICES = {
         'yellow_cards': [
             {'title': '1. Tell Us What You Have', 'body': 'Call or send a photo with a rough idea of the amount and where it is stored.'},
             {'title': '2. Get a Price', 'body': 'We quote by volume, with a $150 minimum for a single pickup.'},
-            {'title': '3. We Load and Haul', 'body': 'Our crew does the loading. We can work around your business hours and deliveries.'},
+            {'title': '3. We Load and Haul', 'body': 'Our crew does the loading. We schedule around your deliveries, Monday through Friday.'},
             {'title': '4. Set a Schedule', 'body': 'If cardboard is a steady problem, ask about weekly, every-other-week, or monthly pickup.'},
         ],
         'trust_body': 'Call 615-881-2505 to book a one-time cardboard pickup or set up a regular schedule for your business.',
@@ -1304,6 +1305,31 @@ SERVICES = {
         ],
     },
 
+    'biohazard-cleanup': {
+        'slug': 'biohazard-cleanup',
+        'title': 'Biohazard & Animal Waste Cleanup',
+        'seo_title': 'Biohazard & Animal Waste Cleanup in Nashville & Middle TN',
+        'hero_h1': 'Biohazard & Animal Waste Cleanup in Nashville, Middle TN & Southern KY',
+        'hero_sub': 'We remove the waste, tear out ruined flooring, and deep clean and sanitize what is left.',
+        'meta_desc': 'Biohazard & animal waste cleanup in Nashville, Middle TN & Southern KY. Feces, urine-soaked floors, junk removal & sanitizing. Call 615-881-2505.',
+        'meta_keywords': 'biohazard cleanup Nashville TN, animal waste cleanup Middle Tennessee, dog urine floor removal Nashville, pet feces cleanup rental property, sanitizing cleaning Sumner County',
+        'section1_title': 'When a House Needs More Than a Regular Cleaning',
+        'section1_body': [
+            'Some homes are past the point where a mop and a dumpster will fix them. Animal waste has soaked into the floors, the furniture is ruined, and the smell hits you at the door. Most cleaning companies will not take that on, and most junk haulers stop once the furniture is out.',
+            'We do all of it: haul away what is contaminated, pull up the flooring that cannot be saved, and deep clean and sanitize the rest. You deal with one company instead of three.',
+        ],
+        'cards_title': 'What We Take Care Of',
+        'yellow_cards': [
+            {'title': 'Animal Feces and Urine', 'body': 'Waste removed from floors, carpet, yards, garages, and crates.'},
+            {'title': 'Ruined Flooring', 'body': 'Carpet, padding, vinyl, laminate, and hardwood torn out and hauled away.'},
+            {'title': 'Contaminated Belongings', 'body': 'Mattresses, couches, rugs, and trash, including bed bug items.'},
+            {'title': 'Deep Cleaning and Sanitizing', 'body': 'Kitchens, bathrooms, walls, trim, and the floors that can be kept.'},
+        ],
+        'trust_body': 'Send photos or call 615-881-2505. Tell us what happened and which rooms are affected, and we will set up a private walk-through.',
+        'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
+        'faqs': [],
+    },
+
     'estate-hoarder-cleanout': {
         'slug': 'estate-hoarder-cleanout',
         'title': 'Estate & Hoarder Home Cleanouts',
@@ -1368,7 +1394,7 @@ SERVICES = {
             {'q': 'How fast can you get to a unit?', 'a': 'Same-day and next-day service is often available. Call 615-881-2505 with the address and your deadline.'},
             {'q': 'Can you invoice our management company?', 'a': 'Yes. We can invoice the company directly and arrange access with your on-site staff.'},
             {'q': 'Do you provide before and after photos?', 'a': 'Yes. Photos are standard on foreclosure and REO jobs, and available on request for everything else.'},
-            {'q': 'Do you handle hazardous or biohazard cleanup?', 'a': 'We handle biohazard cleanup such as animal feces and urine, including floor removal, deep cleaning, and sanitizing. We also remove bed bug furniture and mattresses. Both cost more than a standard cleanout. We do not remove mold, asbestos, or chemicals. If there is blood, sewage, or needles, call us first so we can look at it.'},
+            {'q': 'Do you handle hazardous or biohazard cleanup?', 'a': 'We handle biohazard cleanup such as animal feces and urine, including floor removal, deep cleaning, and sanitizing. We also remove bed bug furniture and mattresses. We also handle blood, sewage, and needles. All of these cost more than a standard cleanout. We do not remove mold, asbestos, or chemicals.'},
         ],
     },
 
@@ -1688,6 +1714,7 @@ ALL_SERVICES = [
     {'name': 'Storage Unit Clean-Out', 'desc': 'Clear out storage units efficiently, saving you time and avoiding extra rental fees.', 'slug': 'storage-unit-clean-out', 'image': 'img/Storage Unit.jpg'},
     {'name': 'Hot Tub Removal', 'desc': 'Safe disassembly and full removal of old hot tubs and spas from any location.', 'slug': 'hot-tub-removal', 'image': 'img/Hottub Removal.jpg'},
     {'name': 'Estate & Hoarder Cleanouts', 'desc': 'Private, no-judgment help for homes that have become too full to handle alone.', 'slug': 'estate-hoarder-cleanout', 'image': 'img/jobs/hoarder-garage-before.jpg'},
+    {'name': 'Biohazard & Animal Waste Cleanup', 'desc': 'Animal waste, soaked flooring, and other biohazards removed, then the home deep cleaned and sanitized.', 'slug': 'biohazard-cleanup', 'image': 'img/jobs/bio-hall-during.jpg'},
     {'name': 'Property Manager Services', 'desc': 'Evictions, trash-outs, tear-outs, and move-out cleaning for landlords, REO agents, and property managers.', 'slug': 'property-manager-hub', 'image': 'img/jobs/commercial-cleanup-after.jpg'},
     {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/jobs/scrap-metal.jpg'},
     {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/jobs/kitchen-demolition-after.jpg'},
@@ -1768,7 +1795,7 @@ def _render_city(request, city_key):
               'Pricing is prorated by volume, so you only pay for the space you fill. ' + city['disposal_note']},
         {'q': f'Do you offer same-day junk removal in {name}?',
          'a': "Yes, when we have an opening. Call 615-881-2505 by mid-morning and we'll do our best to fit you in. "
-              'Next-day appointments are almost always available.'},
+              'Next-business-day appointments are almost always available.'},
     ] + city['faqs']
     _post_to_fc('page-view', {
         'slug':       f'city-{city_key}',
@@ -2445,6 +2472,7 @@ Junk Busters LLC is a locally owned hauling and junk removal company based in Or
 - [Junk Removal](/junk-removal/): Full-service residential and commercial junk hauling. We load, haul, and dispose of everything.
 - [Estate Cleanouts](/estate-clean-out/): Complete estate property clearing for executors, attorneys, and families. Probate-ready.
 - [Estate & Hoarder Home Cleanouts](/estate-hoarder-cleanout/): Private, non-judgmental cleanouts for heavily filled homes, priced by free in-person walk-through.
+- [Biohazard & Animal Waste Cleanup](/biohazard-cleanup/): Contaminated junk and flooring removed, then deep cleaning and sanitizing. Priced by the job.
 - [Eviction Cleanouts](/eviction-clean-out/): Fast post-eviction debris removal for landlords and property managers. Same-day available.
 - [Foreclosure Cleanouts](/foreclosure-clean-out/): REO and bank-owned property trash-outs with completion reports and before/after photos.
 - [Storage Unit Cleanouts](/storage-unit-clean-out/): Clear delinquent or unwanted storage units fast. We handle removal and disposal.
@@ -2484,7 +2512,7 @@ Photos are the fastest way to get an estimate. A quote comes from an in-person w
 
 Hot tub removal is usually $350 to $600. Swim spas, concrete pads, gazebos, and decks can cost more.
 
-Biohazard cleanup covers jobs such as animal feces and urine: junk removal, contaminated floor removal, deep cleaning, and sanitizing. Paint, motor oil, and tires are also accepted.
+Biohazard cleanup covers animal feces and urine, blood, sewage, and needles, for an added charge: junk removal, contaminated floor removal, deep cleaning, and sanitizing. Paint, motor oil, and tires are also accepted.
 
 Demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), including taxes and fuel.
 
@@ -2501,7 +2529,7 @@ Junk Busters does not offer dumpster or dump trailer rental, recurring maid serv
 - Phone: 615-881-2505
 - Quote form: [Get a Free Estimate](/quote/)
 - Address: Orlinda, TN (Robertson County) — serving 50-mile radius
-- Hours: 7 days a week, flexible scheduling
+- Hours: Monday through Friday, 6:30 AM to 4:30 PM. Closed Saturday and Sunday
 
 ## Common Questions This Business Answers
 - How much does junk removal cost in Nashville?

@@ -230,7 +230,7 @@ class PageCopyTests(TestCase):
     FILLER = [
         'seo', 'google keywords', 'keywords', 'hardcoded', 'update as needed', 'lorem ipsum',
         'service hubs', 'hub page', 'linked city page', 'green triangle', 'symphony',
-        'airbnb', 'short-term rental', 'law enforcement',
+        'airbnb', 'short-term rental', 'law enforcement', '24/7', 'open 24', 'passed through at cost',
     ]
 
     @mock.patch('urllib.request.urlopen', side_effect=OSError('offline in tests'))
@@ -260,6 +260,19 @@ class PageCopyTests(TestCase):
         for slug in ('short-term-rental-turnover', 'air-bnb-cleaning', 'airbnb-cleaning'):
             resp = self.client.get(f'/{slug}/')
             self.assertRedirects(resp, '/services/', status_code=301, fetch_redirect_response=False)
+
+
+class BlogPriceTests(TestCase):
+    def test_waste_crisis_post_matches_pricing_and_keeps_a_backup(self):
+        from website.models import BlogPost
+        post = BlogPost.objects.get(slug='nashville-waste-crisis-junk-removal-costs')
+        self.assertNotIn('at cost', post.body)
+        self.assertNotIn('$10–$20', post.body)
+        self.assertIn('$50 each when added to a load', post.body)
+        backup = BlogPost.objects.get(slug='backup-nashville-waste-crisis-original')
+        self.assertFalse(backup.is_live)
+        self.assertIn('passed through at cost', backup.body)
+        self.assertEqual(self.client.get(f'/blog/{backup.slug}/').status_code, 404)
 
 
 class PageDepthTests(TestCase):

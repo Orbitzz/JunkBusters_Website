@@ -13,13 +13,14 @@ SERVICE_CHOICES = [
     ('Garage Clean-Out', 'Garage Clean-Out'),
     ('Storage Unit Clean-Out', 'Storage Unit Clean-Out'),
     ('Hot Tub Removal', 'Hot Tub Removal'),
+    ('Biohazard Cleanup', 'Biohazard & Animal Waste Cleanup'),
     ('Other', 'Other'),
 ]
 
 TIME_CHOICES = [
     ('', '— Preferred time —'),
-    ('Morning (8am–12pm)', 'Morning (8am–12pm)'),
-    ('Afternoon (12pm–5pm)', 'Afternoon (12pm–5pm)'),
+    ('Morning (6:30am–12pm)', 'Morning (6:30am–12pm)'),
+    ('Afternoon (12pm–4:30pm)', 'Afternoon (12pm–4:30pm)'),
     ('Anytime', 'Anytime'),
 ]
 

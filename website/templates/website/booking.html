@@ -118,6 +118,9 @@
       if (busyDates.indexOf(this.value) !== -1) {
         notice.textContent = 'High demand on this date — we recommend calling 615-881-2505 to confirm availability.';
         notice.style.color = '#b45309';
+      } else if ([0, 6].indexOf(new Date(this.value + 'T00:00').getDay()) !== -1) {
+        notice.textContent = 'We are closed Saturday and Sunday. Please pick a weekday, or send this and we will call you to find a day that works.';
+        notice.style.color = '#b45309';
       } else {
         notice.textContent = '';
       }
