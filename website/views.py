@@ -578,6 +578,14 @@ JOB_PHOTOS = {
             ('img/jobs/evict-basement.jpg', 'Basement, after', 'Large basement cleared after an eviction cleanout'),
         ],
     },
+    'hoarder-garage': {
+        'title': 'Hoarder Garage Cleanout', 'height': 1200,
+        'caption': 'Packed wall to wall, then cleared so the floor is usable again.',
+        'shots': [
+            ('img/jobs/hoarder-garage-before.jpg', 'Before', 'Garage floor buried in clothes, boxes, and decorations before a hoarder cleanout'),
+            ('img/jobs/hoarder-garage-after.jpg', 'After', 'The same garage with the floor cleared after a hoarder cleanout'),
+        ],
+    },
     'flooring': {
         'title': 'Whole-House Cleanout & Demolition: Living Room', 'height': 900,
         'caption': 'First we cleared the furniture and junk, then pulled up the old flooring.',
@@ -745,7 +753,8 @@ EVICTION = ['evict-yard', 'evict-back', 'kitchen', 'evict-dining', 'evict-bedroo
 SERVICE_JOBS = {
     'eviction-clean-out': EVICTION,
     'estate-clean-out': HOME_CLEANOUT,
-    'estate-hoarder-cleanout': HOME_CLEANOUT,
+    'estate-hoarder-cleanout': ['hoarder-garage', *HOME_CLEANOUT],
+    'garage-clean-out': ['hoarder-garage'],
     'light-demolition': ['kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
