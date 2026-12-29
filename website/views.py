@@ -642,6 +642,73 @@ JOB_PHOTOS = {
             ('img/jobs/scrap-metal.jpg', 'Loaded up', 'Copper wire, copper pipe, and electric motors loaded for scrap metal pickup'),
         ],
     },
+    'property-1': {
+        'title': 'Full Property Cleanup', 'height': 900,
+        'caption': 'Dumped trash raked up and hauled out of the woods.',
+        'shots': [
+            ('img/jobs/property-before-1.jpg', 'Before', 'Wooded lot covered in dumped trash with a mattress and old sofa'),
+            ('img/jobs/property-during.jpg', 'During', 'Trash raked into piles beside large bins during a property cleanup'),
+            ('img/jobs/property-after-1.jpg', 'After', 'The same wooded lot cleared down to bare ground after a property cleanup'),
+        ],
+    },
+    'property-2': {
+        'title': 'Full Property Cleanup: Dumped Furniture', 'height': 900,
+        'caption': 'Mattress, sofa, and scattered trash removed.',
+        'shots': [
+            ('img/jobs/property-before-2.jpg', 'Before', 'Mattress, sofa, and trash dumped at the edge of the woods'),
+            ('img/jobs/property-before-3.jpg', 'Before', 'Dumped sofa and mattress surrounded by trash at a wooded property'),
+            ('img/jobs/property-after-2.jpg', 'After', 'Wooded area clear of trash after a property cleanup'),
+        ],
+    },
+    'construction': {
+        'title': 'Construction Debris Cleanup', 'height': 900,
+        'caption': 'Lumber scraps, plywood, and old decking hauled off the lawn.',
+        'shots': [
+            ('img/jobs/construction-before.jpg', 'Before', 'Pile of lumber scraps, plywood, and old decking in a yard'),
+            ('img/jobs/construction-after.jpg', 'After', 'Yard cleared after a construction debris cleanup'),
+        ],
+    },
+    'moveout-bath': {
+        'title': 'Move-Out Cleaning: Bathroom', 'height': 1200,
+        'caption': 'Floors swept and scrubbed, counters and fixtures wiped down.',
+        'shots': [
+            ('img/jobs/moveout-bath-before.jpg', 'Before', 'Bathroom with dirt and debris across the tile floor before a move-out cleaning'),
+            ('img/jobs/moveout-bath-after.jpg', 'After', 'The same bathroom with a clean tile floor after a move-out cleaning'),
+        ],
+    },
+    'moveout-tub': {
+        'title': 'Move-Out Cleaning: Tub', 'height': 900,
+        'caption': 'Built-up grime scrubbed out of the tub.',
+        'shots': [
+            ('img/jobs/moveout-tub-before.jpg', 'Before', 'Bathtub with heavy grime before a move-out cleaning'),
+            ('img/jobs/moveout-tub-after.jpg', 'After', 'The same bathtub scrubbed clean after a move-out cleaning'),
+        ],
+    },
+    'moveout-sink': {
+        'title': 'Move-Out Cleaning: Kitchen Sink', 'height': 900,
+        'caption': 'Stains and food debris cleaned out of the sink.',
+        'shots': [
+            ('img/jobs/moveout-sink-before.jpg', 'Before', 'Stained kitchen sink with debris before a move-out cleaning'),
+            ('img/jobs/moveout-sink-after.jpg', 'After', 'The same kitchen sink after a move-out cleaning'),
+        ],
+    },
+    'moveout-bedroom': {
+        'title': 'Move-Out Cleaning: Bedroom', 'height': 900,
+        'caption': 'Debris swept up and the floor mopped.',
+        'shots': [
+            ('img/jobs/moveout-bedroom-before.jpg', 'Before', 'Empty bedroom with debris on the floor before a move-out cleaning'),
+            ('img/jobs/moveout-bedroom-after.jpg', 'After', 'The same bedroom with a freshly mopped floor'),
+        ],
+    },
+    'moveout-rooms': {
+        'title': 'Move-Out Cleaning: Kitchen & Second Bedroom', 'height': 900,
+        'caption': 'Counters, cabinet fronts, appliances, and floors cleaned.',
+        'shots': [
+            ('img/jobs/moveout-kitchen.jpg', 'Kitchen, after', 'Clean white kitchen cabinets, counters, and sink after a move-out cleaning'),
+            ('img/jobs/moveout-stove.jpg', 'Stove, after', 'Clean stove and microwave after a move-out cleaning'),
+            ('img/jobs/moveout-bedroom-2.jpg', 'Bedroom, after', 'Empty bedroom with a clean floor after a move-out cleaning'),
+        ],
+    },
     'flooring': {
         'title': 'Whole-House Cleanout & Demolition: Living Room', 'height': 900,
         'caption': 'First we cleared the furniture and junk, then pulled up the old flooring.',
@@ -808,8 +875,10 @@ EVICTION = ['evict-yard', 'evict-back', 'kitchen', 'evict-dining', 'evict-bedroo
 
 FULL_GUT = ['gut-front', 'gut-back']
 CONDO_DEMOLITION = [k for k in JOB_PHOTOS if k.startswith('condo-')]
+MOVE_OUT = [k for k in JOB_PHOTOS if k.startswith('moveout-')]
 
 SERVICE_JOBS = {
+    'move-in-move-out-cleaning': MOVE_OUT,
     'scrap-metal-pickup': ['scrap-metal'],
     'eviction-clean-out': EVICTION,
     'estate-clean-out': HOME_CLEANOUT,
@@ -818,8 +887,8 @@ SERVICE_JOBS = {
     'light-demolition': [*FULL_GUT, *CONDO_DEMOLITION, 'kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
-    'property-manager-hub': ['evict-yard', 'commercial', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
-    'junk-removal': ['evict-yard', 'flooring', 'tires', 'commercial'],
+    'property-manager-hub': ['property-1', 'property-2', 'evict-yard', 'commercial', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
+    'junk-removal': ['property-1', 'property-2', 'construction', 'evict-yard', 'flooring', 'tires', 'commercial'],
 }
 
 SERVICES = {
