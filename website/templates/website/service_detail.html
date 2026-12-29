@@ -1,11 +1,11 @@
 {% extends "website/base.html" %}
 {% load static %}
 
-{% block title %}{{ svc.title }} | Nashville, Clarksville, Bowling Green | Junk Busters LLC{% endblock %}
+{% block title %}{{ svc.seo_title }} | Junk Busters{% endblock %}
 {% block meta_desc %}{{ svc.meta_desc }}{% endblock %}
 {% block meta_keywords %}{{ svc.meta_keywords }}{% endblock %}
 {% block canonical %}https://www.junkbustershauling.com/{{ svc.slug }}/{% endblock %}
-{% block og_title %}{{ svc.title }} | Nashville, Clarksville, Bowling Green | Junk Busters LLC{% endblock %}
+{% block og_title %}{{ svc.seo_title }} | Junk Busters{% endblock %}
 {% block og_desc %}{{ svc.meta_desc }}{% endblock %}
 
 {% block extra_schema %}
@@ -65,7 +65,7 @@
       {% for card in svc.yellow_cards %}
       <div class="yellow-card">
         <h3>{{ card.title }}</h3>
-        <p>{{ card.body }}</p>
+        <p>{{ card.body|safe }}</p>
       </div>
       {% endfor %}
     </div>
@@ -78,21 +78,10 @@
     {% endfor %}
     {% endif %}
 
-    {% if svc.step_cards %}
-    <div class="yellow-cards" style="grid-template-columns:repeat(3,1fr);">
-      {% for card in svc.step_cards %}
-      <div class="yellow-card">
-        <h3>{{ card.title }}</h3>
-        <p>{{ card.body }}</p>
-      </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-
     <!-- Trust box -->
     <div class="trust-box">
       <div>
-        <p>{{ svc.trust_body }}</p>
+        <p>{{ svc.trust_body|safe }}</p>
         <a href="/contact/" class="btn btn-yellow" style="padding:10px 24px;font-size:14px;">Contact Us</a>
       </div>
       <div class="trust-box-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="52" height="52"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
@@ -126,9 +115,9 @@
 {% if svc.local_areas %}
 <section class="section section-alt" style="padding:32px 0;">
   <div class="container">
-    <h2 style="font-size:20px;font-weight:800;margin-bottom:16px;">{{ svc.title }} — Areas We Serve:</h2>
+    <h2 style="font-size:20px;font-weight:800;margin-bottom:16px;">Where We Offer {{ svc.title }}</h2>
     {% if hub_cities %}
-    <p style="color:var(--text-muted);font-size:15px;line-height:1.75;margin-bottom:20px;">{{ svc.title }} is dispatched from all eight of our Middle Tennessee and Southern Kentucky hubs — {% for hub in hub_cities %}<a href="{{ hub.url }}" style="color:var(--yellow-dark);font-weight:600;">{{ hub.name }}</a>{% if not forloop.last %}{% if forloop.revcounter == 2 %}, and {% else %}, {% endif %}{% endif %}{% endfor %}. Each linked city page lists that community's disposal fees, sub-neighborhoods, and same-day availability.</p>
+    <p style="color:var(--text-muted);font-size:15px;line-height:1.75;margin-bottom:20px;">We are based in Orlinda, TN and work throughout Middle Tennessee and Southern Kentucky, including {% for hub in hub_cities %}<a href="{{ hub.url }}" style="color:var(--yellow-dark);font-weight:600;">{{ hub.name }}</a>{% if not forloop.last %}{% if forloop.revcounter == 2 %}, and {% else %}, {% endif %}{% endif %}{% endfor %}.</p>
     {% endif %}
     <div class="location-grid">
       {% for loc in local_areas %}

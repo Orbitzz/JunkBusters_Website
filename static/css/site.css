@@ -180,6 +180,7 @@ img { max-width: 100%; height: auto; }
 }
 .yellow-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
 .yellow-card p { font-size: 13px; line-height: 1.5; }
+.yellow-card p a { font-weight: 700; text-decoration: underline; }
 
 /* ── Trust Box ───────────────────────────────────────────────────────────── */
 .trust-box {

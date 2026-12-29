@@ -1,3 +1,4 @@
+import json
 from unittest import mock
 
 from django.test import TestCase, override_settings
@@ -221,3 +222,36 @@ class ServicePhotoTests(TestCase):
                 html = self.client.get(path).content.decode()
                 shots = sum(len(JOB_PHOTOS[k]['shots']) for k in keys)
                 self.assertEqual(html.count('/img/jobs/') , shots, path)
+
+
+class PageCopyTests(TestCase):
+    """Text written for search engines or for us must never be shown to customers."""
+
+    FILLER = [
+        'seo', 'google keywords', 'keywords', 'hardcoded', 'update as needed', 'lorem ipsum',
+        'service hubs', 'hub page', 'linked city page', 'green triangle', 'symphony',
+        'airbnb', 'law enforcement',
+    ]
+
+    @mock.patch('urllib.request.urlopen', side_effect=OSError('offline in tests'))
+    def test_no_filler_text_on_public_pages(self, _urlopen):
+        import re
+        from website.views import CITY_PAGES, SERVICES
+        paths = ['/', '/services/', '/pricing/', '/faq/', '/areas-we-serve/', '/quote/', '/book/', '/contact/', '/gallery/']
+        paths += [f'/{slug}/' for slug in SERVICES]
+        paths += [f"/{city['slug']}/" for city in CITY_PAGES.values()]
+        titles = {}
+        for path in paths:
+            resp = self.client.get(path)
+            self.assertEqual(resp.status_code, 200, path)
+            html = resp.content.decode()
+            title = re.search(r'<title>(.*?)</title>', html, re.S).group(1).strip()
+            self.assertNotIn(title, titles, f'{path} shares a title with {titles.get(title)}')
+            titles[title] = path
+            text = re.sub(r'<(script|style)\b.*?</\1>|<!--.*?-->', ' ', html, flags=re.S)
+            text = re.sub(r'<[^>]+>', ' ', text).lower()
+            for phrase in self.FILLER:
+                with self.subTest(path=path, phrase=phrase):
+                    self.assertIsNone(re.search(rf'\b{re.escape(phrase)}\b', text))
+            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                json.loads(block)
