@@ -971,33 +971,38 @@ SERVICES = {
 
     'light-demolition': {
         'slug': 'light-demolition',
-        'title': 'Light Demolition — Sheds, Decks & Fences',
-        'hero_h1': 'Light Demolition — Sheds, Decks & Fences — Middle TN & Southern KY',
-        'hero_sub': 'Safe teardown and immediate hauling of sheds, decks, fences, and hot tubs across Nashville, Clarksville & Bowling Green.',
-        'meta_desc': 'Shed demolition, deck teardown, fence removal & hot tub removal across Middle TN & Southern KY. We tear it down and haul it away. Call 615-881-2505.',
-        'meta_keywords': 'shed demolition Nashville TN, hot tub removal Clarksville TN, fence removal Bowling Green KY, deck teardown Middle Tennessee, light demolition Southern KY, shed removal Nashville, structure demolition Robertson County, deck removal Clarksville',
+        'title': 'Demolition Services',
+        'hero_h1': 'Interior & Exterior Demolition in Middle TN & Southern KY',
+        'hero_sub': 'Kitchens, bathrooms, subfloors, sheds, decks, and fences: we tear it out and haul it away across Nashville, Clarksville & Bowling Green.',
+        'meta_desc': 'Interior and exterior demolition in Middle TN & Southern KY: kitchens, bathrooms, subfloors, sheds, decks & fences. Haul-away included. Call 615-881-2505.',
+        'meta_keywords': 'demolition Nashville TN, interior demolition Nashville TN, kitchen demolition Middle Tennessee, bathroom demolition Nashville, subfloor removal Middle Tennessee, shed demolition Nashville TN, hot tub removal Clarksville TN, fence removal Bowling Green KY, deck teardown Middle Tennessee, demolition Southern KY, shed removal Nashville, structure demolition Robertson County, deck removal Clarksville',
         'section1_title': 'Tear It Down, Haul It Away — All in One Visit',
         'section1_body': [
-            'Got a rotting shed taking up yard space? A deck that\'s past its prime? A hot tub that hasn\'t worked in years? Junk Busters LLC provides light demolition and removal services across Nashville, Clarksville, Bowling Green, and the full Middle TN & Southern KY region — we tear down the structure and haul every piece away in the same visit.',
-            'Our light demolition crews are experienced in safe, controlled teardowns of wood and metal structures. We use professional-grade reciprocating saws, sledgehammers, and demolition tools to break down structures efficiently without damaging surrounding landscaping, fencing, or structures. All debris is loaded directly onto our trucks and hauled to proper disposal or recycling facilities — you don\'t lift a finger.',
+            'Remodeling and need a kitchen, bathroom, or subfloor torn out? Got a rotting shed taking up yard space? A deck that\'s past its prime? A hot tub that hasn\'t worked in years? Junk Busters LLC provides interior and exterior demolition and removal services across Nashville, Clarksville, Bowling Green, and the full Middle TN & Southern KY region — we do the tear-out and haul the debris away, so you are left with a clear space.',
+            'Our demolition crews are experienced in safe, controlled interior tear-outs and teardowns of wood and metal structures. We use professional-grade reciprocating saws, sledgehammers, and demolition tools to break down structures efficiently without damaging surrounding landscaping, fencing, or structures. All debris is loaded directly onto our trucks and hauled to proper disposal or recycling facilities — you don\'t lift a finger.',
             'Hot tub removal is one of our specialties. We safely disconnect electrical connections (we coordinate with a licensed electrician if hardwired), drain the tub, cut it into manageable sections, and haul every piece away. Most hot tub removals are completed in under two hours. We also offer same-day scheduling in many parts of our service area when our calendar allows.',
         ],
-        'cards_title': 'Structures We Demo & Remove',
+        'cards_title': 'What We Demo & Remove',
         'yellow_cards': [
+            {'title': 'Full Kitchen Demolition', 'body': 'Cabinets, countertops, backsplash, flooring, and appliances torn out and hauled away, leaving the room ready for your remodel.'},
+            {'title': 'Bathroom Demolition', 'body': 'Tubs, showers, vanities, toilets, tile, and flooring removed and hauled off so your contractor can start on a clear room.'},
+            {'title': 'Flooring & Subfloor Removal', 'body': 'We pull up old flooring and damaged or rotted subfloor and haul all of it away, whether it is one room or the whole home.'},
             {'title': 'Shed Demolition & Removal', 'body': 'Wood, metal, and vinyl sheds — any size, any condition. We dismantle the structure from the top down, remove the flooring, and haul everything away including any concrete anchors or blocks. Your yard is left clear and level after every shed demo.'},
             {'title': 'Deck Teardown & Hauling', 'body': 'Rotting or damaged decks are a safety hazard. We safely remove all decking boards, framing, posts, and hardware. Attached or freestanding, we handle both. All wood is sorted for recycling or responsible disposal — nothing left behind.'},
             {'title': 'Fence Removal', 'body': 'Wood, chain-link, metal, and vinyl fencing — we remove the panels, rails, and posts. Posts are pulled from the ground (or cut flush if concrete-footed) and the full run is hauled away. We cover full fencelines on residential, rental, and commercial properties.'},
             {'title': 'Hot Tub & Spa Removal', 'body': 'We are hot tub removal specialists across Middle TN and Southern KY. We drain the tub, safely disconnect or cap utility connections, cut the unit into sections, and load it onto our truck. Decks or enclosures surrounding the tub can also be removed in the same visit.'},
         ],
-        'section2_title': 'Other Structures We Handle',
+        'section2_title': 'Other Demolition & Larger Projects',
         'section2_body': [
-            'In addition to sheds, decks, fences, and hot tubs, we also handle swing set and playset removal, pergola and gazebo teardown, carport removal, above-ground pool removal, trampoline removal, and small outbuilding demolition. If it\'s a residential structure that doesn\'t require a permit to remove, we can likely handle it. Call 615-881-2505 and describe your project — we\'ll give you a straight answer and a free estimate.',
+            'In addition to sheds, decks, fences, and hot tubs, we also handle swing set and playset removal, pergola and gazebo teardown, carport removal, above-ground pool removal, trampoline removal, and small outbuilding demolition. Call 615-881-2505 and describe your project — we\'ll give you a straight answer and a free estimate.',
+            'Planning something bigger, like gutting a whole interior or a full house teardown? We want to hear about it. We will walk the property with you, talk through scope, permits, and utility disconnects, and give you a free estimate.',
         ],
         'step_cards': [],
-        'trust_body': 'Junk Busters LLC combines light demolition expertise with our full-service hauling operation — meaning the same crew that tears it down loads it up and drives it away. No subcontractors, no coordination headaches. Call 615-881-2505 for a free on-site estimate anywhere in Nashville, Clarksville, Bowling Green, or the surrounding Middle TN & Southern KY area.',
+        'trust_body': 'Junk Busters LLC combines demolition expertise with our full-service hauling operation — meaning the same crew that tears it down loads it up and drives it away. No subcontractors, no coordination headaches. Call 615-881-2505 for a free on-site estimate anywhere in Nashville, Clarksville, Bowling Green, or the surrounding Middle TN & Southern KY area.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
         'faqs': [
-            {'q': 'How much does light demolition cost?', 'a': 'Demolition is priced by estimate. As a guide, a half day (4 hours) runs about $1,300 and a full day (8 hours) about $2,600, including taxes and fuel. That covers a crew of 3–4 and debris haul-away. We confirm your price with a free estimate before any work starts.'},
+            {'q': 'How much does demolition cost?', 'a': 'Demolition is priced by estimate. As a guide, a half day (4 hours) runs about $1,300 and a full day (8 hours) about $2,600, including taxes and fuel. That covers a crew of 3–4 and debris haul-away. We confirm your price with a free estimate before any work starts.'},
+            {'q': 'Do you do interior demolition?', 'a': 'Yes. We tear out full kitchens, bathrooms, flooring, and subfloors, and haul away the debris. Tell us about the space and we will set up a free estimate.'},
             {'q': 'Do I need a permit to demolish a shed?', 'a': 'In most Tennessee and Kentucky municipalities, sheds under 200 sq ft don\'t require a demolition permit — but rules vary by county. We recommend confirming with your local codes office. We\'re not responsible for permit compliance.'},
             {'q': 'How long does shed demolition take?', 'a': 'Most residential sheds: 2–4 hours including cleanup and haul-away. Larger structures or those with concrete slabs take longer.'},
             {'q': 'Is there a size limit on what you demo?', 'a': 'No hard limit — we\'ve demo\'d large outbuildings and small barns. For anything over ~400 sq ft, call us to discuss access, haul volume, and pricing.'},
@@ -1057,7 +1062,7 @@ CITY_PAGES = {
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for White House landlords and property managers.', 'slug': 'eviction-clean-out'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub disassembly and removal in White House and surrounding areas.', 'slug': 'hot-tub-removal'},
             {'name': 'Move-Out Deep Cleaning', 'desc': 'Security-deposit-ready move-out cleaning for White House rental properties.', 'slug': 'move-in-move-out-cleaning'},
-            {'name': 'Light Demolition', 'desc': 'Shed teardown, deck removal, fence demo — we knock it down and haul it away.', 'slug': 'light-demolition'},
+            {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, deck removal, fence demo — we knock it down and haul it away.', 'slug': 'light-demolition'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash paid on the spot for copper, aluminum & brass in the White House area.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'As a Robertson County-based company, Junk Busters LLC is your local junk removal expert in White House, TN. We offer same-day and next-day service, upfront pricing, and a crew that treats your property with respect. Call 615-881-2505 for a free estimate.',
@@ -1139,7 +1144,7 @@ CITY_PAGES = {
             {'name': 'Estate Clean-Out', 'desc': 'Compassionate estate clearing for Robertson County families.', 'slug': 'estate-clean-out'},
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for Springfield landlords and property managers.', 'slug': 'eviction-clean-out'},
             {'name': 'Garage Clean-Out', 'desc': 'Reclaim your garage or outbuilding — we haul everything away.', 'slug': 'garage-clean-out'},
-            {'name': 'Light Demolition', 'desc': 'Shed teardown, fence removal, and deck demolition in Robertson County.', 'slug': 'light-demolition'},
+            {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, fence removal, and deck demolition in Robertson County.', 'slug': 'light-demolition'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Springfield and surrounding areas.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Robertson County REO and bank-owned properties market-ready.', 'slug': 'foreclosure-clean-out'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in the Springfield area.', 'slug': 'scrap-metal-pickup'},
@@ -1169,7 +1174,7 @@ CITY_PAGES = {
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for Goodlettsville landlords.', 'slug': 'eviction-clean-out'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Goodlettsville.', 'slug': 'hot-tub-removal'},
             {'name': 'Move-Out Cleaning', 'desc': 'Security-deposit-ready cleaning for Goodlettsville rental properties.', 'slug': 'move-in-move-out-cleaning'},
-            {'name': 'Light Demolition', 'desc': 'Shed and deck removal for Goodlettsville homeowners.', 'slug': 'light-demolition'},
+            {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed and deck removal for Goodlettsville homeowners.', 'slug': 'light-demolition'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash paid on the spot for copper, aluminum & brass in Goodlettsville.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC is Goodlettsville\'s go-to junk removal and cleanout crew. We offer upfront pricing, same-day availability, and a team that takes pride in every job. Call 615-881-2505 for a free estimate.',
@@ -1195,7 +1200,7 @@ CITY_PAGES = {
             {'name': 'Estate Clean-Out', 'desc': 'Compassionate estate clearing for Portland and northern Sumner County families.', 'slug': 'estate-clean-out'},
             {'name': 'Garage Clean-Out', 'desc': 'Reclaim your Portland garage or outbuilding — we haul everything away.', 'slug': 'garage-clean-out'},
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for Portland landlords and property managers.', 'slug': 'eviction-clean-out'},
-            {'name': 'Light Demolition', 'desc': 'Shed teardown, fence removal, and deck demo in the Portland area.', 'slug': 'light-demolition'},
+            {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, fence removal, and deck demo in the Portland area.', 'slug': 'light-demolition'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Portland and Sumner County.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Portland REO properties market-ready fast.', 'slug': 'foreclosure-clean-out'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in the Portland area.', 'slug': 'scrap-metal-pickup'},
@@ -1231,7 +1236,7 @@ CITY_PAGES = {
             {'name': 'Eviction Clean-Out', 'desc': 'Fast eviction trash-outs for Franklin KY landlords and property managers.', 'slug': 'eviction-clean-out'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Franklin and Simpson County.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Franklin KY REO properties market-ready fast.', 'slug': 'foreclosure-clean-out'},
-            {'name': 'Light Demolition', 'desc': 'Shed teardown, fence removal, and deck demo in the Franklin KY area.', 'slug': 'light-demolition'},
+            {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, fence removal, and deck demo in the Franklin KY area.', 'slug': 'light-demolition'},
             {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in Simpson County.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC is your reliable junk removal partner in Franklin, KY. We offer transparent flat-rate pricing, flexible scheduling, and a professional crew that works efficiently and respectfully. Call 615-881-2505 for a free estimate today.',
@@ -1273,7 +1278,7 @@ ALL_SERVICES = [
     {'name': 'Property Manager Hub', 'desc': 'Fast eviction cleanouts and foreclosure trash-outs for landlords, REO agents, and property management companies.', 'slug': 'property-manager-hub', 'image': 'img/Foreclosure.jpg'},
     {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/1000005980.jpg'},
     {'name': 'Short-Term Rental Turnover', 'desc': 'Hotel-ready Airbnb and vacation rental turnovers with photo reports and calendar-synced scheduling.', 'slug': 'short-term-rental-turnover', 'image': 'img/Move In Move Out Cleaning.jpg'},
-    {'name': 'Light Demolition', 'desc': 'Shed demolition, deck teardown, fence removal, and hot tub removal — we tear it down and haul it away in one visit.', 'slug': 'light-demolition', 'image': 'img/demolition.png'},
+    {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/demolition.png'},
 ]
 
 SERVICE_AREAS = [
@@ -1990,7 +1995,7 @@ def llms_txt(request):
 > Full-service junk removal, hauling, and cleanup company serving Middle Tennessee and Southern Kentucky — Nashville, Clarksville, Bowling Green, and 20+ surrounding communities. Licensed, insured, background-checked crews. Free on-site estimates. Call 615-881-2505.
 
 ## About
-Junk Busters LLC is a locally owned hauling and junk removal company based in Orlinda, TN. We specialize in residential and commercial junk removal, estate cleanouts, eviction cleanouts, foreclosure trash-outs, hoarder home restorations, light demolition, and mobile scrap metal buying. We serve a 50-mile radius around Nashville including Clarksville TN, Bowling Green KY, and all of Robertson, Montgomery, Davidson, Sumner, and Warren Counties.
+Junk Busters LLC is a locally owned hauling and junk removal company based in Orlinda, TN. We specialize in residential and commercial junk removal, estate cleanouts, eviction cleanouts, foreclosure trash-outs, hoarder home restorations, demolition, and mobile scrap metal buying. We serve a 50-mile radius around Nashville including Clarksville TN, Bowling Green KY, and all of Robertson, Montgomery, Davidson, Sumner, and Warren Counties.
 
 ## Core Services
 - [Junk Removal](/junk-removal/): Full-service residential and commercial junk hauling. We load, haul, and dispose of everything.
@@ -2001,7 +2006,7 @@ Junk Busters LLC is a locally owned hauling and junk removal company based in Or
 - [Storage Unit Cleanouts](/storage-unit-clean-out/): Clear delinquent or unwanted storage units fast. We handle removal and disposal.
 - [Garage Cleanouts](/garage-clean-out/): Reclaim your garage — we remove everything you no longer need.
 - [Hot Tub Removal](/hot-tub-removal/): Safe disassembly and full hauling of hot tubs, spas, and jacuzzis from any location.
-- [Light Demolition](/light-demolition/): Shed demolition, deck teardown, fence removal — we tear it down and haul it away same visit.
+- [Demolition](/light-demolition/): Interior and exterior demolition with haul-away: full kitchens, bathrooms, subfloors, sheds, decks, and fences. Larger projects by walk-through estimate.
 - [Scrap Metal Pickup & Buying](/scrap-metal-pickup/): Mobile scrap buying — we come to you, weigh copper/aluminum/brass on-site, and pay immediately.
 - [Property Manager Hub](/property-manager-hub/): Ongoing eviction cleanout and foreclosure trash-out contracts for property managers and REO agents.
 - [Short-Term Rental Turnover](/short-term-rental-turnover/): Hotel-ready Airbnb and VRBO turnovers with photo reports and calendar-synced scheduling.
@@ -2029,7 +2034,7 @@ Full-service junk removal is volume-based and prorated: customers are only charg
 - Full trailer (20 cubic yards): $875
 - Sumner and Robertson County, TN customers get 10% off.
 
-Light demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), including taxes and fuel.
+Demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), including taxes and fuel.
 
 Estate and hoarder home cleanouts are priced by a free in-person walk-through. They can easily reach 40–60+ cubic yards and can run $2,000 or more.
 
@@ -2125,7 +2130,7 @@ def _gift_card_email_html(gift_card):
     </div>
     <div style="padding:32px 40px;">
       <p style="margin:0 0 12px;color:#0d1b2a;font-size:16px;">Hi <strong>{gift_card.recipient_name}</strong>,</p>
-      <p style="margin:0 0 20px;color:#475569;font-size:15px;line-height:1.6;"><strong>{gift_card.buyer_name}</strong> sent you a <strong>${gift_card.amount:.0f} Junk Busters gift card</strong> — good for junk removal, estate clean-outs, light demolition, and more!</p>
+      <p style="margin:0 0 20px;color:#475569;font-size:15px;line-height:1.6;"><strong>{gift_card.buyer_name}</strong> sent you a <strong>${gift_card.amount:.0f} Junk Busters gift card</strong> — good for junk removal, estate clean-outs, demolition, and more!</p>
       {msg_block}
       <div style="background:#f8fafc;border:2px dashed #e2e8f0;border-radius:10px;padding:20px;text-align:center;margin-bottom:24px;">
         <div style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Your Gift Card Code</div>

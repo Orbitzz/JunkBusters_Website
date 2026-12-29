@@ -5,7 +5,7 @@ SERVICE_CHOICES = [
     ('Junk Removal', 'Junk Removal'),
     ('Move In/Move Out Cleaning', 'Move In/Move Out Cleaning'),
     ('Short-Term Rental Turnover', 'Short-Term Rental Turnover'),
-    ('Light Demolition', 'Light Demolition'),
+    ('Demolition', 'Demolition'),
     ('Fence Removal', 'Fence Removal'),
     ('Estate Clean-Out', 'Estate Clean-Out'),
     ('Eviction Clean-Out', 'Eviction Clean-Out'),
