@@ -528,11 +528,54 @@ LEGACY_REDIRECTS = {
 # Each shot is (image, label, alt text). 'height' is for a 900px-wide image.
 JOB_PHOTOS = {
     'kitchen': {
-        'title': 'Kitchen Demolition', 'height': 1200,
-        'caption': 'Cabinets, countertops, and appliances torn out and hauled away.',
+        'title': 'Eviction Cleanout: Kitchen Demolition', 'height': 1200,
+        'caption': 'Belongings cleared first, then cabinets, countertops, and appliances torn out and hauled away.',
         'shots': [
-            ('img/jobs/kitchen-demolition-before.jpg', 'Before', 'Kitchen with blue cabinets, cooktop, and dishwasher before demolition'),
-            ('img/jobs/kitchen-demolition-after.jpg', 'After', 'Same kitchen with cabinets and countertops removed down to the walls'),
+            ('img/jobs/evict-kitchen-lived-in.jpg', 'Before', 'Kitchen full of dishes, boxes, and belongings before an eviction cleanout'),
+            ('img/jobs/kitchen-demolition-before.jpg', 'Cleared out', 'Kitchen with blue cabinets, cooktop, and dishwasher before demolition'),
+            ('img/jobs/kitchen-demolition-after.jpg', 'Demolition', 'Same kitchen with cabinets and countertops removed down to the walls'),
+        ],
+    },
+    # Same house as 'kitchen' above. House number and personal photos are cropped out.
+    'evict-yard': {
+        'title': 'Eviction Cleanout: Front Yard', 'height': 900,
+        'caption': 'A full house of furniture, mattresses, and belongings for us to haul off.',
+        'shots': [
+            ('img/jobs/evict-yard-front.jpg', 'Before', 'Furniture, mattresses, and boxes piled in a front yard during an eviction cleanout'),
+            ('img/jobs/evict-yard-left.jpg', 'Before', 'Mattresses, shelving, and trash bags piled in a front yard'),
+            ('img/jobs/evict-yard-side.jpg', 'Before', 'Large pile of furniture, bins, and trash bags on a lawn'),
+        ],
+    },
+    'evict-back': {
+        'title': 'Eviction Cleanout: Back Yard & Driveway', 'height': 900,
+        'caption': 'Tools, storage bins, trash bags, and debris outside the home.',
+        'shots': [
+            ('img/jobs/evict-backyard.jpg', 'Back yard, before', 'Back yard filled with tools, storage bins, and debris'),
+            ('img/jobs/evict-driveway.jpg', 'Driveway, before', 'Long pile of trash bags, boxes, and furniture beside a driveway'),
+        ],
+    },
+    'evict-dining': {
+        'title': 'Eviction Cleanout: Dining Room Demolition', 'height': 900,
+        'caption': 'Built-in cabinets torn out and hauled away.',
+        'shots': [
+            ('img/jobs/evict-dining-before.jpg', 'Before', 'Dining room with blue and green built-in cabinets'),
+            ('img/jobs/evict-dining-after.jpg', 'After', 'The same dining room wall with the built-in cabinets removed'),
+        ],
+    },
+    'evict-bedrooms': {
+        'title': 'Eviction Cleanout: Bedrooms', 'height': 1200,
+        'caption': 'Bedrooms emptied out after the eviction.',
+        'shots': [
+            ('img/jobs/evict-bedroom-1.jpg', 'After', 'Empty bedroom with blue and green walls after an eviction cleanout'),
+            ('img/jobs/evict-bedroom-2.jpg', 'After', 'Empty bedroom with dark blue walls after an eviction cleanout'),
+        ],
+    },
+    'evict-more': {
+        'title': 'Eviction Cleanout: Bathroom & Basement', 'height': 900,
+        'caption': 'Cleared from the upstairs bathroom down to the basement.',
+        'shots': [
+            ('img/jobs/evict-bathroom.jpg', 'Bathroom, after', 'Bathroom cleared after an eviction cleanout'),
+            ('img/jobs/evict-basement.jpg', 'Basement, after', 'Large basement cleared after an eviction cleanout'),
         ],
     },
     'flooring': {
@@ -697,14 +740,17 @@ JOB_PHOTOS = {
 HOUSE_DEMOLITION = ['flooring'] + [k for k in JOB_PHOTOS if k.startswith('house-')]
 HOME_CLEANOUT = [k for k in JOB_PHOTOS if k.startswith('home-')]
 
+EVICTION = ['evict-yard', 'evict-back', 'kitchen', 'evict-dining', 'evict-bedrooms', 'evict-more']
+
 SERVICE_JOBS = {
+    'eviction-clean-out': EVICTION,
     'estate-clean-out': HOME_CLEANOUT,
     'estate-hoarder-cleanout': HOME_CLEANOUT,
-    'light-demolition': ['kitchen', 'shed', *HOUSE_DEMOLITION, 'basement'],
+    'light-demolition': ['kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
-    'property-manager-hub': ['commercial', *HOUSE_DEMOLITION],
-    'junk-removal': ['flooring', 'tires', 'commercial'],
+    'property-manager-hub': ['evict-yard', 'commercial', *HOUSE_DEMOLITION],
+    'junk-removal': ['evict-yard', 'flooring', 'tires', 'commercial'],
 }
 
 SERVICES = {
