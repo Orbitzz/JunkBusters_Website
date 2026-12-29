@@ -260,3 +260,26 @@ class PageCopyTests(TestCase):
         for slug in ('short-term-rental-turnover', 'air-bnb-cleaning', 'airbnb-cleaning'):
             resp = self.client.get(f'/{slug}/')
             self.assertRedirects(resp, '/services/', status_code=301, fetch_redirect_response=False)
+
+
+class PageDepthTests(TestCase):
+    """Service and city pages need real content, and city pages must not be copies of each other."""
+
+    @mock.patch('urllib.request.urlopen', side_effect=OSError('offline in tests'))
+    def test_pages_have_real_and_distinct_content(self, _urlopen):
+        import re
+        from website.page_content import CITY_CONTENT, SERVICE_CONTENT
+        from website.views import CITY_PAGES, SERVICES
+        custom = {slug for slug, s in SERVICES.items() if s.get('custom_template')}
+        self.assertEqual(set(SERVICE_CONTENT), set(SERVICES) - custom)
+        self.assertEqual(set(CITY_CONTENT), set(CITY_PAGES))
+        slugs = list(SERVICE_CONTENT) + [CITY_PAGES[k]['slug'] for k in CITY_CONTENT]
+        seen = {}
+        for slug in slugs:
+            html = self.client.get(f'/{slug}/').content.decode()
+            start = html.index('class="service-hero"')
+            text = re.sub(r'<(script|style)\b.*?</\1>', ' ', html[start:html.index('location-grid')], flags=re.S)
+            self.assertGreater(len(re.sub(r'<[^>]+>', ' ', text).split()), 700, slug)
+            for heading in re.findall(r'<h2>(.*?)</h2>', text):
+                self.assertNotIn(heading, seen, f'{slug} repeats a heading from {seen.get(heading)}')
+                seen[heading] = slug

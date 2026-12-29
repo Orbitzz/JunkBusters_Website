@@ -4,7 +4,7 @@ from django.http import Http404, HttpResponse
 from django.views.decorators.http import require_http_methods
 from django.core.mail import EmailMessage, EmailMultiAlternatives
 from django.conf import settings
-from .page_content import SERVICE_CONTENT
+from .page_content import CITY_CONTENT, SERVICE_CONTENT
 from .forms import QuoteForm, BookingForm
 from .models import BookingRequest, GiftCard
 from .omnihq_client import ohq_headers
@@ -1727,7 +1727,16 @@ def service_page(request, slug):
 
 
 def _render_city(request, city_key):
-    city = CITY_PAGES[city_key]
+    city = {**CITY_PAGES[city_key], **CITY_CONTENT[city_key]}
+    name = city['city_name']
+    city['faqs'] = [
+        {'q': f'How much does junk removal cost in {name}?',
+         'a': 'It starts at $150 for a minimum pickup and goes up to $875 for a full 20 cubic yard trailer. '
+              'Pricing is prorated by volume, so you only pay for the space you fill. ' + city['disposal_note']},
+        {'q': f'Do you offer same-day junk removal in {name}?',
+         'a': "Yes, when we have an opening. Call 615-881-2505 by mid-morning and we'll do our best to fit you in. "
+              'Next-day appointments are almost always available.'},
+    ] + city['faqs']
     _post_to_fc('page-view', {
         'slug':       f'city-{city_key}',
         'title':      city.get('name', city_key),
@@ -1739,6 +1748,7 @@ def _render_city(request, city_key):
     neighbor_hubs = [h for h in SERVICE_AREAS_PRIMARY if h['url'].strip('/') != this_slug]
     return render(request, 'website/city_landing.html', {
         'city': city,
+        'faq_schema': faq_schema(city['faqs']),
         'local_areas': enrich_areas(city.get('local_areas', [])),
         'neighbor_hubs': neighbor_hubs,
     })

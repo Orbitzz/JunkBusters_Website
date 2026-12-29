@@ -534,3 +534,294 @@ SERVICE_CONTENT = {
         ],
     },
 }
+
+
+def src(url, text):
+    """Link to the official page a local fact came from."""
+    return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
+
+
+DISCOUNT_PRICE = '$135 minimum, $787.50 full trailer, with your 10% off'
+STANDARD_PRICE = '$150 minimum, $875 full trailer'
+
+
+# City rules below were checked on official city and county pages in December
+# 2026. Fees and hours change often, so they are left out or linked.
+CITY_CONTENT = {
+
+    'nashville': {
+        'facts': [
+            ('Load price', STANDARD_PRICE),
+            ('Local office', '159 4th Ave North, Ste 236'),
+            ('Works for', 'Houses, apartments, condos, and businesses'),
+            ('Scheduling', 'Next-day is common, same-day when open'),
+        ],
+        'intro': [
+            'Junk removal in Nashville comes with problems you do not have in a small town: third-floor walk-ups, tight alleys, no place to park, and condo rules about when you can use the elevator. We handle furniture, appliances, full property cleanouts, and demolition across Davidson County, and we plan for parking and access before we show up.',
+            'You pay by volume, starting at $150. Our crew does the lifting, loading, and hauling, and the price is set before we start.',
+        ],
+        'sections': [
+            sec('Nashville Bulk Pickup vs. Hiring a Junk Removal Company',
+                p('Metro has its own bulky item collection, and if you own a house with a front curb it is worth checking first. It covers furniture, mattresses, and appliances. You request a pickup, get a start date, and leave the items at the curb.'),
+                p('It does not fit every situation. According to ' + src('https://www.nashville.gov/departments/waste-services/convenience-centers/bulky-item-collection', 'Metro\'s bulky item rules') + ':'),
+                ul('Crews do not go onto private property, which leaves out most apartment, condo, and townhome complexes, private roads, and gated communities',
+                   'Businesses are not served',
+                   'Items left from an eviction are not collected',
+                   'Tires, drywall, roofing, glass, paint, concrete, and bagged items are not accepted',
+                   'You have to get everything to the curb yourself'),
+                p('That is where we help. We come inside, go up the stairs, and haul from complexes, offices, and rentals. We also take tires, drywall, roofing, and concrete. The one thing on that list we cannot take is wet paint.')),
+            sec('Apartment and Condo Cleanouts',
+                p('If you live in a building with a loading dock or a freight elevator, book the elevator first and give us the time window. Let us know the floor, whether there is a gate code, and where a truck and trailer can park. If street parking is tight, we can bring items down first and load quickly.'),
+                p('Leaving a rental? We can take the furniture you are not moving and do the <a href="/move-in-move-out-cleaning/">move-out cleaning</a> after it is empty.')),
+            sec('Older Homes and Renovation Debris',
+                p('Neighborhoods such as Germantown, Edgefield, Lockeland Springs, Edgehill, and Belmont-Hillsboro have some of the oldest homes in the city. Remodeling one often means plaster, layers of flooring, and cast iron tubs, all of it heavy. Davidson County has no commercial construction landfill open to independent haulers, so that debris has to be driven to another county. That is why heavy construction debris is priced separately, at $875 for up to 10 cubic yards.'),
+                p('Metro requires a permit to demolish a building or structure, and many older neighborhoods have historic overlays with added rules. Call Metro Codes at 615-862-6550 before you schedule <a href="/light-demolition/">demolition</a>.')),
+            sec('Taking It to a Nashville Convenience Center Yourself',
+                p('If you have a truck and only a few things, Metro runs convenience centers at Anderson Lane, East, Ezell Pike, and Omohundro Place. You need to show a Davidson County address, commercial vehicles are not allowed, and you do your own unloading. Check ' + src('https://www.nashville.gov/departments/waste-services/convenience-centers', 'the current rules and fees') + ' before you load up, since each center accepts different items.')),
+            sec('Property Cleanouts for Landlords, Realtors, and Businesses',
+                p('We clear rentals, estates, foreclosures, offices, and retail spaces in Nashville, Antioch, Madison, Bellevue, Donelson, Hermitage, and the surrounding area. If you manage more than one property, see our <a href="/property-manager-hub/">property manager services</a>. For a family home, start with <a href="/estate-clean-out/">estate cleanouts</a>.')),
+        ],
+        'faqs': [
+            q('Does Metro Nashville pick up furniture from apartments?', 'Metro bulky item collection does not go onto private property, which includes most apartment, condo, and townhome complexes. We pick up from inside your unit.'),
+            q('Can you haul items left after an eviction in Nashville?', 'Yes. Metro does not collect eviction items. We clear the unit and the curb once you have legal possession.'),
+            q('Do you pick up in downtown Nashville?', 'Yes. Tell us about parking, loading docks, and elevator times when you book so we can plan around them.'),
+        ],
+    },
+
+    'hendersonville': {
+        'facts': [
+            ('Load price', DISCOUNT_PRICE),
+            ('County', 'Sumner County, 10% off load prices'),
+            ('We take', 'Whole-house cleanouts, move-out piles, and remodel debris'),
+            ('Scheduling', 'Next-day is common, same-day when open'),
+        ],
+        'intro': [
+            'Hendersonville homeowners tend to call us for the jobs that are too big for the curb: a garage that has filled up over twenty years, an old deck that needs to come down, or a parent\'s house that has to be emptied before it sells.',
+            'We serve the whole city, including Indian Lake, Walton Ferry, Cages Bend, Rockland Road, and Old Town. As a Sumner County customer, you get 10% off our load prices.',
+        ],
+        'sections': [
+            sec('What Hendersonville\'s Trash Pickup Will Not Take',
+                p('Hendersonville has a good curbside program. Residents can set out two bulk items a week, so if you have one couch and can get it to the street, use it. ' + src('https://www.hvilletn.org/301/Bulk-Trash-Items', 'The city\'s bulk trash rules') + ' do rule out some common jobs:'),
+                ul('Cleanouts and move-outs',
+                   'Construction and remodeling material',
+                   'Carpet and tires',
+                   'Refrigerators and freezers that still have refrigerant in them',
+                   'Sectionals and trampolines that have not been taken apart'),
+                p('Most bulk items also have to be 50 pounds or less. That is where we come in. We carry items out of the house, take apart what needs it, and remove everything in one visit instead of two pieces a week.')),
+            sec('Garage and Whole-House Cleanouts',
+                p('Many Hendersonville homes are single-family houses on good-sized lots, with a garage, an attic, and often a shed. That is plenty of room to collect things. We can empty one space or work through the whole house. See how a <a href="/garage-clean-out/">garage cleanout</a> works, or read about <a href="/estate-clean-out/">estate cleanouts</a> if you are settling a family home.')),
+            sec('Lake Homes, Decks, and Hot Tubs',
+                p('Homes near Old Hickory Lake often have decks, sheds, and hot tubs that have seen a lot of weather. We cut up and haul away <a href="/hot-tub-removal/">hot tubs</a>, usually for $350 to $600, and take down <a href="/light-demolition/">decks, sheds, and old fences</a>. If the yard slopes toward the water, send photos so we can plan how to get everything out.'),
+                p('Call Hendersonville Building & Codes at 615-822-3802 to ask whether your demolition project needs a permit.')),
+            sec('Moving Out or Selling a Hendersonville Home',
+                p('Closing dates do not wait for a two-item weekly pickup. If you are moving, call us once you know what is not going with you. We can clear the leftovers after the movers leave, then do the <a href="/move-in-move-out-cleaning/">move-out cleaning</a> so the house is empty and ready for the walk-through. Realtors can meet us at the home or leave a lockbox code.')),
+            sec('Hauling It to the Dump Yourself',
+                p('The nearest place to take a load is the ' + src('https://www.resourceauthorityinsumner.org/', 'Resource Authority in Sumner County') + ' at 625 Rappahannock Wire Road in Gallatin. It charges by weight and has separate fees for mattresses and tires. It does not take hazardous waste. If you do not have a truck, or the load would take several trips, compare the fees, fuel, and time with having us do it.')),
+        ],
+        'faqs': [
+            q('Does the city of Hendersonville pick up furniture?', 'Yes, residents can set out up to two bulk items a week at the curb, with weight limits and some exclusions. The city does not collect cleanouts or move-outs. We do.'),
+            q('Can you remove carpet and remodeling debris in Hendersonville?', 'Yes. The city does not collect either one at the curb. We can haul a pile you already have or do the tear-out as well.'),
+            q('Do Hendersonville customers get a discount?', 'Yes. Hendersonville is in Sumner County, so load prices are 10% off. A minimum pickup is $135 instead of $150.'),
+        ],
+    },
+
+    'gallatin': {
+        'facts': [
+            ('Load price', DISCOUNT_PRICE),
+            ('County', 'Sumner County, 10% off load prices'),
+            ('We take', 'Carpet, toilets, tires, and remodel debris'),
+            ('Scheduling', 'Next-day is common, same-day when open'),
+        ],
+        'intro': [
+            'We haul junk for homes, rentals, and businesses all over Gallatin, from older houses around the Square to newer neighborhoods near Fairvue and Foxland. If it is too big, too heavy, or too much for the monthly city pickup, we can usually get it out this week.',
+            'Gallatin is in Sumner County, so you get 10% off our load prices. A minimum pickup is $135.',
+        ],
+        'sections': [
+            sec('How Gallatin\'s Monthly Bulk Pickup Works',
+                p('The city offers bulk pickup once a month for its trash customers. You have to get on the list ahead of time, and items cannot sit at the curb for more than five days before the pickup. It covers furniture, appliances, and scrap metal. Get the current dates from the ' + src('https://www.gallatintn.gov/417/Bulk-Pick-Up', 'city\'s bulk pickup page') + ' or call 615-452-2147.'),
+                p('The city does not take remodeling debris, carpet, toilets, tires, auto parts, or concrete. If you have any of those, missed the sign-up, or cannot wait until next month, give us a call.')),
+            sec('An Alternative to Renting a Dumpster in Gallatin',
+                p('A lot of people start by looking for a dumpster. If you have a two-week project and want to load it yourself, renting one is a good choice, though we do not rent them. If the pile is ready to go now, junk removal is often easier. Nothing sits in your driveway, there is no rental period, and you do not lift anything. Our 20 cubic yard trailer leaves the same day it arrives, and you only pay for the part you fill.')),
+            sec('Demolition and Remodel Debris',
+                p('We tear out kitchens, bathrooms, flooring, and drywall, and take down sheds and decks. Gallatin has a demolition permit application that asks for an asbestos letter or report and proof that utilities are disconnected. Ask Building Codes at 615-451-5968 whether your project needs one.'),
+                p('If your home is in the East Main Street or Woodson Terrace historic district, check with the city before removing any structure, because there is a separate approval process. Then see how our <a href="/light-demolition/">demolition service</a> is priced.')),
+            sec('Estate, Eviction, and Rental Cleanouts',
+                p('For families, we clear homes room by room and set aside what you want to keep. For landlords, we empty units so repairs can start. Read more about <a href="/estate-clean-out/">estate cleanouts</a> and <a href="/eviction-clean-out/">eviction cleanouts</a>. If you have copper, brass, or aluminum, we also <a href="/scrap-metal-pickup/">buy scrap metal</a> and can pick it up in Gallatin.')),
+            sec('Where to Take Junk in Gallatin Yourself',
+                p('The ' + src('https://www.resourceauthorityinsumner.org/', 'Resource Authority in Sumner County') + ' is right in town at 625 Rappahannock Wire Road. It takes household trash and construction debris by weight, and charges separately for mattresses and tires. It does not take hazardous waste. For one pickup load, doing it yourself may cost less. For a full garage, count the trips first.')),
+        ],
+        'faqs': [
+            q('Will the city of Gallatin pick up carpet or remodeling debris?', 'No. Those are on the list of items the city does not take with bulk pickup. We haul both.'),
+            q('Do you rent dumpsters in Gallatin?', 'No. We bring a 20 cubic yard trailer, load it for you, and take it away the same day.'),
+            q('Do Gallatin customers get a discount?', 'Yes. Gallatin is in Sumner County, so load prices are 10% off.'),
+        ],
+    },
+
+    'portland': {
+        'facts': [
+            ('Load price', DISCOUNT_PRICE),
+            ('County', 'Sumner County, 10% off load prices'),
+            ('We take', 'Barn, shed, and house cleanouts'),
+            ('Our base', 'Next door in Orlinda, TN'),
+        ],
+        'intro': [
+            'Portland is right in our backyard. Our crew and trailers are based in neighboring Orlinda, so house cleanouts, barn cleanouts, and single-item pickups in Portland are some of the easiest for us to schedule.',
+            'We work in town and out in the county, including Mitchellville and the areas along the Kentucky line. Sumner County customers get 10% off load prices.',
+        ],
+        'sections': [
+            sec('House, Barn, and Shed Cleanouts in Portland',
+                p('Portland picks up large items by request inside the city limits. ' + src('https://cityofportlandtn.gov/239/Sanitation-Department', 'The Sanitation Department') + ' does not take cleanouts of homes, barns, or sheds, or items from a move-out. It also leaves remodeling debris, tires, roofing, and concrete.'),
+                p('Those are the jobs we do most. Old barns and outbuildings around Portland can hold decades of lumber, tools, tires, fencing, and broken equipment. We sort out what you want to keep, load the rest, and separate the metal. If the building itself is ready to come down, ask about <a href="/light-demolition/">shed and structure removal</a>.')),
+            sec('If You Live Outside the City Limits',
+                p('City pickup and the city\'s convenience center are only for Portland residents. If you are out in the county, there is no curbside crew to call for a couch or an old freezer. We drive out to rural addresses all the time. Tell us about long gravel driveways, gates, or soft ground so we bring the right setup.')),
+            sec('Rentals, Vacant Homes, and Evictions',
+                p('Portland\'s sanitation rules do not cover vacant homes or evictions, and landlords and contractors cannot use the convenience center. If you own a rental here, we can clear it, haul everything, and <a href="/move-in-move-out-cleaning/">clean it</a> for the next tenant. See <a href="/eviction-clean-out/">eviction cleanouts</a> for how that works.')),
+            sec('Do It Yourself: Portland\'s Convenience Center',
+                p('City residents can take furniture, mattresses, appliances, and electronics to the ' + src('https://www.cityofportlandtn.gov/240/Convenience-Center', 'convenience center') + ' at 1137 Parkers Chapel Road. It is open only certain days and does not take household trash. For bigger loads, the Resource Authority in Sumner County is in Gallatin.')),
+            sec('Permits for Tearing Down a Structure',
+                p('Portland Building Codes issues demolition permits. Call 615-325-6776 with the size and location of your shed, barn, or house before the work is scheduled.')),
+        ],
+        'faqs': [
+            q('Will the city of Portland clean out my barn or shed?', 'No. The city does not collect home, barn, or shed cleanouts. We do, both inside and outside the city limits.'),
+            q('How far outside Portland do you go?', 'We cover all of the Portland area, including Mitchellville, Orlinda, and across the line into Franklin, KY.'),
+            q('Do Portland customers get a discount?', 'Yes. Portland customers get 10% off load prices, so a minimum pickup is $135.'),
+        ],
+    },
+
+    'springfield': {
+        'facts': [
+            ('Load price', DISCOUNT_PRICE),
+            ('County', 'Robertson County, 10% off load prices'),
+            ('We take', 'Mattresses, carpet, tires, and sheds'),
+            ('Available', 'Year-round, not just April and October'),
+        ],
+        'intro': [
+            'Springfield only collects bulky waste from the curb in April and October. The rest of the year, that couch or stack of old mattresses is up to you. We haul junk in Springfield all year, and we do the carrying.',
+            'Our crew is based in Robertson County, in Orlinda. You get 10% off our load prices, with a minimum pickup of $135.',
+        ],
+        'sections': [
+            sec('Springfield Bulky Waste Collection: What to Know',
+                p('During April and October, city crews collect a limited number of bulky items from residents without a call. In other months, putting junk at the curb can lead to a fine, according to ' + src('https://www.springfieldtn.gov/204/Bulky-Waste-Collection', 'the city\'s bulky waste page') + '. Apartments, condos, and businesses are not included.'),
+                p('Even in those two months, there is a long ' + src('https://www.springfieldtn.gov/409/What-Cannot-Be-Collected', 'list of what the city cannot collect') + ':'),
+                ul('Mattresses and box springs',
+                   'Tires',
+                   'Carpet, lumber, and remodeling debris',
+                   'Roofing and sheds',
+                   'Toilets',
+                   'Belongings from an eviction or a change of tenants'),
+                p('We take all of those. Mattresses and box springs are $50 each when added to a load, and tires start at $15.')),
+            sec('Rental and Eviction Cleanouts in Springfield',
+                p('Since the city will not collect items after a tenant leaves, landlords need another plan. We empty the unit, clear the yard, and can tear out ruined flooring while we are there. Once you have possession, call us with the address. You can read more about <a href="/eviction-clean-out/">eviction cleanouts</a> and <a href="/property-manager-hub/">services for property managers</a>.')),
+            sec('Older Homes, Full Attics, and Sheds',
+                p('Springfield has a good share of older houses, especially around the Square. They often come with packed attics, basements with narrow stairs, and a shed that is past saving. We carry items down, take apart furniture that will not fit through the door, and <a href="/light-demolition/">remove sheds</a>. The city says demolition may need a permit, so call Codes at 615-382-2200 first.')),
+            sec('Taking a Load to the Robertson County Transfer Station',
+                p('If you have a truck, the ' + src('https://www.robertsoncountytn.gov/departments/solid_waste/transfer_station.php', 'county transfer station') + ' is at 2916 W. County Farm Road. It charges by weight, with extra fees for mattresses and appliances that contain refrigerant. The smaller county convenience centers in Greenbrier, Cedar Hill, Orlinda, and Cross Plains only take bagged household garbage, so do not drive a couch there.')),
+            sec('Junk Removal, Not Weekly Trash Service',
+                p('We are not a weekly trash company. We come when you need us, take everything you point to, and leave the space swept. That makes us a good fit for a <a href="/garage-clean-out/">garage cleanout</a>, a move, an <a href="/estate-clean-out/">estate</a>, or one big item you cannot lift.')),
+        ],
+        'faqs': [
+            q('When does Springfield, TN pick up bulky trash?', 'The city collects bulky items in April and October only. We pick up year-round.'),
+            q('Who takes old mattresses in Springfield?', 'The city does not collect mattresses or box springs. We do. A single mattress is a minimum pickup at $135 with your Robertson County discount, or $50 when added to a load.'),
+            q('Do you serve the rest of Robertson County?', 'Yes, including Greenbrier, Cedar Hill, Cross Plains, Orlinda, Coopertown, and Adams, all with 10% off load prices.'),
+        ],
+    },
+
+    'white-house': {
+        'facts': [
+            ('Load price', DISCOUNT_PRICE),
+            ('County', 'Robertson and Sumner, both 10% off'),
+            ('We take', 'Full cleanouts, electronics, and remodel debris'),
+            ('Our base', 'Nearby in Orlinda, TN'),
+        ],
+        'intro': [
+            'White House sits across the Robertson and Sumner County line, and it does not matter which side you live on. You get 10% off our load prices either way. Our crew is based nearby in Orlinda, so we are in White House often.',
+            'We pick up single items, clear garages and whole houses, haul remodeling debris, and take down sheds and decks.',
+        ],
+        'sections': [
+            sec('White House Bulk Pickup and When to Call Us Instead',
+                p('The ' + src('https://www.whitehousetn.gov/288/Sanitation-Division', 'city\'s Sanitation Division') + ' picks up bulk items by request. It is first come, first served, and there is a charge. Electronics and hazardous waste are not accepted. For one item that is already at the curb, call them at 615-672-3654 and compare.'),
+                p('We make more sense when:'),
+                ul('Items are still inside, upstairs, or behind the house',
+                   'You have a full garage or several rooms to clear',
+                   'You need it gone by a certain day',
+                   'You have TVs, computers, or other electronics',
+                   'There is remodeling debris mixed in')),
+            sec('Looking for a Dumpster Rental in White House?',
+                p('We do not rent dumpsters, but we may be able to save you the trouble. With a dumpster, you find a place to put it, load it yourself, and pay for the whole container even if it is half full. With us, a crew loads a 20 cubic yard trailer for you and hauls it off the same day, and you only pay for the space you use. If your project will take several weeks, a dumpster is probably the better choice.')),
+            sec('Moving In or Moving Out',
+                p('White House has added a lot of new neighborhoods, including Summerlin, The Parks, Concord Springs, Dorris Farms, and Legacy Farms. New homes come with stacks of boxes and packaging, and old furniture that does not fit the new place. We do <a href="/bulk-cardboard-removal/">cardboard pickup</a>, <a href="/junk-removal/">furniture removal</a>, and <a href="/move-in-move-out-cleaning/">move-out cleaning</a> for the home you are leaving.')),
+            sec('Sheds, Decks, Fences, and Hot Tubs',
+                p('We take apart and haul off backyard structures, including <a href="/fence-removal/">fences</a> and <a href="/hot-tub-removal/">hot tubs</a>. Your HOA may have rules about when the work can be done. White House Planning and Codes, at 615-672-4350, can tell you if your <a href="/light-demolition/">demolition project</a> needs a permit.')),
+            sec('Drop-Off Options Near White House',
+                p('City sanitation customers get a limited number of drop-offs at Public Services, 725 Industrial Drive, and the city has held bulk drop-off days in the past. Ask the Sanitation Division for current dates. For larger loads, there is a Robertson County transfer station in Springfield and the Resource Authority in Gallatin.')),
+        ],
+        'faqs': [
+            q('Is White House in the 10% discount area?', 'Yes. White House is in both Robertson and Sumner Counties, and both get 10% off load prices. A minimum pickup is $135.'),
+            q('Do you rent dumpsters in White House, TN?', 'No. We bring a trailer, do the loading, and haul it away the same day.'),
+            q('Can you pick up old TVs and computers?', 'Yes. The city does not take electronics with bulk pickup. We can add them to any load.'),
+        ],
+    },
+
+    'goodlettsville': {
+        'facts': [
+            ('Load price', '$150 to $875. 10% off on the Sumner side.'),
+            ('Counties', 'Davidson and Sumner'),
+            ('We take', 'Carpet, lumber, tires, and remodel debris'),
+            ('Scheduling', 'Next-day is common, same-day when open'),
+        ],
+        'intro': [
+            'Goodlettsville is split between Davidson and Sumner Counties, and it has a bit of everything: established neighborhoods, townhomes, apartments, and shops along Dickerson Pike and Long Hollow Pike. We do junk removal, cleanouts, and demolition for all of them.',
+            'If your address is on the Sumner County side, you get 10% off load prices. Tell us your address when you call and we will check.',
+        ],
+        'sections': [
+            sec('City Bulk Pickup or Junk Removal: Which Costs Less?',
+                p('Goodlettsville charges a set fee for each bulk item it picks up at the curb, and you pay before the pickup. If you have one or two pieces and can get them outside, the city is likely your cheapest option. You can request it on ' + src('https://www.goodlettsville.gov/707/Bulk-Rubbish-Woodwaste-Curbside-Collecti', 'the city\'s bulk collection page') + ' or at 615-851-2200.'),
+                p('Once you have a room or a garage full, paying by the item adds up. Our price is based on the space your load fills, no matter how many pieces are in it. We also carry everything out, so you do not have to line the curb with furniture.')),
+            sec('Contractor and Remodeling Debris',
+                p('The city does not pick up waste from contractors, and its drop-off center does not take construction waste, carpet, lumber, roofing, or tires. We haul all of those. If the work has not started, we can do the <a href="/light-demolition/">tear-out</a> too. Goodlettsville lists structure demolition among its permits, so check with Codes at 615-851-3741 before a building comes down.')),
+            sec('Townhomes, Apartments, and HOA Neighborhoods',
+                p('Many Goodlettsville neighborhoods have an HOA, and most do not want a couch on the curb for a week. We load straight from your home to the trailer, so there is nothing left out. If your complex has limits on parking or work hours, let us know when you book.'),
+                p('For managers, we clear units, dumpster areas, and storage rooms. See our <a href="/property-manager-hub/">property manager services</a>.')),
+            sec('Business Cleanouts and Cardboard',
+                p('For stores, offices, and warehouses, we remove shelving, desks, displays, pallets, and <a href="/bulk-cardboard-removal/">bulk cardboard</a>. We can come before you open or after you close if that keeps the work away from customers. We also <a href="/scrap-metal-pickup/">buy scrap copper, brass, and aluminum</a> from shops and contractors.')),
+            sec('Using the City Drop-Off Center',
+                p('Goodlettsville residents can use the ' + src('https://www.goodlettsville.gov/708/Convenience-Drop-off-Recycling-Center', 'convenience and recycling center') + ' at 218 Connell Street with ID. It is open two days a week and charges by the vehicle load. It accepts metal and electronics, which makes it a good choice for small amounts.')),
+        ],
+        'faqs': [
+            q('Which part of Goodlettsville gets the discount?', 'Addresses in Sumner County get 10% off load prices. Addresses in Davidson County pay our standard prices.'),
+            q('Can you take carpet and lumber in Goodlettsville?', 'Yes. The city drop-off center does not accept them, but we do.'),
+            q('Do you clean out garages and storage units in Goodlettsville?', 'Yes. Most garages take 2 to 4 hours and most storage units take 1 to 3 hours.'),
+        ],
+    },
+
+    'franklin-ky': {
+        'facts': [
+            ('Load price', STANDARD_PRICE),
+            ('County', 'Simpson County, Kentucky'),
+            ('Our base', 'Just across the state line in Orlinda, TN'),
+            ('We also serve', 'Warren, Allen, and Logan Counties'),
+        ],
+        'intro': [
+            'Looking for junk removal in Franklin, Kentucky? Our base in Orlinda, TN is just over the state line, so Franklin is one of the closest towns we serve. We pick up furniture and appliances, clean out houses, barns, and garages, and tear down old sheds.',
+            'We work all over Simpson County, including Gold City, Middleton, Prices Mill, Providence, and Salmons, and we also take jobs in Bowling Green.',
+        ],
+        'sections': [
+            sec('Getting Rid of Large Items in Simpson County',
+                p('Regular household trash is handled by a contracted hauler, and bulk pickup depends on your location. Call before you put a couch or mattress at the road so it does not sit there.'),
+                p('If you have a truck, the ' + src('https://www.scottwaste.com/convenience-center', 'Simpson County Convenience Center') + ' is at 2416 Kenneth Utley Drive in Franklin. It is open part of the week and charges by the item for mattresses, couches, chairs, and appliances. For a few pieces, that is the cheapest way to go. For a houseful, or anything you cannot lift, we can load it all in one visit.')),
+            sec('Farm, Barn, and Outbuilding Cleanouts',
+                p('Barns and equipment sheds collect old lumber, wire, tires, broken tools, and furniture that was only supposed to be there for a season. We sort and load it, pull out the metal for recycling, and haul the rest. We cannot take fuel, oil, pesticides, or other farm chemicals, so set those aside. If you have copper or aluminum, ask about <a href="/scrap-metal-pickup/">scrap metal pickup</a>.')),
+            sec('Older and Historic Homes in Franklin',
+                p('Franklin has several historic districts, including Downtown, Cedars, Harristown, and West Cedar Street. Clearing one of these homes often means steep stairs, narrow doors, and heavy old furniture. We take our time, protect the parts that are staying, and set aside anything that looks valuable or personal. Our <a href="/estate-clean-out/">estate cleanout</a> page covers what to expect.')),
+            sec('Sheds, Decks, and Interior Demolition',
+                p('We take down sheds, decks, and fences, and tear out kitchens, bathrooms, and flooring. Demolition is listed on the county\'s residential permit form, so call Planning and Zoning at 270-586-3356 before you start. A half day of <a href="/light-demolition/">demolition</a> runs about $1,300 and a full day about $2,600, with taxes, fuel, and hauling included.')),
+            sec('Rental and Foreclosure Cleanouts',
+                p('For landlords, realtors, and banks with property in Franklin or Bowling Green, we clear the house and yard and send before and after photos. If you live out of town, a lockbox code is all we need to get started. See <a href="/foreclosure-clean-out/">foreclosure cleanouts</a> and <a href="/eviction-clean-out/">eviction cleanouts</a>.')),
+        ],
+        'faqs': [
+            q('Is this Franklin, Kentucky or Franklin, Tennessee?', 'This page is for Franklin, Kentucky, in Simpson County. We also take jobs in Franklin, Tennessee and the rest of Williamson County.'),
+            q('Do you charge extra to come to Kentucky?', 'No. Franklin, KY customers pay our standard load prices, starting at $150.'),
+            q('Do you serve Bowling Green, KY?', 'Yes. We take jobs in Bowling Green and Warren County. Call 615-881-2505 with your address and what you need removed.'),
+        ],
+    },
+}
