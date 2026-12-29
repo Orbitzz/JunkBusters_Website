@@ -1277,8 +1277,8 @@ ALL_SERVICES = [
     {'name': 'Estate & Hoarder Cleanouts', 'desc': 'Compassionate probate assistance, senior downsizing, and hoarder home restoration. Real estate readiness included.', 'slug': 'estate-hoarder-cleanout', 'image': 'img/1000003685.jpg'},
     {'name': 'Property Manager Hub', 'desc': 'Fast eviction cleanouts and foreclosure trash-outs for landlords, REO agents, and property management companies.', 'slug': 'property-manager-hub', 'image': 'img/Foreclosure.jpg'},
     {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/1000005980.jpg'},
-    {'name': 'Short-Term Rental Turnover', 'desc': 'Hotel-ready Airbnb and vacation rental turnovers with photo reports and calendar-synced scheduling.', 'slug': 'short-term-rental-turnover', 'image': 'img/Move In Move Out Cleaning.jpg'},
-    {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/demolition.png'},
+    {'name': 'Short-Term Rental Turnover', 'desc': 'Hotel-ready Airbnb and vacation rental turnovers with photo reports and calendar-synced scheduling.', 'slug': 'short-term-rental-turnover', 'image': 'img/short-term-rental-turnover.jpg'},
+    {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/demolition.jpg'},
 ]
 
 SERVICE_AREAS = [
@@ -1613,7 +1613,7 @@ def gallery(request):
         {'img': 'img/Basement Cleanout.jpg', 'alt': 'Basement clean-out'},
         {'img': 'img/5124041345.jpg', 'alt': 'Bulk cardboard removal'},
         {'img': 'img/dump-trailer.jpg', 'alt': 'Dump trailer'},
-        {'img': 'img/demolition.png', 'alt': 'Demolition project'},
+        {'img': 'img/demolition.jpg', 'alt': 'Demolition project'},
         {'img': 'img/1000002380.jpg', 'alt': 'Junk removal project'},
         {'img': 'img/1000002205.jpg', 'alt': 'Junk removal project'},
         {'img': 'img/1000002314.jpg', 'alt': 'Clean-out project'},

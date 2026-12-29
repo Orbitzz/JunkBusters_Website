@@ -189,3 +189,17 @@ class CityPageFormTests(TestCase):
         self.assertFalse(b.is_spam, b.spam_reasons)
         self.assertEqual(b.city, 'White House, TN')
         notify.assert_called_once()
+
+
+class ServicePhotoTests(TestCase):
+    def test_every_referenced_photo_exists(self):
+        """demolition.png was referenced for months but only demolition.jpg exists."""
+        import re
+        from pathlib import Path
+        from django.conf import settings
+        base = Path(settings.BASE_DIR)
+        sources = [base / 'website/views.py', *(base / 'website/templates/website').glob('*.html')]
+        text = ''.join(f.read_text(encoding='utf-8') for f in sources)
+        names = set(re.findall(r"img/([^'\"%]+\.(?:jpe?g|png))", text))
+        self.assertGreater(len(names), 20)
+        self.assertEqual([n for n in sorted(names) if not (base / 'static/img' / n).exists()], [])
