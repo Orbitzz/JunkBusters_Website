@@ -11,6 +11,7 @@ Refresh token resolution: prefer env var GOOGLE_REVIEWS_REFRESH_TOKEN
 (survives redeploys), fall back to _oauth_tokens.json (local dev).
 """
 import json
+import logging
 import os
 import time
 import urllib.request
@@ -19,15 +20,17 @@ import urllib.error
 from pathlib import Path
 from django.conf import settings
 
+log = logging.getLogger(__name__)
+
 CACHE_FILE = Path(__file__).parent / '_google_reviews_cache.json'
 TOKEN_FILE = Path(__file__).parent / '_oauth_tokens.json'
 IDS_FILE   = Path(__file__).parent / '_gbp_ids.json'  # long-lived account/location IDs
 
 # TTLs vary by data source so a non-authoritative fallback (Places API,
-# OmniHQ, hardcoded env fallback) cannot mask a working GBP for 24 hours.
+# OmniHQ, hardcoded env fallback) cannot mask a working GBP for long.
 # GBP-sourced caches live long; anything else expires quickly so GBP is
 # retried on the next request after recovery.
-CACHE_TTL_GBP      = 86400  # 24 hours — authoritative
+CACHE_TTL_GBP      = 21600  # 6 hours — authoritative
 CACHE_TTL_FALLBACK = 3600   # 1 hour  — retry GBP hourly
 
 FALLBACK_REVIEWS = [
@@ -77,7 +80,7 @@ def _load_tokens():
         if TOKEN_FILE.exists():
             return json.loads(TOKEN_FILE.read_text())
     except Exception:
-        pass
+        log.exception('google_reviews: could not read token file')
     return None
 
 
@@ -87,7 +90,7 @@ def _save_tokens(tokens):
     try:
         TOKEN_FILE.write_text(json.dumps(tokens))
     except Exception:
-        pass
+        log.exception('google_reviews: could not write token file')
 
 
 def _refresh_access_token(tokens):
@@ -111,6 +114,7 @@ def _refresh_access_token(tokens):
         _save_tokens(tokens)
         return tokens
     except Exception:
+        log.exception('google_reviews: access token refresh failed')
         return None
 
 
@@ -136,13 +140,13 @@ def _load_cache():
             if age < ttl:
                 return data
     except Exception:
-        pass
+        log.exception('google_reviews: could not read reviews cache')
     return None
 
 
 def _save_cache(reviews, summary, source):
     """source ∈ {'gbp', 'omnihq', 'places', 'fallback'} controls the entry's TTL.
-    Only 'gbp' entries live 24h; everything else expires in 1h so a recovered
+    Only 'gbp' entries live 6h; everything else expires in 1h so a recovered
     Business Profile API is picked up on the next request."""
     try:
         CACHE_FILE.write_text(json.dumps({
@@ -152,7 +156,7 @@ def _save_cache(reviews, summary, source):
             'source': source,
         }))
     except Exception:
-        pass
+        log.exception('google_reviews: could not write reviews cache')
 
 
 # ── Business Profile API ───────────────────────────────────────────────────────
@@ -170,7 +174,7 @@ def _load_ids():
             if d.get('account_name') and d.get('location_name'):
                 return d['account_name'], d['location_name']
     except Exception:
-        pass
+        log.exception('google_reviews: could not read GBP ids file')
     return None, None
 
 
@@ -178,7 +182,7 @@ def _save_ids(account_name, location_name):
     try:
         IDS_FILE.write_text(json.dumps({'account_name': account_name, 'location_name': location_name}))
     except Exception:
-        pass
+        log.exception('google_reviews: could not write GBP ids file')
 
 
 def _fetch_business_profile_reviews(access_token):
@@ -205,7 +209,7 @@ def _fetch_business_profile_reviews(access_token):
             account_name = accounts[0]['name']
 
             locations_data = _api_get(
-                f'https://mybusinessinformation.googleapis.com/v1/{account_name}/locations'
+                f'https://mybusinessbusinessinformation.googleapis.com/v1/{account_name}/locations'
                 '?readMask=name,title,storefrontAddress',
                 access_token,
             )
@@ -215,18 +219,15 @@ def _fetch_business_profile_reviews(access_token):
             location_name = locations[0]['name']
             _save_ids(account_name, location_name)
 
-        # Step 3: fetch reviews (paginated). pageSize=50 is the API max; ceiling of
-        # 10 pages covers up to 500 reviews. Prior version capped at 5×10=50 and
-        # relied on the Places API for the total count — Places has been returning
-        # REQUEST_DENIED for referrer-restricted keys, so the summary was falling
-        # through to a hardcoded 160. len(all_reviews) after full pagination IS
-        # the actual live total from Google Business Profile.
+        # Step 3: fetch reviews (paginated, newest first). Reviews are only served
+        # by the v4 host; there is no v1 reviews API. pageSize=50 is the API max.
         all_reviews = []
         api_total = None
+        api_rating = None
         page_token = None
         for _ in range(10):
             url = (
-                f'https://mybusinessreviews.googleapis.com/v1/{account_name}/{location_name}/reviews'
+                f'https://mybusiness.googleapis.com/v4/{account_name}/{location_name}/reviews'
                 '?pageSize=50'
             )
             if page_token:
@@ -234,6 +235,7 @@ def _fetch_business_profile_reviews(access_token):
             reviews_data = _api_get(url, access_token)
             if api_total is None and 'totalReviewCount' in reviews_data:
                 api_total = int(reviews_data.get('totalReviewCount') or 0)
+                api_rating = reviews_data.get('averageRating')
             batch = reviews_data.get('reviews', [])
             for r in batch:
                 reviewer = r.get('reviewer', {})
@@ -256,12 +258,13 @@ def _fetch_business_profile_reviews(access_token):
 
         # Step 4: summary. Prefer the API's totalReviewCount when present, otherwise
         # use len(all_reviews) — either way, no dependency on Places API for the total.
-        avg_rating = (sum(r['rating'] for r in all_reviews) / len(all_reviews)) if all_reviews else 5.0
+        avg_rating = api_rating or (sum(r['rating'] for r in all_reviews) / len(all_reviews)) if all_reviews else 5.0
         total = api_total if api_total else len(all_reviews)
         summary = {'rating': round(avg_rating, 1), 'total': total}
 
         return all_reviews, summary
     except Exception:
+        log.exception('google_reviews: Business Profile reviews fetch failed')
         return None, None
 
 
@@ -291,6 +294,7 @@ def _relative_time(iso_str):
             years = days // 365
             return f'{years} year{"s" if years != 1 else ""} ago'
     except Exception:
+        log.exception('google_reviews: could not parse review date')
         return 'recently'
 
 
@@ -329,8 +333,9 @@ def _fetch_places_reviews():
                 'total': result.get('user_ratings_total', 0),
             }
             return reviews, summary
+        log.error('google_reviews: Places API returned %s: %s', data.get('status'), data.get('error_message', ''))
     except Exception:
-        pass
+        log.exception('google_reviews: Places API reviews fetch failed')
     return None, None
 
 
@@ -372,6 +377,7 @@ def _fetch_omnihq_reviews():
             })
         return (reviews, None) if reviews else (None, None)
     except Exception:
+        log.exception('google_reviews: OmniHQ reviews fetch failed')
         return None, None
 
 
@@ -382,7 +388,7 @@ def get_reviews():
     Return (reviews_list, is_live).
     Priority: Business Profile API → OmniHQ API → Places API → static fallback.
     GBP is first because it is the only source that returns an accurate
-    total review count. Results cached for 24 hours.
+    total review count. GBP results cached for 6 hours.
     """
     cached = _load_cache()
     if cached is not None:

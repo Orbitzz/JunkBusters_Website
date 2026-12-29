@@ -123,7 +123,7 @@
                 <div style="font-size:11px;color:#94a3b8;">{{ review.relative_time }}</div>
               </div>
             </div>
-            <div class="review-stars" style="margin-bottom:8px;">★★★★★</div>
+            <div class="review-stars" style="margin-bottom:8px;">{% for n in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
             <p style="font-size:14px;color:#444;line-height:1.6;">{{ review.text|truncatechars:300 }}</p>
           </div>
           {% endfor %}

@@ -97,3 +97,38 @@ class ReferralSpamGateTests(TestCase):
         with mock.patch('website.views.verify_turnstile', return_value=True), mock.patch('website.views._post_to_fc') as fwd:
             self._post(referrer_first_name='McKenzie', referred_name='DeShawn MacDonald')
             fwd.assert_called_once()
+
+
+class GoogleReviewsSourceTests(TestCase):
+    """The reviews count froze for months because the code called two Google
+    hosts that 404 and swallowed the error. Pin the working hosts and require
+    failures to be logged."""
+
+    def test_uses_working_hosts_and_api_total(self):
+        from website import google_reviews as gr
+        urls = []
+
+        def fake_get(url, token):
+            urls.append(url)
+            if 'accountmanagement' in url:
+                return {'accounts': [{'name': 'accounts/1'}]}
+            if '/locations?' in url:
+                return {'locations': [{'name': 'locations/2'}]}
+            return {'totalReviewCount': 207, 'averageRating': 4.9,
+                    'reviews': [{'starRating': 'FOUR', 'comment': 'Good', 'createTime': '2026-12-22T00:00:00Z'}]}
+
+        with mock.patch.object(gr, '_api_get', side_effect=fake_get), \
+                mock.patch.object(gr, '_load_ids', return_value=(None, None)), \
+                mock.patch.object(gr, '_save_ids'):
+            reviews, summary = gr._fetch_business_profile_reviews('t')
+        self.assertEqual(summary, {'rating': 4.9, 'total': 207})
+        self.assertEqual(reviews[0]['rating'], 4)
+        self.assertTrue(urls[1].startswith('https://mybusinessbusinessinformation.googleapis.com/v1/accounts/1/locations?'))
+        self.assertTrue(urls[2].startswith('https://mybusiness.googleapis.com/v4/accounts/1/locations/2/reviews?'))
+
+    def test_failure_is_logged(self):
+        from website import google_reviews as gr
+        with mock.patch.object(gr, '_load_ids', return_value=('accounts/1', 'locations/2')), \
+                mock.patch.object(gr, '_api_get', side_effect=OSError('404')), \
+                self.assertLogs('website.google_reviews', level='ERROR'):
+            self.assertEqual(gr._fetch_business_profile_reviews('t'), (None, None))

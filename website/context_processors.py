@@ -6,13 +6,14 @@ QR_CODE_PATH = Path(settings.BASE_DIR) / 'static' / 'img' / 'Google Review QR.pn
 LOGO_PATH = Path(settings.BASE_DIR) / 'static' / 'img' / 'logo.png'
 
 def google_reviews(request):
-    """Inject reviews into every template context — 24-hour cached, OmniHQ → GBP → Places → static."""
+    """Inject reviews into every template context — cached, GBP → OmniHQ → Places → static."""
     from .google_reviews import get_reviews, get_summary
 
     reviews, is_live = get_reviews()
     summary = get_summary()
     return {
-        'google_reviews':      reviews,
+        # Star-only reviews count toward the total but have no words to show.
+        'google_reviews':      [r for r in reviews if r['text'].strip()],
         'google_reviews_live': is_live,
         'google_summary':      summary,
         'review_url':          GOOGLE_REVIEW_URL,
