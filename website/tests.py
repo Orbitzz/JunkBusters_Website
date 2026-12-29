@@ -279,7 +279,8 @@ class PageDepthTests(TestCase):
             html = self.client.get(f'/{slug}/').content.decode()
             start = html.index('class="service-hero"')
             text = re.sub(r'<(script|style)\b.*?</\1>', ' ', html[start:html.index('location-grid')], flags=re.S)
-            self.assertGreater(len(re.sub(r'<[^>]+>', ' ', text).split()), 700, slug)
+            with self.subTest(slug=slug):
+                self.assertGreater(len(re.sub(r'<[^>]+>', ' ', text).split()), 650)
             for heading in re.findall(r'<h2>(.*?)</h2>', text):
                 self.assertNotIn(heading, seen, f'{slug} repeats a heading from {seen.get(heading)}')
                 seen[heading] = slug

@@ -678,6 +678,8 @@ CITY_CONTENT = {
                 p('Portland\'s sanitation rules do not cover vacant homes or evictions, and landlords and contractors cannot use the convenience center. If you own a rental here, we can clear it, haul everything, and <a href="/move-in-move-out-cleaning/">clean it</a> for the next tenant. See <a href="/eviction-clean-out/">eviction cleanouts</a> for how that works.')),
             sec('Do It Yourself: Portland\'s Convenience Center',
                 p('City residents can take furniture, mattresses, appliances, and electronics to the ' + src('https://www.cityofportlandtn.gov/240/Convenience-Center', 'convenience center') + ' at 1137 Parkers Chapel Road. It is open only certain days and does not take household trash. For bigger loads, the Resource Authority in Sumner County is in Gallatin.')),
+            sec('What a Portland Junk Pickup Costs',
+                p('With the Sumner County discount, a minimum pickup of up to 2 cubic yards is $135, a quarter trailer is $238.50, a half trailer is $427.50, and a full 20 cubic yard trailer is $787.50. Loads in between are prorated. A barn or whole house can take more than one trailer, so we look at those in person first. Mattresses, tires, and heavy construction debris have their own prices, all listed on our <a href="/pricing/">pricing page</a>.')),
             sec('Permits for Tearing Down a Structure',
                 p('Portland Building Codes issues demolition permits. Call 615-325-6776 with the size and location of your shed, barn, or house before the work is scheduled.')),
         ],
