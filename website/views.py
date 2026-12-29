@@ -529,6 +529,38 @@ LEGACY_REDIRECTS = {
 # Real job photos, shown as before/after sets on service pages and the gallery.
 # Each shot is (image, label, alt text). 'height' is for a 900px-wide image.
 JOB_PHOTOS = {
+    'bio-hall': {
+        'title': 'Biohazard Cleanup: Floor Removal', 'height': 1200,
+        'caption': 'Animal feces and urine had soaked through this home\'s floors. We removed the junk and tore out the damaged flooring.',
+        'shots': [
+            ('img/jobs/bio-hall-during.jpg', 'During', 'Hallway with contaminated wood flooring torn up during a biohazard cleanup'),
+            ('img/jobs/bio-subfloor-damage.jpg', 'Damage Underneath', 'Stained subfloor by an entry door after urine-damaged flooring was removed'),
+        ],
+    },
+    'bio-bathroom': {
+        'title': 'Biohazard Cleanup: Bathroom', 'height': 919,
+        'caption': 'Flooring pulled up, then the bathroom and subfloor deep cleaned and sanitized.',
+        'shots': [
+            ('img/jobs/bio-bathroom-during.jpg', 'Flooring Out', 'Bathroom with the flooring removed and a dark, stained subfloor'),
+            ('img/jobs/bio-bathroom-after.jpg', 'Cleaned', 'The same bathroom subfloor after deep cleaning'),
+        ],
+    },
+    'bio-floors': {
+        'title': 'Biohazard Cleanup: Kitchen and Bedroom', 'height': 1200,
+        'caption': 'Contaminated flooring hauled away and the rooms cleaned, ready for new floors.',
+        'shots': [
+            ('img/jobs/bio-kitchen-after.jpg', 'Kitchen', 'Kitchen and laundry area with damaged flooring removed'),
+            ('img/jobs/bio-bedroom-after.jpg', 'Bedroom', 'Empty bedroom with damaged flooring removed down to the subfloor'),
+        ],
+    },
+    'bio-rooms': {
+        'title': 'Biohazard Cleanup: Finished Rooms', 'height': 1200,
+        'caption': 'Two more rooms in the same home, emptied and deep cleaned.',
+        'shots': [
+            ('img/jobs/bio-room-1-after.jpg', 'After', 'Clean, empty room with wood-look flooring and a ceiling fan'),
+            ('img/jobs/bio-room-2-after.jpg', 'After', 'Clean, empty bedroom with wood-look flooring'),
+        ],
+    },
     'kitchen': {
         'title': 'Eviction Cleanout: Kitchen Demolition', 'height': 1200,
         'caption': 'Belongings cleared first, then cabinets, countertops, and appliances torn out and hauled away.',
@@ -953,18 +985,19 @@ EVICTION = ['evict-yard', 'evict-back', 'kitchen', 'evict-dining', 'evict-bedroo
 FULL_GUT = ['gut-front', 'gut-back']
 CONDO_DEMOLITION = [k for k in JOB_PHOTOS if k.startswith('condo-')]
 MOVE_OUT = [k for k in JOB_PHOTOS if k.startswith('moveout-')]
+BIOHAZARD = [k for k in JOB_PHOTOS if k.startswith('bio-')]
 
 SERVICE_JOBS = {
-    'move-in-move-out-cleaning': [*MOVE_OUT, 'estate-kitchen', 'estate-appliances', 'estate-laundry', 'estate-tub', 'estate-baths'],
+    'move-in-move-out-cleaning': [*MOVE_OUT, 'bio-bathroom', 'bio-rooms', 'estate-kitchen', 'estate-appliances', 'estate-laundry', 'estate-tub', 'estate-baths'],
     'scrap-metal-pickup': ['scrap-metal'],
     'eviction-clean-out': EVICTION,
     'estate-clean-out': [*ESTATE, *HOME_CLEANOUT],
-    'estate-hoarder-cleanout': ['hoarder-garage', *ESTATE, *HOME_CLEANOUT],
+    'estate-hoarder-cleanout': [*BIOHAZARD, 'hoarder-garage', *ESTATE, *HOME_CLEANOUT],
     'garage-clean-out': ['hoarder-garage', 'estate-garage'],
-    'light-demolition': [*FULL_GUT, *CONDO_DEMOLITION, 'kitchen', 'evict-dining', 'shed', *HOUSE_DEMOLITION, 'basement'],
+    'light-demolition': [*FULL_GUT, *CONDO_DEMOLITION, 'kitchen', 'evict-dining', 'bio-hall', 'bio-floors', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
-    'property-manager-hub': ['property-1', 'property-2', 'evict-yard', 'commercial', 'commercial-lot', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
+    'property-manager-hub': [*BIOHAZARD, 'property-1', 'property-2', 'evict-yard', 'commercial', 'commercial-lot', *CONDO_DEMOLITION, *HOUSE_DEMOLITION],
     'junk-removal': ['estate-garage', 'property-1', 'property-2', 'construction', 'evict-yard', 'flooring', 'tires', 'commercial', 'commercial-lot'],
 }
 
@@ -994,7 +1027,7 @@ SERVICES = {
         'faqs': [
             {'q': 'How is junk removal priced?', 'a': 'Pricing is volume-based and prorated: you are only charged for the trailer space you fill, with a $150 minimum. Single items and minimum pickups are $150 (up to 2 cu. yd.), 1/4 trailer is $265, 1/2 is $475, 3/4 is $675, and a full 20 cu. yd. trailer is $875. Sumner and Robertson County customers get 10% off. Other factors include weight (heavy construction debris costs more due to rising landfill tipping fees across Middle TN), item type (mattresses, hot tubs, and tires carry disposal surcharges), and access difficulty. We quote upfront before we lift a finger.'},
             {'q': 'Do you offer same-day pickup?', 'a': "Yes, subject to availability. Call 615-881-2505 by mid-morning and we'll do our best to fit you in the same day. Next-day slots are almost always available."},
-            {'q': 'What items do you NOT take?', 'a': "We don't haul: wet or liquid paint, car batteries, propane tanks, asbestos-containing materials, biohazard or medical waste, or items requiring freon removal (AC units and refrigerators must be degassed by a certified tech first — we can advise). Call us if you're unsure about a specific item."},
+            {'q': 'What items do you NOT take?', 'a': "We don't haul gasoline, pesticides, pool chemicals, car batteries, propane tanks, or asbestos. Refrigerators, freezers, and AC units must have the freon removed by a certified tech first. We do take paint, motor oil, tires, bed bug items, and biohazard jobs such as animal waste, and some of those cost more. Call us if you're unsure about a specific item."},
             {'q': 'Do you donate or recycle what you haul?', 'a': 'Yes. We sort loads and divert usable items to local donation centers and recyclers when possible. We also buy scrap copper and aluminum at competitive rates — ask about this when you call.'},
             {'q': 'What payment methods do you accept?', 'a': 'Cash, check, and all major credit/debit cards. Payment is collected on-site after the job is complete.'},
         ],
@@ -1084,7 +1117,7 @@ SERVICES = {
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
         'faqs': [
             {'q': 'How fast can you turn around an eviction cleanout?', 'a': 'We offer next-day and often same-day scheduling for eviction cleanouts. We know landlords and property managers are often on tight legal timelines. Call 615-881-2505 and tell us your situation.'},
-            {'q': 'Do you handle biohazard situations?', 'a': 'We handle standard eviction debris. For units with confirmed biohazard contamination (blood, sewage, mold), we recommend a certified biohazard remediation company first — we can refer you. Once the hazard is cleared, we handle the remainder.'},
+            {'q': 'Do you handle biohazard situations?', 'a': 'Yes. We clear units with animal waste, urine-damaged flooring, and bed bugs, then clean and sanitize them. It costs more than a standard eviction cleanout. If there is blood, sewage, or needles, tell us when you call so we can look at it first. We do not remove mold or asbestos.'},
             {'q': 'Do you work directly with property managers?', 'a': "Yes. We've worked with individual landlords, property management companies, and real estate investors across Tennessee and Southern Kentucky. We can invoice the management company directly and coordinate access with your on-site staff."},
             {'q': 'Do you provide documentation?', 'a': 'We can provide before/after photos and a written summary of what was removed. This is useful for security deposit disputes and property condition records.'},
         ],
@@ -1110,7 +1143,7 @@ SERVICES = {
             {'title': 'Photo Documentation', 'body': 'Before and after photos come standard on foreclosure and REO jobs.'},
             {'title': 'Volume-Based Price', 'body': 'You pay for the space the load fills, and we walk the property before quoting.'},
         ],
-        'trust_body': 'Have a property that needs clearing? Call 615-881-2505 with the address and your deadline. Hazardous materials need a licensed disposal company, and we will let you know if we see any.',
+        'trust_body': 'Have a property that needs clearing? Call 615-881-2505 with the address and your deadline. Asbestos, mold, and chemicals need a licensed specialist, and we will let you know if we see any.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
         'faqs': [
             {'q': 'Can you coordinate with a bank or asset manager?', 'a': "Yes. We're experienced working with REO asset managers, bank-assigned property managers, and listing agents. We can coordinate access, provide itemized removal reports, and turn properties over quickly."},
@@ -1173,7 +1206,7 @@ SERVICES = {
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
         'faqs': [
             {'q': 'Can you sort donations from trash?', 'a': "Yes. Tell us what you want to keep, donate, or trash before we start. We'll stage items accordingly and coordinate donation pickups with local charities."},
-            {'q': 'What about old paint cans, chemicals, or motor oil?', 'a': "We don't haul hazardous materials — wet paint, motor oil, pesticides, herbicides, and pool chemicals require household hazardous waste drop-off events (most counties hold them quarterly). We'll help you identify what qualifies so you can plan ahead."},
+            {'q': 'Do you take old paint cans, motor oil, or chemicals?', 'a': "We take old paint and used motor oil. We don't take gasoline, pesticides, herbicides, or pool chemicals. Those go to a household hazardous waste drop-off, which most counties hold during the year. We'll help you identify what qualifies so you can plan ahead."},
             {'q': 'How long does a garage cleanout take?', 'a': 'Most two-car garages: 2–4 hours. Heavily packed garages or those with large items (riding mowers, freezers) can take 4–6 hours. We always quote before starting.'},
         ],
     },
@@ -1204,7 +1237,7 @@ SERVICES = {
             {'q': 'How much does a storage unit cleanout cost?', 'a': "Storage unit cleanouts typically run $150–$475 depending on how full the unit is and what's inside. We price by volume — the more truck space your items take up, the higher the cost. We can give you a firm quote over the phone if you describe the unit size and how full it is."},
             {'q': 'Do I need to be at the storage facility during the cleanout?', 'a': "You need to be there to unlock the unit at the start, but you don't have to stay for the duration. Many clients hand us the key and come back when we're done. We'll call you when the unit is cleared and ready for your final walkthrough."},
             {'q': 'Can you clean out a delinquent or abandoned storage unit?', 'a': 'Yes. We work with storage facility owners and managers to clear delinquent units after the lien process is complete. We handle removal, disposal, and leave the unit swept clean and ready to re-rent. Contact us to discuss recurring contracts for facilities with multiple units.'},
-            {'q': "What items can't you remove from a storage unit?", 'a': "We cannot remove hazardous materials such as propane tanks, certain chemicals, or biological waste. If you're unsure about an item, call us ahead of time — we can usually advise over the phone and in many cases coordinate with the right disposal vendor."},
+            {'q': "What items can't you remove from a storage unit?", 'a': "We cannot remove propane tanks, gasoline, pesticides, pool chemicals, or asbestos. If you're unsure about an item, call us ahead of time — we can usually advise over the phone and in many cases coordinate with the right disposal vendor."},
             {'q': 'How quickly can you clear a storage unit?', 'a': 'Most single storage units are cleared in 1–3 hours. We offer same-day and next-day scheduling in most parts of our service area — Nashville, Clarksville, and Bowling Green — so you can stop paying monthly rent on a unit you no longer need as quickly as possible.'},
         ],
     },
@@ -1224,7 +1257,7 @@ SERVICES = {
         ],
         'cards_title': 'How Hot Tub Removal Works',
         'yellow_cards': [
-            {'title': '1. Send a Photo', 'body': 'Show us the tub and the path to it. Size, access, and location are what set the price.'},
+            {'title': '1. Send a Photo', 'body': 'Show us the tub and the path to it. Size, access, and location are what set your estimate.'},
             {'title': '2. Power Off First', 'body': 'The electrical connection has to be disconnected before we arrive. Use a licensed electrician if it is hardwired.'},
             {'title': '3. Drain and Cut', 'body': 'We drain the tub and cut the shell and frame into pieces that fit through a gate.'},
             {'title': '4. Haul and Clean Up', 'body': 'Everything is loaded and hauled off, and we pick up the scraps around the area.'},
@@ -1234,7 +1267,7 @@ SERVICES = {
         'faqs': [
             {'q': 'Do I need to disconnect the electrical before you arrive?', 'a': "Yes — the electrical connection must be disconnected by a licensed electrician (or at the breaker) before we arrive. We don't perform electrical work. Most electricians can cap off a hot tub circuit in under an hour."},
             {'q': 'How do you get a hot tub out?', 'a': 'We disassemble the hot tub on-site using reciprocating saws and hand tools, breaking it into sections that fit through standard gates and doorways. No cranes needed in most cases.'},
-            {'q': 'What does hot tub removal cost?', 'a': 'Most hot tub removals run $350–$600. Cost factors: size, access (can we drive close, or is it a long carry?), and whether any concrete pad or decking needs to be broken up. We quote on-site.'},
+            {'q': 'What does hot tub removal cost?', 'a': 'Most standard hot tub removals run $350–$600. Size, access, and how far we have to carry it all matter. Swim spas, concrete pads, gazebos, and decking can also be removed and may cost more. Send photos for an estimate, and we give you the quote on-site.'},
             {'q': 'What access do you need?', 'a': 'A standard 36" gate opening is ideal. Narrower access means more disassembly time, which affects price. If it\'s on a second-story deck, call us — we\'ve done it, but we need to assess first.'},
         ],
     },
@@ -1254,10 +1287,10 @@ SERVICES = {
         ],
         'cards_title': 'What We Clean',
         'yellow_cards': [
-            {'title': 'Kitchen', 'body': 'Counters, sink, cabinets, and appliances, including behind the stove and refrigerator when they can be moved.'},
+            {'title': 'Kitchen', 'body': 'Counters, sink, cabinets, and inside the oven and refrigerator, plus behind the stove and refrigerator when they can be moved.'},
             {'title': 'Bathrooms', 'body': 'Tubs, showers, tile, toilets, sinks, vanities, and mirrors.'},
             {'title': 'Floors', 'body': 'Carpets vacuumed, and tile, vinyl, and hardwood swept and mopped.'},
-            {'title': 'Walls and Trim', 'body': 'Baseboards, doors, light switches, and window sills wiped down.'},
+            {'title': 'Walls and Trim', 'body': 'Every major room from ceiling to floor, including baseboards, doors, light switches, and interior windows.'},
             {'title': 'Closets and Laundry', 'body': 'Shelves, closet floors, and the space around the washer and dryer.'},
             {'title': 'Leftover Junk', 'body': 'Furniture, bags, and boxes hauled away before we clean, priced by volume.'},
         ],
@@ -1267,7 +1300,7 @@ SERVICES = {
             {'q': 'Does the home need to be empty?', 'a': 'It works best that way. If items were left behind, we can haul them away first and then clean.'},
             {'q': 'Do you offer weekly or recurring house cleaning?', 'a': 'No. We clean homes between occupants, before a move-in or after a move-out.'},
             {'q': 'Can you remove carpet stains or odors?', 'a': 'We vacuum carpets, but heavy stains and pet damage may not come out. If the carpet needs to go, we can tear it out and haul it away.'},
-            {'q': 'How much does move-out cleaning cost?', 'a': 'It depends on the size and condition of the home. Send photos or call 615-881-2505 for a free quote.'},
+            {'q': 'How much does move-out cleaning cost?', 'a': 'It depends on the size and condition of the home. Send photos or call 615-881-2505 for a free estimate.'},
         ],
     },
 
@@ -1294,7 +1327,7 @@ SERVICES = {
         'section2_title': 'What to Know Before We Start',
         'section2_body': [
             'These cleanouts are priced by a free in-person walk-through, because no two homes are alike. They can easily reach 40 to 60 or more cubic yards and can run $2,000 or more. You get the price before work begins.',
-            'We have worked in homes with pet damage and pests, and we clean as well as haul. We do not handle biohazards such as blood, sewage, or needles. Those need a certified remediation company first, and then we can clear the rest.',
+            'We handle homes with animal waste, urine damage, roaches, and bed bugs. We haul, tear out ruined flooring, and then deep clean and sanitize. That work costs more than a standard cleanout, and we include it in your quote.',
         ],
         'trust_body': 'Call 615-881-2505 and tell us what is going on. We will set up a private walk-through at a time that works for you.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
@@ -1335,7 +1368,7 @@ SERVICES = {
             {'q': 'How fast can you get to a unit?', 'a': 'Same-day and next-day service is often available. Call 615-881-2505 with the address and your deadline.'},
             {'q': 'Can you invoice our management company?', 'a': 'Yes. We can invoice the company directly and arrange access with your on-site staff.'},
             {'q': 'Do you provide before and after photos?', 'a': 'Yes. Photos are standard on foreclosure and REO jobs, and available on request for everything else.'},
-            {'q': 'Do you handle hazardous or biohazard cleanup?', 'a': 'No. Units with blood, sewage, mold, or chemicals need a certified remediation company first. Once that is done, we can clear the rest.'},
+            {'q': 'Do you handle hazardous or biohazard cleanup?', 'a': 'We handle biohazard cleanup such as animal feces and urine, including floor removal, deep cleaning, and sanitizing. We also remove bed bug furniture and mattresses. Both cost more than a standard cleanout. We do not remove mold, asbestos, or chemicals. If there is blood, sewage, or needles, call us first so we can look at it.'},
         ],
     },
 
@@ -2444,6 +2477,14 @@ Full-service junk removal is volume-based and prorated: customers are only charg
 - Full trailer (20 cubic yards): $875
 - Mattresses and box springs: $150 for a single pickup, or $50 each when added to a load
 - Sumner and Robertson County, TN customers get 10% off.
+- Kentucky addresses have a $50 travel fee. Prices are otherwise the same.
+- Bed bug items and biohazard cleanup cost more and are priced by the job.
+
+Photos are the fastest way to get an estimate. A quote comes from an in-person walk-through.
+
+Hot tub removal is usually $350 to $600. Swim spas, concrete pads, gazebos, and decks can cost more.
+
+Biohazard cleanup covers jobs such as animal feces and urine: junk removal, contaminated floor removal, deep cleaning, and sanitizing. Paint, motor oil, and tires are also accepted.
 
 Demolition is priced by estimate. As a guide: about $1,300 for a half day (4 hours) or $2,600 for a full day (8 hours), including taxes and fuel.
 
@@ -2454,7 +2495,7 @@ Heavy construction debris (shingles, tile, concrete): a full trailer is 10 cubic
 [See full pricing](/pricing/).
 
 ## Services Not Offered
-Junk Busters does not offer dumpster or dump trailer rental, recurring maid service, or regular house cleaning. It does not handle hazardous materials, biohazards, asbestos, or electrical work (hot tubs must be disconnected before removal).
+Junk Busters does not offer dumpster or dump trailer rental, recurring maid service, or regular house cleaning. It does not haul asbestos, gasoline, pesticides, pool chemicals, propane tanks, or car batteries, does not remove mold, and does not do electrical work (hot tubs must be disconnected before removal). Pickups are during the day, not after hours.
 
 ## Contact
 - Phone: 615-881-2505
