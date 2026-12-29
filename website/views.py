@@ -591,9 +591,64 @@ JOB_PHOTOS = {
             ('img/jobs/tire-removal-loaded.jpg', 'Loaded', 'Used tires loaded in a Junk Busters dump trailer'),
         ],
     },
+    # One whole-home cleanout, room by room.
+    'home-large-bedroom': {
+        'title': 'Full Home Cleanout: Large Bedroom', 'height': 1200,
+        'caption': 'Furniture, clothes, and boxes cleared out, right down to an empty room.',
+        'shots': [
+            ('img/jobs/home-large-bedroom-before.jpg', 'Before', 'Large bedroom filled with furniture, drawers, clothes, and boxes before a full home cleanout'),
+            ('img/jobs/home-large-bedroom-after.jpg', 'After', 'The same large bedroom completely empty after the cleanout'),
+        ],
+    },
+    'home-bedroom': {
+        'title': 'Full Home Cleanout: Second Bedroom', 'height': 1200,
+        'caption': 'Bed, bookshelf, luggage, and an old TV all hauled away.',
+        'shots': [
+            ('img/jobs/home-bedroom-before.jpg', 'Before', 'Bedroom crowded with a bed, bookshelf, luggage, and an old TV'),
+            ('img/jobs/home-bedroom-after.jpg', 'After', 'The same bedroom empty after the cleanout'),
+        ],
+    },
+    'home-small-bedroom': {
+        'title': 'Full Home Cleanout: Third Bedroom', 'height': 1200,
+        'caption': 'Shelves, books, bins, and broken furniture removed.',
+        'shots': [
+            ('img/jobs/home-small-bedroom-before.jpg', 'Before', 'Small bedroom piled with books, bins, and broken furniture'),
+            ('img/jobs/home-small-bedroom-after.jpg', 'After', 'The same small bedroom empty after the cleanout'),
+        ],
+    },
+    'home-bathroom': {
+        'title': 'Full Home Cleanout: Bathroom', 'height': 900,
+        'caption': 'Everything left behind in the bathroom cleared out.',
+        'shots': [
+            ('img/jobs/home-bathroom-before.jpg', 'Before', 'Bathroom cluttered with towels, bins, and toiletries'),
+            ('img/jobs/home-bathroom-after.jpg', 'After', 'The same bathroom cleared after the cleanout'),
+        ],
+    },
+    'home-kitchen': {
+        'title': 'Full Home Cleanout: Kitchen & Laundry', 'height': 900,
+        'caption': 'Refrigerator, dryer, desk, and clutter hauled out.',
+        'shots': [
+            ('img/jobs/home-kitchen-before.jpg', 'Before', 'Kitchen area with a refrigerator, desk, and clutter, and a dryer in the laundry room behind'),
+            ('img/jobs/home-kitchen-after.jpg', 'Kitchen after', 'Kitchen cleared after the cleanout'),
+            ('img/jobs/home-laundry-after.jpg', 'Laundry after', 'Laundry room empty after the cleanout'),
+        ],
+    },
+    'home-finished': {
+        'title': 'Full Home Cleanout: Finished Rooms', 'height': 900,
+        'caption': 'More of the same home once the job was done.',
+        'shots': [
+            ('img/jobs/home-living-room-after.jpg', 'Living room', 'Empty living room after a full home cleanout'),
+            ('img/jobs/home-room-after.jpg', 'Bedroom', 'Empty bedroom after a full home cleanout'),
+            ('img/jobs/home-second-bathroom-after.jpg', 'Bathroom', 'Second bathroom cleared after a full home cleanout'),
+        ],
+    },
 }
 
+HOME_CLEANOUT = [k for k in JOB_PHOTOS if k.startswith('home-')]
+
 SERVICE_JOBS = {
+    'estate-clean-out': HOME_CLEANOUT,
+    'estate-hoarder-cleanout': HOME_CLEANOUT,
     'light-demolition': ['kitchen', 'shed', 'flooring', 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
