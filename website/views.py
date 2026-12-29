@@ -536,12 +536,62 @@ JOB_PHOTOS = {
         ],
     },
     'flooring': {
-        'title': 'Junk Removal & Flooring Removal', 'height': 900,
+        'title': 'Whole-House Cleanout & Demolition: Living Room', 'height': 900,
         'caption': 'First we cleared the furniture and junk, then pulled up the old flooring.',
         'shots': [
             ('img/jobs/flooring-removal-before.jpg', 'Before', 'Living room full of old furniture and junk before removal'),
             ('img/jobs/flooring-removal-cleared.jpg', 'Junk cleared', 'Living room emptied of furniture, with worn stained flooring still in place'),
             ('img/jobs/flooring-removal-after.jpg', 'Flooring out', 'Living room with the old flooring removed down to the wood boards beneath'),
+        ],
+    },
+    # Same house as 'flooring' above: cleanout, then flooring and wall tear-out.
+    'house-den': {
+        'title': 'Whole-House Cleanout & Demolition: Den', 'height': 1200,
+        'caption': 'Furniture and boxes cleared, then the wall paneling and flooring torn out.',
+        'shots': [
+            ('img/jobs/house-den-before.jpg', 'Before', 'Room with paneled walls, old furniture, and boxes before the cleanout'),
+            ('img/jobs/house-den-after.jpg', 'After', 'The same room with walls opened to the studs and old flooring removed'),
+        ],
+    },
+    'house-bathroom': {
+        'title': 'Whole-House Cleanout & Demolition: Bathroom', 'height': 1200,
+        'caption': 'Tub, vanity, and rotted flooring torn out.',
+        'shots': [
+            ('img/jobs/house-bathroom-before.jpg', 'Before', 'Bathroom with a blue tub, old vanity, and a rotted hole in the floor'),
+            ('img/jobs/house-bathroom-after.jpg', 'After', 'The same bathroom with tub, vanity, and damaged flooring removed, showing the floor joists'),
+        ],
+    },
+    'house-bedroom': {
+        'title': 'Whole-House Cleanout & Demolition: Bedroom', 'height': 1200,
+        'caption': 'Trash and furniture hauled off and the old flooring pulled up.',
+        'shots': [
+            ('img/jobs/house-bedroom-before.jpg', 'Before', 'Bedroom with dark, worn flooring, a desk, and trash bags'),
+            ('img/jobs/house-bedroom-after.jpg', 'After', 'The same bedroom cleared, with old flooring removed down to the boards beneath'),
+        ],
+    },
+    'house-second-bedroom': {
+        'title': 'Whole-House Cleanout & Demolition: Second Bedroom', 'height': 1200,
+        'caption': 'Everything left behind cleared out and the old flooring pulled up.',
+        'shots': [
+            ('img/jobs/house-second-bedroom-before.jpg', 'Before', 'Bedroom with a vanity desk, trash bag, and belongings on worn flooring'),
+            ('img/jobs/house-second-bedroom-after.jpg', 'After', 'The same bedroom cleared, with old flooring removed down to the boards beneath'),
+        ],
+    },
+    'house-deck': {
+        'title': 'Whole-House Cleanout & Demolition: Back Deck', 'height': 900,
+        'caption': 'A deck piled with furniture, trash, and debris, cleared off completely.',
+        'shots': [
+            ('img/jobs/house-deck-before.jpg', 'Before', 'Covered back deck piled with furniture, trash bags, and debris'),
+            ('img/jobs/house-deck-after.jpg', 'After', 'The same covered deck completely cleared'),
+        ],
+    },
+    'house-more': {
+        'title': 'Whole-House Cleanout & Demolition: More Rooms', 'height': 900,
+        'caption': 'The kitchen before we started, plus the entry and hallway with the old flooring out.',
+        'shots': [
+            ('img/jobs/house-kitchen-before.jpg', 'Kitchen, before', 'Kitchen with old cabinets and a dresser before the job'),
+            ('img/jobs/house-entry-after.jpg', 'Entry, after', 'Front entry with old flooring removed'),
+            ('img/jobs/house-hallway-after.jpg', 'Hallway, after', 'Hallway with old flooring removed'),
         ],
     },
     'basement': {
@@ -644,15 +694,16 @@ JOB_PHOTOS = {
     },
 }
 
+HOUSE_DEMOLITION = ['flooring'] + [k for k in JOB_PHOTOS if k.startswith('house-')]
 HOME_CLEANOUT = [k for k in JOB_PHOTOS if k.startswith('home-')]
 
 SERVICE_JOBS = {
     'estate-clean-out': HOME_CLEANOUT,
     'estate-hoarder-cleanout': HOME_CLEANOUT,
-    'light-demolition': ['kitchen', 'shed', 'flooring', 'basement'],
+    'light-demolition': ['kitchen', 'shed', *HOUSE_DEMOLITION, 'basement'],
     'hot-tub-removal': ['hot-tub'],
     'storage-unit-clean-out': ['storage'],
-    'property-manager-hub': ['commercial', 'flooring'],
+    'property-manager-hub': ['commercial', *HOUSE_DEMOLITION],
     'junk-removal': ['flooring', 'tires', 'commercial'],
 }
 
