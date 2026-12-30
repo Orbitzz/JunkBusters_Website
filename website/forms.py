@@ -13,6 +13,7 @@ SERVICE_CHOICES = [
     ('Garage Clean-Out', 'Garage Clean-Out'),
     ('Storage Unit Clean-Out', 'Storage Unit Clean-Out'),
     ('Hot Tub Removal', 'Hot Tub Removal'),
+    ('Scrap Metal Removal', 'Scrap Metal Removal'),
     ('Biohazard Cleanup', 'Biohazard & Animal Waste Cleanup'),
     ('Estate & Hoarder Cleanout', 'Estate & Hoarder Cleanout'),
     ('Property Manager Services', 'Property Manager Services'),

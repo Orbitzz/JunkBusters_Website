@@ -333,6 +333,19 @@ class BlogPriceTests(TestCase):
         self.assertEqual(self.client.get(f'/blog/{backup.slug}/').status_code, 404)
 
 
+class ScrapMetalIsRemovalTests(TestCase):
+    @mock.patch('urllib.request.urlopen', side_effect=OSError('offline in tests'))
+    def test_no_page_offers_to_buy_scrap(self, _urlopen):
+        import re
+        from website.views import CITY_PAGES, SERVICES
+        paths = ['/', '/services/', '/faq/', '/gallery/', '/pricing/', '/areas-we-serve/', '/llms.txt']
+        paths += [f'/{s}/' for s in SERVICES] + [f"/{c['slug']}/" for c in CITY_PAGES.values()]
+        for path in paths:
+            page = re.sub(r'<[^>]+>', '', self.client.get(path).content.decode())
+            found = re.search(r'we buy|(?<!not )buy scrap (?!metal\?)|metal buying|pickup (&amp;|&) buying|cash (paid )?on the spot|melt value|weigh(ing)? on-site|also buy', page, re.I)
+            self.assertIsNone(found, f'{path}: {found and found[0]}')
+
+
 class PagesDoNotCompeteTests(TestCase):
     @mock.patch('urllib.request.urlopen', side_effect=OSError('offline in tests'))
     def test_no_two_pages_share_a_headline(self, _urlopen):

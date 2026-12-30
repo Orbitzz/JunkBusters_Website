@@ -671,10 +671,10 @@ JOB_PHOTOS = {
         ],
     },
     'scrap-metal': {
-        'title': 'Scrap Metal Pickup', 'height': 900,
+        'title': 'Scrap Metal Removal', 'height': 900,
         'caption': 'Copper wire, pipe, and old motors loaded up for pickup.',
         'shots': [
-            ('img/jobs/scrap-metal.jpg', 'Loaded up', 'Copper wire, copper pipe, and electric motors loaded for scrap metal pickup'),
+            ('img/jobs/scrap-metal.jpg', 'Loaded up', 'Copper wire, copper pipe, and electric motors loaded for scrap metal removal'),
         ],
     },
     'property-1': {
@@ -1032,7 +1032,7 @@ SERVICES = {
             {'q': 'How is junk removal priced?', 'a': 'Pricing is volume-based and prorated: you are only charged for the trailer space you fill, with a $150 minimum. Single items and minimum pickups are $150 (up to 2 cu. yd.), 1/4 trailer is $265, 1/2 is $475, 3/4 is $675, and a full 20 cu. yd. trailer is $875. Sumner and Robertson County customers get 10% off. Other factors include weight (heavy construction debris costs more due to rising landfill tipping fees across Middle TN), item type (mattresses, hot tubs, and tires carry disposal surcharges), and access difficulty. We quote upfront before we lift a finger.'},
             {'q': 'Do you offer same-day pickup?', 'a': "Yes, subject to availability. Call 615-881-2505 by mid-morning and we'll do our best to fit you in the same day. Next-business-day slots are almost always available."},
             {'q': 'What items do you NOT take?', 'a': "We don't haul gasoline, pesticides, pool chemicals, car batteries, propane tanks, or asbestos. Refrigerators, freezers, and AC units must have the freon removed by a certified tech first. We do take paint, motor oil, tires, bed bug items, and biohazard jobs such as animal waste, blood, and sewage. Bed bug and biohazard work costs more. Call us if you're unsure about a specific item."},
-            {'q': 'Do you donate or recycle what you haul?', 'a': 'Yes. We sort loads and divert usable items to local donation centers and recyclers when possible. We also buy scrap copper and aluminum at competitive rates — ask about this when you call.'},
+            {'q': 'Do you donate or recycle what you haul?', 'a': 'Yes. We sort loads and divert usable items to local donation centers and recyclers when possible.'},
             {'q': 'What payment methods do you accept?', 'a': 'Cash, check, and all major credit/debit cards. Payment is collected on-site after the job is complete.'},
         ],
     },
@@ -1401,15 +1401,34 @@ SERVICES = {
         ],
     },
 
+    # Removal for a fee, not buying (Christian, Dec 2026). On large loads a split of the
+    # scrap value can be negotiated, paid only after certified scrap yard tickets.
     'scrap-metal-pickup': {
         'slug': 'scrap-metal-pickup',
-        'custom_template': 'website/scrap_metal.html',
-        'title': 'Mobile Scrap Metal Pickup & Buying',
-        'hero_h1': 'Mobile Scrap Metal Pickup & Buying — Middle TN & Southern KY',
-        'hero_sub': 'We come to you — buying copper wire & tubing, aluminum siding & rims, and brass. On-site weighing, fair market prices, immediate payment.',
-        'meta_desc': 'We buy copper, aluminum & brass — we come to you. On-site weighing & cash payment in Nashville, Bowling Green & across Middle TN & Southern KY. Call 615-881-2505.',
-        'meta_keywords': 'we buy copper Nashville TN, scrap metal pickup Bowling Green KY, mobile scrap yard Orlinda TN, copper wire buyer Clarksville, aluminum pickup Middle Tennessee, scrap metal buying Southern KY, brass buyer Nashville, mobile scrap metal service',
+        'title': 'Scrap Metal Removal',
+        'seo_title': 'Scrap Metal Removal & Pickup in Middle TN',
+        'hero_h1': 'Scrap Metal Removal in Middle TN & Southern KY',
+        'hero_sub': 'Old appliances, metal furniture, pipe, siding, and shop scrap loaded and hauled away from your home or business.',
+        'meta_desc': 'Scrap metal removal in Middle TN & Southern KY. Appliances, pipe, siding, shelving & shop scrap loaded and hauled away from $150. Call 615-881-2505.',
+        'meta_keywords': 'scrap metal removal Middle Tennessee, scrap metal pickup Gallatin TN, scrap metal haul away Nashville, junk metal pick up, residential scrap metal removal Goodlettsville TN, commercial scrap metal removal, metal shed removal, old appliance haul away',
+        'section1_title': 'Get Rid of the Metal Pile',
+        'section1_body': [
+            'Metal is heavy, sharp, and awkward to move, and most trash trucks will not take it. If you have a pile behind the barn, a shop full of offcuts, or a dead washer in the basement, our crew will carry it out, load it, and haul it away.',
+            'This is a paid removal service, priced like our other hauling. You are paying for the labor, the trailer, and the trip, so you do not have to load a truck or wait in line at a scrap yard. We do not buy scrap on the spot, but if you have a large quantity, ask us about splitting what the scrap yard pays.',
+        ],
+        'cards_title': 'Metal We Haul Away',
+        'yellow_cards': [
+            {'title': 'Around the House', 'body': 'Washers, dryers, stoves, water heaters, bed frames, filing cabinets, grills, and exercise equipment.'},
+            {'title': 'Yard and Barn', 'body': 'Chain-link, T-posts, wire, roofing tin, swing sets, old mowers, and metal sheds.'},
+            {'title': 'Remodeling and Trades', 'body': 'Copper and steel pipe, wiring, ductwork, gutters, aluminum siding, and cast iron tubs.'},
+            {'title': 'Shops and Businesses', 'body': 'Shelving, pallet racking, desks, lockers, electric motors, and metal offcuts.'},
+        ],
+        'trust_body': 'Send us a photo of the pile, or call 615-881-2505 for a free estimate.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
+        'faqs': [
+            {'q': 'Do you buy scrap metal?', 'a': 'We do not buy scrap on the spot. We remove it for a fee. For large quantities, we are open to negotiating a split of the scrap value. Any money back is paid only after the scrap yard gives us certified tickets showing the weight and value.'},
+            {'q': 'How much does scrap metal removal cost?', 'a': 'It starts at $150 for up to 2 cubic yards and is prorated by volume, up to $875 for a full 20 cubic yard trailer. A photo is enough for an estimate.'},
+        ],
     },
 
     'light-demolition': {
@@ -1460,7 +1479,7 @@ CITY_PAGES = {
         'city_name': 'Nashville, TN',
         'region_name': 'Davidson County',
         'meta_title': 'Junk Removal Nashville TN | Junk Busters LLC',
-        'meta_desc': 'Junk Busters LLC serves Nashville, TN with fast junk removal, estate cleanouts, eviction cleanouts, move-out cleaning & scrap metal pickup. Davidson County specialists. Call 615-881-2505.',
+        'meta_desc': 'Junk Busters LLC serves Nashville, TN with fast junk removal, estate cleanouts, eviction cleanouts, move-out cleaning & scrap metal removal. Davidson County specialists. Call 615-881-2505.',
         'meta_keywords': 'junk removal Nashville TN, estate cleanout Nashville, eviction cleanout Davidson County, move out cleaning Nashville, junk hauling Nashville, foreclosure cleanout Nashville TN',
         'hero_h1': 'Junk Removal & Cleanout Services in Nashville, TN',
         'hero_sub': 'Serving all of Davidson County — East Nashville, Bellevue, Antioch, Donelson & beyond. Fully insured. Same-day availability. Call 615-881-2505.',
@@ -1477,7 +1496,7 @@ CITY_PAGES = {
             {'name': 'Move-Out Deep Cleaning', 'desc': 'Security-deposit-ready move-out cleaning for Nashville apartments and rental homes.', 'slug': 'move-in-move-out-cleaning'},
             {'name': 'Garage Clean-Out', 'desc': 'Reclaim your Nashville garage — we sort, haul, and dispose responsibly.', 'slug': 'garage-clean-out'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub disassembly and removal anywhere in Davidson County.', 'slug': 'hot-tub-removal'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'We come to your Nashville location and pay cash on the spot for copper, aluminum & brass.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in Nashville.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC has served hundreds of Nashville homeowners, landlords, and property managers with fast turnarounds and upfront pricing. We are locally owned, fully insured, and committed to leaving your space clutter-free. Call 615-881-2505 today for a free estimate.',
         'local_areas': ['Nashville, TN', 'East Nashville, TN', 'Antioch, TN', 'Donelson, TN', 'Bellevue, TN', 'Hermitage, TN', 'Madison, TN', 'Berry Hill, TN', 'Old Hickory, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
@@ -1505,7 +1524,7 @@ CITY_PAGES = {
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub disassembly and removal in White House and surrounding areas.', 'slug': 'hot-tub-removal'},
             {'name': 'Move-Out Deep Cleaning', 'desc': 'Security-deposit-ready move-out cleaning for White House rental properties.', 'slug': 'move-in-move-out-cleaning'},
             {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, deck removal, fence demo — we knock it down and haul it away.', 'slug': 'light-demolition'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash paid on the spot for copper, aluminum & brass in the White House area.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in the White House area.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'As a Robertson County-based company, Junk Busters LLC is your local junk removal expert in White House, TN. We offer same-day and next-day service, upfront pricing, and a crew that treats your property with respect. Call 615-881-2505 for a free estimate.',
         'local_areas': ['White House, TN', 'Greenbrier, TN', 'Millersville, TN', 'Orlinda, TN', 'Cottontown, TN', 'Cedar Hill, TN', 'Ridgetop, TN', 'Bethpage, TN', 'Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
@@ -1533,7 +1552,7 @@ CITY_PAGES = {
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Hendersonville and Sumner County.', 'slug': 'hot-tub-removal'},
             {'name': 'Move-Out Cleaning', 'desc': 'Security-deposit-ready cleaning for Hendersonville rental properties.', 'slug': 'move-in-move-out-cleaning'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Hendersonville REO properties market-ready fast.', 'slug': 'foreclosure-clean-out'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in the Hendersonville area.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in the Hendersonville area.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC brings dependable, upfront-priced junk removal and cleanout services to Hendersonville and all of Sumner County. Locally owned, fully insured, and always on time. Call 615-881-2505 for a free estimate.',
         'local_areas': ['Hendersonville, TN', 'Westmoreland, TN', 'Bethpage, TN', 'Cottontown, TN', 'Madison, TN', 'Old Hickory, TN', 'Ridgetop, TN', 'Millersville, TN', 'Nashville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
@@ -1561,7 +1580,7 @@ CITY_PAGES = {
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Gallatin and Sumner County.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Gallatin REO properties market-ready fast.', 'slug': 'foreclosure-clean-out'},
             {'name': 'Move-Out Cleaning', 'desc': 'Security-deposit-ready cleaning for Gallatin rental properties.', 'slug': 'move-in-move-out-cleaning'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash paid on the spot for copper, aluminum & brass in the Gallatin area.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in the Gallatin area.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC is your dependable junk removal partner in Gallatin, TN. We offer same-day and next-day scheduling, upfront volume-based pricing, and crews that treat your property with care. Call 615-881-2505 for a free estimate today.',
         'local_areas': ['Gallatin, TN', 'Westmoreland, TN', 'Bethpage, TN', 'Cottontown, TN', 'Millersville, TN', 'Mitchellville, TN', 'Old Hickory, TN', 'Nashville, TN', 'Hendersonville, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
@@ -1589,7 +1608,7 @@ CITY_PAGES = {
             {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, fence removal, and deck demolition in Robertson County.', 'slug': 'light-demolition'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Springfield and surrounding areas.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Robertson County REO and bank-owned properties market-ready.', 'slug': 'foreclosure-clean-out'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in the Springfield area.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in the Springfield area.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC is Robertson County\'s local junk removal and cleanout company. Headquartered in Orlinda, we\'re just minutes from Springfield and ready to serve. Upfront pricing, no hidden fees, and crews that show up when they say they will. Call 615-881-2505 today.',
         'local_areas': ['Springfield, TN', 'Greenbrier, TN', 'Orlinda, TN', 'Cedar Hill, TN', 'Coopertown, TN', 'Adams, TN', 'Ridgetop, TN', 'Millersville, TN', 'Cottontown, TN', 'Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Portland, TN', 'Franklin, KY'],
@@ -1617,7 +1636,7 @@ CITY_PAGES = {
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Goodlettsville.', 'slug': 'hot-tub-removal'},
             {'name': 'Move-Out Cleaning', 'desc': 'Security-deposit-ready cleaning for Goodlettsville rental properties.', 'slug': 'move-in-move-out-cleaning'},
             {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed and deck removal for Goodlettsville homeowners.', 'slug': 'light-demolition'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash paid on the spot for copper, aluminum & brass in Goodlettsville.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in Goodlettsville.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC is Goodlettsville\'s go-to junk removal and cleanout crew. We offer upfront pricing, same-day availability, and a team that takes pride in every job. Call 615-881-2505 for a free estimate.',
         'local_areas': ['Goodlettsville, TN', 'Millersville, TN', 'Greenbrier, TN', 'Madison, TN', 'Ridgetop, TN', 'Old Hickory, TN', 'Cottontown, TN', 'Antioch, TN', 'Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
@@ -1645,7 +1664,7 @@ CITY_PAGES = {
             {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, fence removal, and deck demo in the Portland area.', 'slug': 'light-demolition'},
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Portland and Sumner County.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Portland REO properties market-ready fast.', 'slug': 'foreclosure-clean-out'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in the Portland area.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in the Portland area.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC makes the drive to Portland and northern Sumner County so you don\'t have to haul it yourself. We offer upfront pricing, same-day scheduling when available, and a professional crew that gets the job done right. Call 615-881-2505 for a free estimate.',
         'local_areas': ['Portland, TN', 'Westmoreland, TN', 'Bethpage, TN', 'Mitchellville, TN', 'Greenbrier, TN', 'Cottontown, TN', 'Orlinda, TN', 'Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Franklin, KY'],
@@ -1679,7 +1698,7 @@ CITY_PAGES = {
             {'name': 'Hot Tub Removal', 'desc': 'Safe hot tub and spa removal in Franklin and Simpson County.', 'slug': 'hot-tub-removal'},
             {'name': 'Foreclosure Clean-Out', 'desc': 'Get Franklin KY REO properties market-ready fast.', 'slug': 'foreclosure-clean-out'},
             {'name': 'Demolition', 'desc': 'Kitchen, bathroom, and subfloor tear-outs, plus shed teardown, fence removal, and deck demo in the Franklin KY area.', 'slug': 'light-demolition'},
-            {'name': 'Mobile Scrap Metal Pickup', 'desc': 'Cash on the spot for copper, aluminum & brass in Simpson County.', 'slug': 'scrap-metal-pickup'},
+            {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, and shop scrap loaded and hauled away in Simpson County.', 'slug': 'scrap-metal-pickup'},
         ],
         'trust_body': 'Junk Busters LLC is your reliable junk removal partner in Franklin, KY. We offer upfront volume-based pricing, flexible scheduling, and a professional crew that works efficiently and respectfully. Call 615-881-2505 for a free estimate today.',
         'local_areas': ['Franklin, KY', 'Simpson County, KY', 'Bowling Green, KY', 'Russellville, KY', 'Scottsville, KY', 'Adairville, KY', 'Auburn, KY', 'Lewisburg, KY', 'Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN'],
@@ -1719,7 +1738,7 @@ ALL_SERVICES = [
     {'name': 'Estate & Hoarder Cleanouts', 'desc': 'Private, no-judgment help for homes that have become too full to handle alone.', 'slug': 'estate-hoarder-cleanout', 'image': 'img/jobs/hoarder-garage-before.jpg'},
     {'name': 'Biohazard & Animal Waste Cleanup', 'desc': 'Animal waste, soaked flooring, and other biohazards removed, then the home deep cleaned and sanitized.', 'slug': 'biohazard-cleanup', 'image': 'img/jobs/bio-floor-before.jpg'},
     {'name': 'Property Manager Services', 'desc': 'Evictions, trash-outs, tear-outs, and move-out cleaning for landlords, REO agents, and property managers.', 'slug': 'property-manager-hub', 'image': 'img/jobs/commercial-cleanup-after.jpg'},
-    {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/jobs/scrap-metal.jpg'},
+    {'name': 'Scrap Metal Removal', 'desc': 'Old appliances, pipe, siding, wire, and shop scrap loaded and hauled away.', 'slug': 'scrap-metal-pickup', 'image': 'img/jobs/scrap-metal.jpg'},
     {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/jobs/kitchen-demolition-after.jpg'},
 ]
 
@@ -1777,6 +1796,7 @@ FORM_SERVICE = {
     'estate-hoarder-cleanout': 'Estate & Hoarder Cleanout',
     'property-manager-hub': 'Property Manager Services',
     'light-demolition': 'Demolition',
+    'scrap-metal-pickup': 'Scrap Metal Removal',
 }
 
 
@@ -2500,7 +2520,7 @@ def llms_txt(request):
 > Full-service junk removal, hauling, and cleanup company serving Middle Tennessee and Southern Kentucky — Nashville, Clarksville, Bowling Green, and 20+ surrounding communities. Licensed, insured, background-checked crews. Free on-site estimates. Call 615-881-2505.
 
 ## About
-Junk Busters LLC is a locally owned hauling and junk removal company based in Orlinda, TN. We specialize in residential and commercial junk removal, estate cleanouts, eviction cleanouts, foreclosure trash-outs, hoarder home cleanouts, demolition, and mobile scrap metal buying. We serve a 50-mile radius around Nashville including Clarksville TN, Bowling Green KY, and all of Robertson, Montgomery, Davidson, Sumner, and Warren Counties.
+Junk Busters LLC is a locally owned hauling and junk removal company based in Orlinda, TN. We specialize in residential and commercial junk removal, estate cleanouts, eviction cleanouts, foreclosure trash-outs, hoarder home cleanouts, demolition, and scrap metal removal. We serve a 50-mile radius around Nashville including Clarksville TN, Bowling Green KY, and all of Robertson, Montgomery, Davidson, Sumner, and Warren Counties.
 
 ## Core Services
 - [Junk Removal](/junk-removal/): Full-service residential and commercial junk hauling. We load, haul, and dispose of everything.
@@ -2513,7 +2533,7 @@ Junk Busters LLC is a locally owned hauling and junk removal company based in Or
 - [Garage Cleanouts](/garage-clean-out/): Reclaim your garage — we remove everything you no longer need.
 - [Hot Tub Removal](/hot-tub-removal/): Safe disassembly and full hauling of hot tubs, spas, and jacuzzis from any location.
 - [Demolition](/light-demolition/): Interior and exterior demolition with haul-away: full kitchens, bathrooms, subfloors, sheds, decks, and fences. Larger projects by walk-through estimate.
-- [Scrap Metal Pickup & Buying](/scrap-metal-pickup/): Mobile scrap buying — we come to you, weigh copper/aluminum/brass on-site, and pay immediately.
+- [Scrap Metal Removal](/scrap-metal-pickup/): Paid haul-away of appliances, pipe, siding, wire, shelving, and shop scrap, from $150. Junk Busters does not buy scrap on the spot. For large quantities, a split of the scrap value can be negotiated, paid only after certified scrap yard tickets show the weight and value.
 - [Property Manager Hub](/property-manager-hub/): Eviction cleanouts, foreclosure trash-outs, tear-outs, and move-out cleaning for property managers and REO agents.
 - [Move-In/Move-Out Cleaning](/move-in-move-out-cleaning/): Vacancy cleaning for landlords, property managers, and homeowners between occupants.
 
@@ -2557,7 +2577,7 @@ Heavy construction debris (shingles, tile, concrete): a full trailer is 10 cubic
 [See full pricing](/pricing/).
 
 ## Services Not Offered
-Junk Busters does not offer dumpster or dump trailer rental, recurring maid service, or regular house cleaning. It does not haul asbestos, gasoline, pesticides, pool chemicals, propane tanks, or car batteries, does not remove mold, and does not do electrical work (hot tubs must be disconnected before removal). Pickups are during the day, not after hours.
+Junk Busters does not buy scrap metal on the spot. It does not offer dumpster or dump trailer rental, recurring maid service, or regular house cleaning. It does not haul asbestos, gasoline, pesticides, pool chemicals, propane tanks, or car batteries, does not remove mold, and does not do electrical work (hot tubs must be disconnected before removal). Pickups are during the day, not after hours.
 
 ## Contact
 - Phone: 615-881-2505
@@ -2572,7 +2592,7 @@ Junk Busters does not offer dumpster or dump trailer rental, recurring maid serv
 - What happens to items after junk removal — do you donate?
 - Can you remove a hot tub from a deck or backyard?
 - How fast can you do an eviction cleanout in Clarksville TN?
-- Do you buy scrap metal and come to me?
+- Who hauls away scrap metal in Middle Tennessee?
 - What is the cheapest way to get rid of a storage unit full of junk?
 - Who does foreclosure trash-outs in Nashville?
 """
