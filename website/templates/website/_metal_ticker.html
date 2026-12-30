@@ -1,0 +1,16 @@
+{# Live metal prices. Data: website/metal_prices.py #}
+<style>
+.mt-bar{background:#131722;overflow:hidden;height:40px;display:flex;align-items:center;}
+.mt-track{display:flex;flex-shrink:0;white-space:nowrap;animation:mt-scroll 40s linear infinite;}
+.mt-track:hover{animation-play-state:paused;}
+@keyframes mt-scroll{to{transform:translateX(-50%);}}
+.mt-item{padding:0 28px;border-right:1px solid #2a3550;font-size:12px;font-weight:600;color:#a9b7c9;}
+.mt-item b{font-size:14px;font-weight:800;color:var(--yellow);margin:0 2px 0 8px;}
+.mt-item i{font-style:normal;color:#8a9bb0;margin-left:8px;}
+@media (prefers-reduced-motion:reduce){.mt-track{animation:none;}}
+</style>
+<div class="mt-bar" role="region" aria-label="Metal market prices">
+  <div class="mt-track">
+    {% for copy in "12345678" %}{% for m in metal_prices %}<span class="mt-item"{% if not forloop.parentloop.first %} aria-hidden="true"{% endif %}>{{ m.name }}<b data-metal-price="{{ m.key }}">{{ m.label }}</b>/{{ m.unit }}<i>{{ m.note }}</i></span>{% endfor %}{% endfor %}
+  </div>
+</div>

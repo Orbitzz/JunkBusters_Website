@@ -192,6 +192,7 @@ class CityPageFormTests(TestCase):
         notify.assert_called_once()
 
 
+@mock.patch('website.views.get_metal_prices', new=lambda: [])
 @mock.patch('website.views.rate_limit_ok', new=lambda *a, **k: True)
 @mock.patch('website.views.notify_spam_flag')
 @mock.patch('website.views.notify_lead')
@@ -331,6 +332,40 @@ class BlogPriceTests(TestCase):
         self.assertFalse(backup.is_live)
         self.assertIn('passed through at cost', backup.body)
         self.assertEqual(self.client.get(f'/blog/{backup.slug}/').status_code, 404)
+
+
+class MetalPriceTests(TestCase):
+    IMF = ('<Obs TIME_PERIOD="2026-M10" OBS_VALUE="3060.88" X="R"/>'
+           '<Obs TIME_PERIOD="2026-M11" OBS_VALUE="3091.64" X="R"/>')
+    LIVE = {'HG': 5.41, 'XAG': 40.47, 'XAU': 3523.63}
+
+    def setUp(self):
+        from website import metal_prices
+        for store in (metal_prices._prices, metal_prices._tried):
+            store.clear()
+            self.addCleanup(store.clear)
+
+    def answer(self, url):
+        import json
+        return self.IMF if 'imf.org' in url else json.dumps({'price': self.LIVE[url.rsplit('/', 1)[1]]})
+
+    def test_page_shows_fetched_prices(self):
+        with mock.patch('website.metal_prices._get', side_effect=self.answer):
+            page = self.client.get('/scrap-metal-pickup/').content.decode()
+            data = self.client.get('/api/metal-prices/').json()['prices']
+        self.assertEqual([m['price'] for m in data], [5.41, 1.4, 40.47, 3523.63])
+        self.assertIn('$3,523.63', page)
+        self.assertIn('Nov 2026 average', page)
+        self.assertIn('data-price="3523.63"', page)
+
+    def test_no_prices_are_shown_when_the_source_is_down_or_wrong(self):
+        for effect in (OSError('down'), lambda url: '{"price": 0}'):
+            self.setUp()
+            with mock.patch('website.metal_prices._get', side_effect=effect), self.assertLogs('website.metal_prices', 'ERROR'):
+                r = self.client.get('/scrap-metal-pickup/')
+            self.assertEqual(r.status_code, 200)
+            self.assertNotContains(r, 'data-metal-price')
+            self.assertNotContains(r, 'Metal Value Calculator')
 
 
 class ScrapMetalIsRemovalTests(TestCase):

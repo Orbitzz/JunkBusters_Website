@@ -29,6 +29,8 @@
 
 {% block content %}
 
+{% if metal_prices %}{% include "website/_metal_ticker.html" %}{% endif %}
+
 <!-- Hero -->
 <div class="service-hero">
   <div class="container">
@@ -85,6 +87,8 @@
 </section>
 
 {% include "website/_content_sections.html" with sections=svc.sections %}
+
+{% if metal_prices %}{% include "website/_metal_calculator.html" %}{% endif %}
 
 {% include "website/_job_photos.html" %}
 

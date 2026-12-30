@@ -4,6 +4,7 @@ from django.http import Http404, HttpResponse
 from django.views.decorators.http import require_http_methods
 from django.core.mail import EmailMessage, EmailMultiAlternatives
 from django.conf import settings
+from .metal_prices import get_metal_prices
 from .page_content import CITY_CONTENT, SERVICE_CONTENT
 from .forms import QuoteForm, BookingForm, TIME_WINDOW_START
 from .models import BookingRequest, GiftCard
@@ -104,6 +105,13 @@ def _call_fc_multipart(endpoint, fields, files=None):
     except Exception:
         log.exception('multipart call to OmniHQ failed: endpoint=%s', endpoint)
         return None
+
+
+def metal_prices(request):
+    """Current prices, polled by the tracker on the scrap metal page."""
+    resp = JsonResponse({'prices': get_metal_prices()})
+    resp['Cache-Control'] = 'no-store'
+    return resp
 
 
 @require_http_methods(["POST"])
@@ -1414,7 +1422,7 @@ SERVICES = {
         'section1_title': 'Get Rid of the Metal Pile',
         'section1_body': [
             'Metal is heavy, sharp, and awkward to move, and most trash trucks will not take it. If you have a pile behind the barn, a shop full of offcuts, or a dead washer in the basement, our crew will carry it out, load it, and haul it away.',
-            'This is a paid removal service, priced like our other hauling. You are paying for the labor, the trailer, and the trip, so you do not have to load a truck or wait in line at a scrap yard. We do not buy scrap on the spot, but if you have a large quantity, ask us about splitting what the scrap yard pays.',
+            'This is a paid removal service, priced like our other hauling. You are paying for the labor, the trailer, and the trip, so you do not have to load a truck or wait in line at a scrap yard. We do not buy scrap on the spot, but if you have a large quantity of high-value metal, such as copper or aluminum, ask us about splitting what the scrap yard pays.',
         ],
         'cards_title': 'Metal We Haul Away',
         'yellow_cards': [
@@ -1426,7 +1434,7 @@ SERVICES = {
         'trust_body': 'Send us a photo of the pile, or call 615-881-2505 for a free estimate.',
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY', 'Orlinda, TN'],
         'faqs': [
-            {'q': 'Do you buy scrap metal?', 'a': 'We do not buy scrap on the spot. We remove it for a fee. For large quantities, we are open to negotiating a split of the scrap value. Any money back is paid only after the scrap yard gives us certified tickets showing the weight and value.'},
+            {'q': 'Do you buy scrap metal?', 'a': 'We do not buy scrap on the spot. We remove it for a fee. For large quantities of high-value metal, such as copper or aluminum, we are open to negotiating a split of the scrap value. Any money back is paid only after the scrap yard gives us certified tickets showing the weight and value.'},
             {'q': 'How much does scrap metal removal cost?', 'a': 'It starts at $150 for up to 2 cubic yards and is prorated by volume, up to $875 for a full 20 cubic yard trailer. A photo is enough for an estimate.'},
         ],
     },
@@ -1833,6 +1841,7 @@ def service_page(request, slug):
         'local_areas': enrich_areas(svc.get('local_areas', [])),
         'hub_cities': SERVICE_AREAS_PRIMARY,
         'jobs': [JOB_PHOTOS[k] for k in SERVICE_JOBS.get(slug, [])],
+        'metal_prices': get_metal_prices() if slug == 'scrap-metal-pickup' else None,
     })
 
 
@@ -2533,7 +2542,7 @@ Junk Busters LLC is a locally owned hauling and junk removal company based in Or
 - [Garage Cleanouts](/garage-clean-out/): Reclaim your garage — we remove everything you no longer need.
 - [Hot Tub Removal](/hot-tub-removal/): Safe disassembly and full hauling of hot tubs, spas, and jacuzzis from any location.
 - [Demolition](/light-demolition/): Interior and exterior demolition with haul-away: full kitchens, bathrooms, subfloors, sheds, decks, and fences. Larger projects by walk-through estimate.
-- [Scrap Metal Removal](/scrap-metal-pickup/): Paid haul-away of appliances, pipe, siding, wire, shelving, and shop scrap, from $150. Junk Busters does not buy scrap on the spot. For large quantities, a split of the scrap value can be negotiated, paid only after certified scrap yard tickets show the weight and value.
+- [Scrap Metal Removal](/scrap-metal-pickup/): Paid haul-away of appliances, pipe, siding, wire, shelving, and shop scrap, from $150. Junk Busters does not buy scrap on the spot. For large quantities of high-value metal, such as copper or aluminum, a split of the scrap value can be negotiated, paid only after certified scrap yard tickets show the weight and value. Steel and other low-value metal is paid removal only. Abandoned cars can be removed for a fee; Junk Busters does not buy cars.
 - [Property Manager Hub](/property-manager-hub/): Eviction cleanouts, foreclosure trash-outs, tear-outs, and move-out cleaning for property managers and REO agents.
 - [Move-In/Move-Out Cleaning](/move-in-move-out-cleaning/): Vacancy cleaning for landlords, property managers, and homeowners between occupants.
 
