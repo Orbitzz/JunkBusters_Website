@@ -333,6 +333,19 @@ class BlogPriceTests(TestCase):
         self.assertEqual(self.client.get(f'/blog/{backup.slug}/').status_code, 404)
 
 
+class PagesDoNotCompeteTests(TestCase):
+    @mock.patch('urllib.request.urlopen', side_effect=OSError('offline in tests'))
+    def test_no_two_pages_share_a_headline(self, _urlopen):
+        """The homepage and /junk-removal/ had the same h1, so Google only ranked one."""
+        import re
+        from website.views import CITY_PAGES, SERVICES
+        seen = {}
+        for path in ['/'] + [f'/{s}/' for s in SERVICES] + [f"/{c['slug']}/" for c in CITY_PAGES.values()]:
+            h1 = re.search(r'<h1[^>]*>(.*?)</h1>', self.client.get(path).content.decode(), re.S)[1].strip()
+            self.assertNotIn(h1, seen, f'{path} has the same headline as {seen.get(h1)}')
+            seen[h1] = path
+
+
 class PageDepthTests(TestCase):
     """Service and city pages need real content, and city pages must not be copies of each other."""
 

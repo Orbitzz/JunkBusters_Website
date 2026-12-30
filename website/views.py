@@ -1006,12 +1006,14 @@ SERVICE_JOBS = {
 SERVICES = {
     'junk-removal': {
         'slug': 'junk-removal',
+        # The homepage owns "junk removal" and "near me". This page targets item and
+        # customer-type searches so the two do not compete (they shared a headline).
         'title': 'Junk Removal Services',
-        'seo_title': 'Junk Removal in Nashville, Middle TN & Southern KY',
-        'hero_h1': 'Junk Removal in Nashville, Middle TN & Southern KY',
-        'hero_sub': 'Furniture, appliances, mattresses, yard waste, and renovation debris. We do the lifting, loading, and hauling, and you only pay for the space you fill.',
-        'meta_desc': 'Junk removal in Nashville, Middle TN & Southern KY from $150. Furniture, appliances, mattresses & debris hauled away. Pay only for what you fill. 615-881-2505.',
-        'meta_keywords': 'junk removal Nashville TN, junk removal Clarksville TN, junk removal Bowling Green KY, junk hauling Middle Tennessee, appliance removal Nashville, furniture hauling Clarksville, residential junk pickup Bowling Green, junk removal Davidson County, junk removal Robertson County, junk removal Montgomery County, same day junk removal Nashville',
+        'seo_title': 'Furniture, Appliance & Junk Removal in Middle TN',
+        'hero_h1': 'Furniture, Appliance & Junk Removal Services in Middle TN & Southern KY',
+        'hero_sub': 'Couches, appliances, mattresses, office furniture, and debris picked up from homes and businesses. We do the lifting, loading, and hauling, and you only pay for the space you fill.',
+        'meta_desc': 'Furniture removal, appliance pickup, office cleanouts & debris removal in Middle TN & Southern KY. From $150, and you only pay for the space you fill. 615-881-2505.',
+        'meta_keywords': 'furniture removal Nashville, couch removal, appliance removal Middle Tennessee, office furniture removal, commercial junk removal, debris removal, junk removal Clarksville TN, junk removal Bowling Green KY, junk hauling Middle Tennessee, appliance removal Nashville, furniture hauling Clarksville, residential junk pickup Bowling Green, junk removal Davidson County, junk removal Robertson County, junk removal Montgomery County, same day junk removal Nashville',
         'section1_title': 'We Load It, Haul It, and Clean Up After',
         'section1_body': [
             'Point at what needs to go and we take it from there. Our crew carries items out of the house, garage, attic, or yard, loads the trailer, and sweeps up before leaving. You do not need to drag anything to the curb.',
