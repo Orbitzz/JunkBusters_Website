@@ -104,6 +104,12 @@
     gtag('config', 'GT-WBZM8Z5H');
     gtag('config', 'AW-11534606297');
     gtag('config', 'G-HS19NGTMH1');
+    // Count taps on any phone number link as a lead action.
+    document.addEventListener('click', function(e) {
+      if (e.target.closest && e.target.closest('a[href^="tel:"]')) {
+        gtag('event', 'phone_click', {send_to: 'G-HS19NGTMH1', transport_type: 'beacon'});
+      }
+    });
   </script>
 
   <!-- ── Meta Pixel ───────────────────────────────────────────────────── -->

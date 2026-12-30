@@ -192,6 +192,64 @@ class CityPageFormTests(TestCase):
         notify.assert_called_once()
 
 
+@mock.patch('website.views.rate_limit_ok', new=lambda *a, **k: True)
+@mock.patch('website.views.notify_spam_flag')
+@mock.patch('website.views.notify_lead')
+@mock.patch('website.views.verify_turnstile', return_value=True)
+@mock.patch('website.views._post_to_fc')
+class LeadFormAndTrackingTests(TestCase):
+    LEAD = {'first_name': 'Pat', 'last_name': '.', 'email': 'pat@example.com', 'phone': '6155550100',
+            'description': 'Old couch in the garage'}
+
+    def test_every_service_page_form_is_accepted_as_sent(self, *_):
+        """Six pages sent a service name /quote/ rejected, so the lead was not captured."""
+        import html
+        import re
+        from website.forms import SERVICE_CHOICES
+        from website.views import SERVICES
+        checked = 0
+        for slug, svc in SERVICES.items():
+            if svc.get('custom_template'):
+                continue
+            page = self.client.get(f'/{slug}/').content.decode()
+            value = html.unescape(re.search(r'name="service_type" value="([^"]*)"', page)[1])
+            with self.subTest(slug=slug):
+                self.assertIn(value, dict(SERVICE_CHOICES))
+                r = self.client.post('/quote/', {**self.LEAD, 'service_type': value})
+                self.assertRedirects(r, '/quote/success/', fetch_redirect_response=False)
+            checked += 1
+        self.assertEqual(BookingRequest.objects.filter(is_spam=False).count(), checked)
+
+    def test_unknown_service_is_kept_as_other(self, *_):
+        self.client.post('/quote/', {**self.LEAD, 'service_type': 'Something Old'})
+        self.assertTrue(BookingRequest.objects.get().service_requested.startswith('Other'))
+
+    def test_quote_lead_is_counted_once_without_personal_details(self, *_):
+        r = self.client.post('/quote/', {**self.LEAD, 'service_type': 'Junk Removal'}, follow=True,
+                             HTTP_REFERER='https://www.junkbustershauling.com/junk-removal/')
+        page = r.content.decode()
+        self.assertIn("'generate_lead'", page)
+        self.assertIn('"lead_page": "/junk-removal/"', page)
+        self.assertNotIn('pat@example.com', page)
+        self.assertNotIn("'generate_lead'", self.client.get('/quote/success/').content.decode())
+
+    def test_spam_is_not_counted(self, *_):
+        r = self.client.post('/quote/', {**self.LEAD, 'service_type': 'Junk Removal', 'website_url': 'x'}, follow=True)
+        self.assertNotIn("'generate_lead'", r.content.decode())
+        self.assertTrue(BookingRequest.objects.get().is_spam)
+
+    def test_booking_sends_omnihq_a_time_it_can_read(self, post_to_fc, *_):
+        from datetime import datetime
+        for label, hour in [('Morning (6:30am–12pm)', 6), ('Afternoon (12pm–4:30pm)', 12), ('Anytime', 9), ('', 9)]:
+            r = self.client.post('/book/', {
+                **self.LEAD, 'last_name': 'Lee', 'service_type': 'Junk Removal', 'address': '1 Main St',
+                'city': 'Portland', 'state': 'TN', 'zip_code': '37148',
+                'preferred_date': '2027-01-05', 'preferred_time': label}, follow=True)
+            self.assertIn("'generate_lead'", r.content.decode())
+            sent = [c.args[1] for c in post_to_fc.call_args_list if c.args[0] == 'schedule'][-1]
+            self.assertEqual(datetime.fromisoformat(sent['preferred_datetime']).hour, hour)
+
+
 class ServicePhotoTests(TestCase):
     def test_every_referenced_photo_exists(self):
         """demolition.png was referenced for months but only demolition.jpg exists."""

@@ -5,7 +5,7 @@ from django.views.decorators.http import require_http_methods
 from django.core.mail import EmailMessage, EmailMultiAlternatives
 from django.conf import settings
 from .page_content import CITY_CONTENT, SERVICE_CONTENT
-from .forms import QuoteForm, BookingForm
+from .forms import QuoteForm, BookingForm, TIME_WINDOW_START
 from .models import BookingRequest, GiftCard
 from .omnihq_client import ohq_headers
 from .spam import is_spam, check_honeypot, rate_limit_ok, get_client_ip, notify_spam_flag, notify_lead, verify_turnstile
@@ -533,8 +533,9 @@ JOB_PHOTOS = {
         'title': 'Biohazard Cleanup: Floor Removal', 'height': 1200,
         'caption': 'Animal feces and urine had soaked through this home\'s floors. We removed the junk and tore out the damaged flooring.',
         'shots': [
+            ('img/jobs/bio-floor-before.jpg', 'Before', 'Hardwood floor inside a front door soaked black with animal feces and urine'),
             ('img/jobs/bio-hall-during.jpg', 'During', 'Hallway with contaminated wood flooring torn up during a biohazard cleanup'),
-            ('img/jobs/bio-subfloor-damage.jpg', 'Damage Underneath', 'Stained subfloor by an entry door after urine-damaged flooring was removed'),
+            ('img/jobs/bio-subfloor-damage.jpg', 'Flooring Out', 'Stained subfloor by an entry door after urine-damaged flooring was removed'),
         ],
     },
     'bio-bathroom': {
@@ -1207,7 +1208,7 @@ SERVICES = {
         'local_areas': ['Nashville, TN', 'Hendersonville, TN', 'Gallatin, TN', 'Goodlettsville, TN', 'White House, TN', 'Springfield, TN', 'Portland, TN', 'Franklin, KY'],
         'faqs': [
             {'q': 'Can you sort donations from trash?', 'a': "Yes. Tell us what you want to keep, donate, or trash before we start. We'll stage items accordingly and coordinate donation pickups with local charities."},
-            {'q': 'Do you take old paint cans, motor oil, or chemicals?', 'a': "We take old paint and used motor oil. We don't take gasoline, pesticides, herbicides, or pool chemicals. Those go to a household hazardous waste drop-off, which most counties hold during the year. We'll help you identify what qualifies so you can plan ahead."},
+            {'q': 'Do you take old paint cans, motor oil, or chemicals?', 'a': "We take old paint and used motor oil. If you have leftover latex paint, mix in cat litter and let it dry out before we come. Keep oil-based paint and stain separate and tell us about it. We don't take gasoline, pesticides, herbicides, or pool chemicals. Those go to a household hazardous waste drop-off, which most counties hold during the year. We'll help you identify what qualifies so you can plan ahead."},
             {'q': 'How long does a garage cleanout take?', 'a': 'Most two-car garages: 2–4 hours. Heavily packed garages or those with large items (riding mowers, freezers) can take 4–6 hours. We always quote before starting.'},
         ],
     },
@@ -1714,7 +1715,7 @@ ALL_SERVICES = [
     {'name': 'Storage Unit Clean-Out', 'desc': 'Clear out storage units efficiently, saving you time and avoiding extra rental fees.', 'slug': 'storage-unit-clean-out', 'image': 'img/Storage Unit.jpg'},
     {'name': 'Hot Tub Removal', 'desc': 'Safe disassembly and full removal of old hot tubs and spas from any location.', 'slug': 'hot-tub-removal', 'image': 'img/Hottub Removal.jpg'},
     {'name': 'Estate & Hoarder Cleanouts', 'desc': 'Private, no-judgment help for homes that have become too full to handle alone.', 'slug': 'estate-hoarder-cleanout', 'image': 'img/jobs/hoarder-garage-before.jpg'},
-    {'name': 'Biohazard & Animal Waste Cleanup', 'desc': 'Animal waste, soaked flooring, and other biohazards removed, then the home deep cleaned and sanitized.', 'slug': 'biohazard-cleanup', 'image': 'img/jobs/bio-hall-during.jpg'},
+    {'name': 'Biohazard & Animal Waste Cleanup', 'desc': 'Animal waste, soaked flooring, and other biohazards removed, then the home deep cleaned and sanitized.', 'slug': 'biohazard-cleanup', 'image': 'img/jobs/bio-floor-before.jpg'},
     {'name': 'Property Manager Services', 'desc': 'Evictions, trash-outs, tear-outs, and move-out cleaning for landlords, REO agents, and property managers.', 'slug': 'property-manager-hub', 'image': 'img/jobs/commercial-cleanup-after.jpg'},
     {'name': 'Mobile Scrap Metal Buying', 'desc': 'We come to you — buying copper, aluminum, and brass with on-site weighing and immediate payment.', 'slug': 'scrap-metal-pickup', 'image': 'img/jobs/scrap-metal.jpg'},
     {'name': 'Demolition', 'desc': 'Interior and exterior demolition — kitchens, bathrooms, subfloors, sheds, decks, and fences torn out and hauled away.', 'slug': 'light-demolition', 'image': 'img/jobs/kitchen-demolition-after.jpg'},
@@ -1765,6 +1766,32 @@ def faq_schema(faqs):
     return _json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 
 
+# Service page forms post to /quote/, so each page needs a forms.SERVICE_CHOICES value.
+# Pages not listed here use their own title.
+FORM_SERVICE = {
+    'junk-removal': 'Junk Removal',
+    'garage-clean-out': 'Garage Clean-Out',
+    'biohazard-cleanup': 'Biohazard Cleanup',
+    'estate-hoarder-cleanout': 'Estate & Hoarder Cleanout',
+    'property-manager-hub': 'Property Manager Services',
+    'light-demolition': 'Demolition',
+}
+
+
+def _mark_lead(request, form_name, service):
+    """Have the next success page report one lead to Google Analytics.
+
+    Only real submissions are marked, so spam, refreshes, and direct visits to
+    the success page are not counted. No customer details are included.
+    """
+    from urllib.parse import urlparse
+    request.session['lead_event'] = {
+        'form_name': form_name,
+        'service': service,
+        'lead_page': urlparse(request.META.get('HTTP_REFERER', '')).path[:100],
+    }
+
+
 def service_page(request, slug):
     redirect_url = LEGACY_REDIRECTS.get(slug)
     if redirect_url:
@@ -1779,6 +1806,7 @@ def service_page(request, slug):
     template = svc.get('custom_template', 'website/service_detail.html')
     return render(request, template, {
         'svc': svc,
+        'form_service': FORM_SERVICE.get(slug, svc['title']),
         'faq_schema': faq_schema(svc['faqs']),
         'local_areas': enrich_areas(svc.get('local_areas', [])),
         'hub_cities': SERVICE_AREAS_PRIMARY,
@@ -1922,6 +1950,7 @@ def quote(request):
             except Exception:
                 log.exception('quote: email notify failed')
 
+            _mark_lead(request, 'quote', d['service_type'])
             return redirect('website:quote_success')
     else:
         service_pre = request.GET.get('service', '')
@@ -1935,6 +1964,7 @@ def quote_success(request):
         'message': "Thanks! We'll review your request and reach out within 1 business day.",
         'cta_text': 'Back to Home',
         'cta_url': '/',
+        'lead_event': request.session.pop('lead_event', None),
     })
 
 
@@ -1975,10 +2005,11 @@ def booking(request):
                 'state': d.get('state', ''),
                 'zip_code': d.get('zip_code', ''),
                 'preferred_datetime': (
-                    str(d['preferred_date']) + 'T' + (d.get('preferred_time') or '09:00')
+                    f"{d['preferred_date']}T{TIME_WINDOW_START.get(d.get('preferred_time'), '09:00')}"
                     if d.get('preferred_date') else ''
                 ),
             })
+            _mark_lead(request, 'booking', d['service_type'])
             return redirect('website:booking_success')
     else:
         initial = {}
@@ -2005,6 +2036,7 @@ def booking_success(request):
         'message': "We've received your booking request. Our team will confirm your appointment shortly.",
         'cta_text': 'Back to Home',
         'cta_url': '/',
+        'lead_event': request.session.pop('lead_event', None),
     })
 
 

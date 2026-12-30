@@ -14,6 +14,8 @@ SERVICE_CHOICES = [
     ('Storage Unit Clean-Out', 'Storage Unit Clean-Out'),
     ('Hot Tub Removal', 'Hot Tub Removal'),
     ('Biohazard Cleanup', 'Biohazard & Animal Waste Cleanup'),
+    ('Estate & Hoarder Cleanout', 'Estate & Hoarder Cleanout'),
+    ('Property Manager Services', 'Property Manager Services'),
     ('Other', 'Other'),
 ]
 
@@ -25,12 +27,27 @@ TIME_CHOICES = [
 ]
 
 
+# Start of each window, as OmniHQ needs a real time (it ignores the label text).
+TIME_WINDOW_START = {
+    'Morning (6:30am–12pm)': '06:30',
+    'Afternoon (12pm–4:30pm)': '12:00',
+}
+
+
+class ServiceField(forms.ChoiceField):
+    """A service name we don't recognise is still a lead, so file it under Other."""
+
+    def to_python(self, value):
+        value = super().to_python(value)
+        return value if not value or self.valid_value(value) else 'Other'
+
+
 class QuoteForm(forms.Form):
     first_name = forms.CharField(max_length=100, label='First Name')
     last_name = forms.CharField(max_length=100, label='Last Name')
     email = forms.EmailField(label='Email Address')
     phone = forms.CharField(max_length=20, label='Phone Number')
-    service_type = forms.ChoiceField(choices=SERVICE_CHOICES, label='Service Needed')
+    service_type = ServiceField(choices=SERVICE_CHOICES, label='Service Needed')
     address = forms.CharField(max_length=255, label='Property Address', required=False)
     city = forms.CharField(max_length=100, label='City', required=False)
     state = forms.CharField(max_length=50, label='State', required=False, initial='TN')
@@ -52,7 +69,7 @@ class BookingForm(forms.Form):
     last_name = forms.CharField(max_length=100, label='Last Name')
     email = forms.EmailField(label='Email Address')
     phone = forms.CharField(max_length=20, label='Phone Number')
-    service_type = forms.ChoiceField(choices=SERVICE_CHOICES, label='Service Needed')
+    service_type = ServiceField(choices=SERVICE_CHOICES, label='Service Needed')
     address = forms.CharField(max_length=255, label='Property Address')
     city = forms.CharField(max_length=100, label='City')
     state = forms.CharField(max_length=50, label='State', initial='TN')

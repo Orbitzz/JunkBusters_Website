@@ -15,4 +15,11 @@
     </p>
   </div>
 </div>
+{% if lead_event %}
+{{ lead_event|json_script:"lead-event" }}
+<script>
+  gtag('event', 'generate_lead', Object.assign(
+    {send_to: 'G-HS19NGTMH1'}, JSON.parse(document.getElementById('lead-event').textContent)));
+</script>
+{% endif %}
 {% endblock %}
