@@ -42,7 +42,7 @@
 
 {% block content %}
 
-{% if metal_prices %}{% include "website/_metal_ticker.html" %}{% endif %}
+{% if svc.slug == 'scrap-metal-pickup' %}{% include "website/_metal_ticker.html" %}{% endif %}
 
 <!-- Hero -->
 <div class="service-hero{% if svc.slug == 'scrap-metal-pickup' %} hero-metal{% endif %}">

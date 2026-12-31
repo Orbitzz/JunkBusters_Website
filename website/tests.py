@@ -354,7 +354,9 @@ class MetalPriceTests(TestCase):
             page = self.client.get('/scrap-metal-pickup/').content.decode()
             data = self.client.get('/api/metal-prices/').json()['prices']
         self.assertEqual([m['price'] for m in data], [5.41, 1.4, 40.47, 3523.63])
-        self.assertIn('$3,523.63', page)
+        self.assertIn('$5.41', page)
+        self.assertIn('embed-widget-ticker-tape.js', page)
+        self.assertNotIn('{#', page)
         self.assertIn('Nov 2026 average', page)
         self.assertIn('data-price="3523.63"', page)
 

@@ -1,4 +1,6 @@
-"""Market prices for the tracker and calculator on the scrap metal page.
+"""Market prices for the metal cards and calculator on the scrap metal page.
+
+The scrolling ticker is TradingView's own widget and does not use these.
 
 Gold, silver and copper are live from gold-api.com (free, no key, commercial use
 allowed). It has no aluminum, so that is the latest monthly average from the
