@@ -27,12 +27,23 @@
 {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|safe }}</script>{% endif %}
 {% endblock %}
 
+{% block extra_head %}{% if svc.slug == 'scrap-metal-pickup' %}
+<style>
+/* Gold glow on the left, blue glow on the right, from the original scrap metal page */
+.service-hero.hero-metal{background:
+  radial-gradient(ellipse at 20% 50%,rgba(245,165,0,.08) 0%,transparent 60%),
+  radial-gradient(ellipse at 80% 30%,rgba(100,180,255,.05) 0%,transparent 50%),
+  linear-gradient(135deg,#0a0f1e 0%,#0d1b2a 50%,#0a1628 100%);}
+.service-hero.hero-metal::before{background:none;}
+</style>
+{% endif %}{% endblock %}
+
 {% block content %}
 
 {% if metal_prices %}{% include "website/_metal_ticker.html" %}{% endif %}
 
 <!-- Hero -->
-<div class="service-hero">
+<div class="service-hero{% if svc.slug == 'scrap-metal-pickup' %} hero-metal{% endif %}">
   <div class="container">
     <h1>{{ svc.hero_h1 }}</h1>
     <p>{{ svc.hero_sub }}</p>
@@ -85,6 +96,8 @@
     </div>
   </div>
 </section>
+
+{% if svc.slug == 'scrap-metal-pickup' %}{% include "website/_metal_cards.html" %}{% endif %}
 
 {% include "website/_content_sections.html" with sections=svc.sections %}
 

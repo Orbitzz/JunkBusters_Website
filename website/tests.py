@@ -409,7 +409,7 @@ class PageDepthTests(TestCase):
         seen = {}
         for slug in slugs:
             html = self.client.get(f'/{slug}/').content.decode()
-            start = html.index('class="service-hero"')
+            start = html.index('class="service-hero')
             text = re.sub(r'<(script|style)\b.*?</\1>', ' ', html[start:html.index('location-grid')], flags=re.S)
             with self.subTest(slug=slug):
                 self.assertGreater(len(re.sub(r'<[^>]+>', ' ', text).split()), 650)
