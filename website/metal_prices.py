@@ -3,32 +3,26 @@
 The scrolling ticker is TradingView's own widget and does not use these.
 
 Gold, silver and copper are live from gold-api.com (free, no key, commercial use
-allowed). It has no aluminum, so that is the latest monthly average from the
-IMF's public data service, and the page labels it that way.
+allowed). It has no aluminum, so aluminum is only on the ticker: the free monthly
+average ran about 24% above the live price in Dec 2026.
 
 Nothing here is typed in: a metal with no recent price is left off the page.
 """
 import json
 import logging
-import re
 import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
 
 log = logging.getLogger(__name__)
 
-LB_PER_TONNE = 2204.62262
 MAX_AGE = 24 * 3600  # never show a price we last confirmed over a day ago
 LIVE_URL = 'https://api.gold-api.com/price/'
-ALUMINUM_URL = ('https://api.imf.org/external/sdmx/2.1/data/IMF.RES,PCPS/G001.PALUM.USD.M'
-                '?lastNObservations=3')
 
 # key, name, unit, seconds between refreshes, sane price range
 METALS = [
     ('copper', 'Copper', 'lb', 60, (1, 30)),
-    ('aluminum', 'Aluminum', 'lb', 12 * 3600, (0.3, 10)),
     ('silver', 'Silver', 'troy oz', 60, (5, 500)),
     ('gold', 'Gold', 'troy oz', 60, (500, 20000)),
 ]
@@ -46,10 +40,6 @@ def _get(url):
 
 
 def _fetch(key):
-    if key == 'aluminum':
-        months = re.findall(r'TIME_PERIOD="(\d{4}-M\d{2})" OBS_VALUE="([\d.]+)"', _get(ALUMINUM_URL))
-        month, per_tonne = max(months)
-        return float(per_tonne) / LB_PER_TONNE, datetime.strptime(month, '%Y-M%m').strftime('%b %Y average')
     return float(json.loads(_get(LIVE_URL + SYMBOLS[key]))['price']), 'live'
 
 

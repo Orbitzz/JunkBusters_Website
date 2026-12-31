@@ -335,8 +335,6 @@ class BlogPriceTests(TestCase):
 
 
 class MetalPriceTests(TestCase):
-    IMF = ('<Obs TIME_PERIOD="2026-M10" OBS_VALUE="3060.88" X="R"/>'
-           '<Obs TIME_PERIOD="2026-M11" OBS_VALUE="3091.64" X="R"/>')
     LIVE = {'HG': 5.41, 'XAG': 40.47, 'XAU': 3523.63}
 
     def setUp(self):
@@ -347,17 +345,18 @@ class MetalPriceTests(TestCase):
 
     def answer(self, url):
         import json
-        return self.IMF if 'imf.org' in url else json.dumps({'price': self.LIVE[url.rsplit('/', 1)[1]]})
+        return json.dumps({'price': self.LIVE[url.rsplit('/', 1)[1]]})
 
     def test_page_shows_fetched_prices(self):
         with mock.patch('website.metal_prices._get', side_effect=self.answer):
             page = self.client.get('/scrap-metal-pickup/').content.decode()
             data = self.client.get('/api/metal-prices/').json()['prices']
-        self.assertEqual([m['price'] for m in data], [5.41, 1.4, 40.47, 3523.63])
+        self.assertEqual([m['price'] for m in data], [5.41, 40.47, 3523.63])
         self.assertIn('$5.41', page)
         self.assertIn('embed-widget-ticker-tape.js', page)
         self.assertNotIn('{#', page)
-        self.assertIn('Nov 2026 average', page)
+        self.assertNotIn('data-metal-price="aluminum"', page)
+        self.assertNotIn('<option value="aluminum"', page)
         self.assertIn('data-price="3523.63"', page)
 
     def test_no_prices_are_shown_when_the_source_is_down_or_wrong(self):

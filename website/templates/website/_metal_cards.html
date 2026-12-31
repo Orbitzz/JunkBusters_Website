@@ -33,11 +33,11 @@
   <div class="mk-in">
     <h2>High-Value Metals</h2>
     <div class="mk-grid">
-      <div class="mk-card copper"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Cu</div><h3 class="mk-name">Copper</h3>{% for m in metal_prices %}{% if m.key == 'copper' %}<div class="mk-price"><span><b data-metal-price="copper">{{ m.label }}</b>/{{ m.unit|cut:"troy " }}</span>{{ m.note|cut:" average" }}{% if m.note != "live" %} avg{% endif %}</div>{% endif %}{% endfor %}</div>
+      <div class="mk-card copper"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Cu</div><h3 class="mk-name">Copper</h3>{% for m in metal_prices %}{% if m.key == 'copper' %}<div class="mk-price"><span><b data-metal-price="copper">{{ m.label }}</b>/{{ m.unit|cut:"troy " }}</span>{{ m.note }}</div>{% endif %}{% endfor %}</div>
         <div class="mk-tags"><span>Wire</span><span>Pipe</span><span>Tubing</span></div></div>
-      <div class="mk-card aluminum"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Al</div><h3 class="mk-name">Aluminum</h3>{% for m in metal_prices %}{% if m.key == 'aluminum' %}<div class="mk-price"><span><b data-metal-price="aluminum">{{ m.label }}</b>/{{ m.unit|cut:"troy " }}</span>{{ m.note|cut:" average" }}{% if m.note != "live" %} avg{% endif %}</div>{% endif %}{% endfor %}</div>
+      <div class="mk-card aluminum"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Al</div><h3 class="mk-name">Aluminum</h3></div>
         <div class="mk-tags"><span>Siding</span><span>Rims</span><span>Window Frames</span></div></div>
-      <div class="mk-card silver"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Ag</div><h3 class="mk-name">Silver</h3>{% for m in metal_prices %}{% if m.key == 'silver' %}<div class="mk-price"><span><b data-metal-price="silver">{{ m.label }}</b>/{{ m.unit|cut:"troy " }}</span>{{ m.note|cut:" average" }}{% if m.note != "live" %} avg{% endif %}</div>{% endif %}{% endfor %}</div>
+      <div class="mk-card silver"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Ag</div><h3 class="mk-name">Silver</h3>{% for m in metal_prices %}{% if m.key == 'silver' %}<div class="mk-price"><span><b data-metal-price="silver">{{ m.label }}</b>/{{ m.unit|cut:"troy " }}</span>{{ m.note }}</div>{% endif %}{% endfor %}</div>
         <div class="mk-tags"><span>Sterling</span><span>Flatware</span><span>Contacts</span></div></div>
       <div class="mk-card brass"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Br</div><h3 class="mk-name">Brass &amp; Other Alloys</h3></div>
         <div class="mk-tags"><span>Fittings</span><span>Valves</span><span>Bronze</span></div></div>
