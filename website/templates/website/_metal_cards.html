@@ -1,4 +1,4 @@
-{# Color-coded metal cards with live prices, and the large-load split steps. #}
+{# Color-coded metal cards with live prices. #}
 <style>
 .mk{background:#fff;padding:0 0 40px;}
 .mk-in{max-width:1200px;margin:0 auto;padding:0 24px;}
@@ -17,17 +17,8 @@
 .mk-price span{display:block;}.mk-price b{font-size:18px;font-weight:900;color:var(--navy-dark);}
 .mk-tags{display:flex;flex-wrap:wrap;gap:5px;}
 .mk-tags span{background:rgba(0,0,0,.06);padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#334155;}
-.ms{background:var(--gray);padding:36px 0;}
-.ms h2{margin-bottom:8px;}
-.ms-sub{text-align:center;color:#475569;font-size:15px;line-height:1.7;max-width:760px;margin:0 auto 22px;}
-.ms-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative;}
-.ms-steps::before{content:'';position:absolute;top:42px;left:17%;right:17%;height:2px;background:var(--yellow);}
-.ms-step{background:#fff;border-radius:16px;padding:20px 20px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.07);position:relative;}
-.ms-num{width:44px;height:44px;background:var(--yellow);color:var(--navy-dark);border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;margin:0 auto 10px;}
-.ms-step h3{font-size:17px;font-weight:800;color:var(--navy-dark);margin-bottom:6px;}
-.ms-step p{font-size:14px;color:#475569;line-height:1.7;margin:0;}
 @media (max-width:1000px){.mk-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media (max-width:768px){.mk-head{flex-wrap:wrap;}.mk-price{margin-left:0;text-align:left;width:100%;}.ms-steps{grid-template-columns:minmax(0,1fr);gap:14px;}.ms-steps::before{display:none;}}
+@media (max-width:768px){.mk-head{flex-wrap:wrap;}.mk-price{margin-left:0;text-align:left;width:100%;}}
 </style>
 <section class="mk">
   <div class="mk-in">
@@ -42,17 +33,5 @@
       <div class="mk-card brass"><div class="mk-head"><div class="mk-sym" aria-hidden="true">Br</div><h3 class="mk-name">Brass &amp; Other Alloys</h3></div>
         <div class="mk-tags"><span>Fittings</span><span>Valves</span><span>Bronze</span></div></div>
     </div>
-  </div>
-</section>
-<section class="ms mk">
-  <div class="mk-in">
-    <h2>Large Loads: Splitting the Scrap Value</h2>
-    <p class="ms-sub">If you have a large quantity of high-value metal, such as copper, aluminum, or other valuable alloys, we are open to negotiating a split of what the scrap yard pays. Here is how that works:</p>
-    <div class="ms-steps">
-      <div class="ms-step"><div class="ms-num" aria-hidden="true">1</div><h3>We agree on the split first</h3><p>Send photos and tell us what kind of metal it is and roughly how much. We settle the removal fee and the split before we load.</p></div>
-      <div class="ms-step"><div class="ms-num" aria-hidden="true">2</div><h3>The scrap yard weighs it</h3><p>We take the load to the yard and get certified tickets showing the weight and value.</p></div>
-      <div class="ms-step"><div class="ms-num" aria-hidden="true">3</div><h3>Then you get your share</h3><p>We do not hand out cash at pickup or guess at a price. Any money back is paid after we have the tickets.</p></div>
-    </div>
-    <p class="ms-sub" style="margin:20px auto 0;">Smaller loads, steel, and other low-value metal are a regular paid pickup. What the yard pays for them does not cover the labor, fuel, and taxes, so there is no split or discount, and any scrap value stays with us.</p>
   </div>
 </section>

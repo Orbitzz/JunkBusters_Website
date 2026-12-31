@@ -48,7 +48,7 @@ SERVICE_CONTENT = {
             ('Price', '$150 minimum, $875 for a full 20 cubic yard trailer'),
             ('How it is priced', 'By volume. You only pay for the space you fill.'),
             ('Who loads it', 'We do. You do not have to sort it or move it.'),
-            ('Large loads of copper or aluminum', 'Ask about splitting the scrap value'),
+            ('Do we pay for metal?', 'No. This is a paid pickup, and any scrap value stays with us.'),
         ],
         'sections': [
             sec('Scrap Metal Removal Prices',

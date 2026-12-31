@@ -378,7 +378,7 @@ class ScrapMetalIsRemovalTests(TestCase):
         paths += [f'/{s}/' for s in SERVICES] + [f"/{c['slug']}/" for c in CITY_PAGES.values()]
         for path in paths:
             page = re.sub(r'<[^>]+>', '', self.client.get(path).content.decode())
-            found = re.search(r'we buy|(?<!not )buy scrap (?!metal\?)|metal buying|pickup (&amp;|&) buying|cash (paid )?on the spot|melt value|weigh(ing)? on-site|also buy', page, re.I)
+            found = re.search(r'we buy|(?<!not )buy scrap (?!metal\?)|metal buying|pickup (&amp;|&) buying|cash (paid )?on the spot|melt value|weigh(ing)? on-site|also buy|split(ting)? (of )?(the |what the )?scrap|negotiat\w+ a split|certified (scrap yard )?ticket|your share|money back|open to negotiating', page, re.I)
             self.assertIsNone(found, f'{path}: {found and found[0]}')
 
 
